@@ -1,0 +1,432 @@
+/* Responsável: Alice
+   Componentes compartilhados dos protótipos (docs/telas.pdf). Exemplos de uso com o HTML
+   pronto para copiar: /componentes.html
+   Depende das variáveis de base.css.
+
+   NOTA SOBRE A GRAVIDADE: o contrato JSON tem 4 níveis (critico, serio, moderado, leve) e o
+   protótipo mostra só 3 (Graves, Moderados, Leves). Aqui existem os 4 selos. O grupo do
+   front decide se mostra os 4 ou se agrupa "critico" e "serio" como "Graves" na tela. */
+
+/* ---------- Botões ---------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  min-height: 2.75rem;
+  padding: 0.625rem var(--espaco-3);
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1.5px solid var(--cor-principal);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--cor-principal-escura);
+  border-color: var(--cor-principal-escura);
+}
+
+.botao svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+/* Botão secundário: fundo branco com borda. */
+.botao--secundario {
+  background: var(--cor-fundo);
+  color: var(--cor-principal);
+}
+
+.botao--secundario:hover {
+  background: var(--cor-destaque-claro);
+  color: var(--cor-principal);
+}
+
+html.alto-contraste .botao--secundario:hover {
+  background: #000000;
+  color: #ffe600;
+}
+
+.botao--pequeno {
+  min-height: 2.25rem;
+  padding: 0.375rem var(--espaco-2);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Campo de texto com rótulo ---------- */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo + .campo {
+  margin-top: var(--espaco-2);
+}
+
+.campo label {
+  font-weight: 700;
+}
+
+.campo__dica {
+  color: var(--cor-texto-2);
+  font-size: 0.875rem;
+}
+
+.campo__erro {
+  color: var(--critico);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.campo__erro:empty {
+  display: none;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--espaco-1) 0.75rem;
+  background: var(--cor-fundo);
+  border: 1.5px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+}
+
+.campo textarea {
+  min-height: 9rem;
+  font-family: var(--fonte-codigo);
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--critico);
+  border-width: 2px;
+}
+
+::placeholder {
+  color: var(--cor-texto-2);
+  opacity: 1;
+}
+
+/* ---------- Seletor URL / HTML ---------- */
+/* Rádios de verdade (acessíveis), com aparência de botões. Trocar o campo de URL pelo de
+   HTML quando a pessoa escolhe "HTML" é tarefa do JavaScript da página. */
+
+.seletor-origem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: var(--espaco-1);
+  background: var(--cor-fundo);
+  border: 1.5px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+}
+
+.seletor-origem:focus-within {
+  border-color: var(--cor-principal);
+}
+
+.seletor-origem__opcoes {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.seletor-origem__opcoes input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.seletor-origem__opcoes label {
+  padding: 0.375rem var(--espaco-2);
+  font-weight: 700;
+  border-radius: calc(var(--raio) - 2px);
+  cursor: pointer;
+}
+
+.seletor-origem__opcoes input:checked + label {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+
+.seletor-origem__opcoes input:focus-visible + label {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+.seletor-origem__campo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  min-width: 0;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--cor-borda-campo);
+}
+
+.seletor-origem__campo svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  color: var(--cor-texto-2);
+}
+
+.seletor-origem__campo input,
+.seletor-origem__campo textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.375rem;
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--raio) / 2);
+}
+
+@media (max-width: 36rem) {
+  .seletor-origem {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .seletor-origem__campo {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+/* ---------- Abas ---------- */
+/* Comportamento de teclado em js/componentes/abas.js (setas, Home, End). */
+
+.abas__lista {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.abas__aba {
+  min-height: 2.5rem;
+  padding: var(--espaco-1) var(--espaco-3);
+  background: transparent;
+  color: var(--cor-texto);
+  font-weight: 700;
+  border: none;
+  border-radius: calc(var(--raio) - 2px);
+  cursor: pointer;
+}
+
+.abas__aba:hover {
+  background: var(--cor-apoio);
+}
+
+.abas__aba[aria-selected='true'] {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+
+html.alto-contraste .abas__aba[aria-selected='true'] {
+  text-decoration: underline;
+}
+
+.abas__painel {
+  margin-top: var(--espaco-3);
+}
+
+/* ---------- Cartão ---------- */
+
+.cartao {
+  padding: var(--espaco-3);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
+}
+
+* + .cartao,
+* + .grade {
+  margin-top: var(--espaco-3);
+}
+
+.cartao > :first-child {
+  margin-top: 0;
+}
+
+.cartao__titulo {
+  font-size: 1.25rem;
+}
+
+/* Faixa de informação clara, como "Site analisado: exemplo.com.br". */
+.faixa {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  padding: 0.75rem var(--espaco-2);
+  background: var(--cor-destaque-claro);
+  border-radius: var(--raio);
+}
+
+html.alto-contraste .faixa {
+  border: 1px solid #ffffff;
+}
+
+/* Grade simples de cartões. */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--espaco-3);
+}
+
+/* Aviso de página em construção (usado nos esqueletos). */
+.em-construcao {
+  margin-top: var(--espaco-3);
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--cor-apoio);
+  border: 2px dashed var(--cor-borda-campo);
+  border-radius: var(--raio);
+  color: var(--cor-texto-2);
+}
+
+/* ---------- Selo de gravidade ---------- */
+/* Sempre com o texto escrito: a cor nunca é a única informação.
+   Contrastes (texto × fundo): crítico 6,6:1 · sério 7,3:1 · moderado 7,9:1 · leve 9,2:1. */
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 2px 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.selo--critico {
+  background: #b42318;
+  color: #ffffff;
+}
+
+.selo--serio {
+  background: #fddcc4;
+  color: #7a2e0e;
+}
+
+.selo--moderado {
+  background: #fdecb5;
+  color: #5c4300;
+}
+
+.selo--leve {
+  background: #d6e8fa;
+  color: #1d3a5f;
+}
+
+/* Número dentro do selo, como no protótipo ("3 Graves"). */
+.selo__numero {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  padding: 0 0.25rem;
+  background: rgb(255 255 255 / 0.85);
+  color: #1c1f24;
+  border-radius: 999px;
+}
+
+html.alto-contraste .selo {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+html.alto-contraste .selo__numero {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ---------- Área de nota ---------- */
+/* Anel com a nota de 0 a 100. Defina a nota em --nota (ex.: style="--nota: 76"). */
+
+.nota {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-3);
+}
+
+.nota__anel {
+  --nota: 0;
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--cor-principal) calc(var(--nota) * 1%), var(--cor-apoio) 0);
+}
+
+.nota__anel::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cor-fundo);
+}
+
+.nota__valor {
+  grid-area: 1 / 1;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: var(--cor-texto);
+}
+
+.nota__numero {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--cor-texto);
+}
+
+.nota__total {
+  font-size: 0.9375rem;
+  color: var(--cor-texto-2);
+}
+
+.nota__descricao {
+  flex: 1;
+  min-width: 12rem;
+  max-width: 18rem;
+}
+
+/* Classificação da nota (ex.: "Bom"): fundo verde-água, texto escuro. */
+.nota__classificacao {
+  display: inline-block;
+  padding: 0.25rem 0.875rem;
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+  font-size: 1.125rem;
+  font-weight: 800;
+  border-radius: var(--raio);
+}
+
+html.alto-contraste .nota__anel {
+  background: conic-gradient(#ffe600 calc(var(--nota) * 1%), #555555 0);
+}

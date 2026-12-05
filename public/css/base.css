@@ -1,61 +1,86 @@
 /* Responsável: Alice
-   Base visual do Acessa+: variáveis de cor, reset, tipografia, layout e alto contraste.
-   Todo o frontend usa estas variáveis. Não use cores soltas no CSS das telas. */
+   Base visual do Acessa+: variáveis, reset, tipografia, foco, layout compartilhado
+   (cabeçalho, menu lateral, rodapé) e alto contraste.
+   Identidade visual: docs/identidade-visual.pdf · Guia de componentes: /componentes.html
+   Use sempre as variáveis abaixo. Não use cores soltas no CSS das telas.
+
+   ATENÇÃO — verde-água (--cor-destaque, #A8DCD2): contraste de só 1,5:1 com o branco.
+   NUNCA use como cor de texto, de ícone, de borda de campo ou de contorno de foco.
+   Use só como FUNDO, sempre com texto escuro (--cor-principal ou --cor-texto) por cima. */
 
 :root {
-  --fundo: #fafaf7;
-  --superficie: #ffffff;
-  --texto: #1c1f24;
-  --texto-2: #4a5260;
-  --primaria: #1546a0;
-  --primaria-escura: #0e3374;
-  --borda-campo: #6b7280;
-  --borda: #d5d8dd;
+  /* Paleta da identidade visual */
+  --cor-principal: #164e52; /* menu, títulos, botões (9,3:1 com o branco) */
+  --cor-destaque: #a8dcd2; /* só fundo: destaques, seleção, item atual do menu */
+  --cor-texto: #263238; /* textos e informações (13:1 com o branco) */
+  --cor-fundo: #ffffff; /* fundo e áreas de leitura */
+  --cor-apoio: #eef3f4; /* cinza-claro: rodapé e áreas de apoio */
+
+  /* Derivadas (todas conferidas com pelo menos 4,5:1 quando levam texto) */
+  --cor-principal-escura: #0f3a3d; /* hover dos botões */
+  --cor-sobre-principal: #ffffff; /* texto sobre a cor principal */
+  --cor-sobre-destaque: var(--cor-principal); /* texto sobre o verde-água (6,2:1) */
+  --cor-destaque-claro: #e3f2ef; /* fundo bem claro, ex.: "Site analisado" */
+  --cor-texto-2: #4f5b62; /* texto secundário (7:1 com o branco) */
+  --cor-borda: #d3dfe0; /* bordas decorativas de cartões e divisórias */
+  --cor-borda-campo: #5f7377; /* borda de campos e controles (5:1, mínimo 3:1) */
+  --cor-link: var(--cor-principal);
+  --cor-foco: var(--cor-principal); /* contorno de foco sobre fundo claro */
+  --cor-foco-inverso: #ffffff; /* contorno de foco sobre a cor principal */
+
+  /* Gravidade (texto). Os selos com fundo ficam em componentes.css. */
   --critico: #b42318;
   --serio: #b54708;
   --moderado: #8a5a00;
   --leve: #475467;
   --sucesso: #1f7a3e;
-  --foco: #ffd43b;
 
-  --texto-sobre-primaria: #ffffff;
-  --link: var(--primaria);
-
-  --fonte: 'Atkinson Hyperlegible', Verdana, Tahoma, sans-serif;
+  /* Tipografia */
+  --fonte: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
   --fonte-codigo: Consolas, 'Courier New', monospace;
 
-  --espaco-1: 0.25rem;
-  --espaco-2: 0.5rem;
-  --espaco-3: 1rem;
-  --espaco-4: 1.5rem;
-  --espaco-5: 2rem;
-  --espaco-6: 3rem;
+  /* Espaçamento */
+  --espaco-1: 8px; /* elementos próximos */
+  --espaco-2: 16px; /* entre campos */
+  --espaco-3: 24px; /* entre seções */
+  --espaco-4: 32px; /* margens principais */
 
-  --raio: 6px;
-  --largura-maxima: 72rem;
+  --raio: 8px;
+  --raio-grande: 16px;
+  --sombra: 0 2px 8px rgb(38 50 56 / 0.08);
+  --largura-menu: 15.5rem;
 
-  /* Alterada pelo A+ / A− (js/acessibilidade.js). */
+  /* Foco do botão do VLibras (ele fica num shadow DOM, mas lê estas variáveis). */
+  --vlibras-btn-focus-visible-outline: 3px solid var(--cor-foco);
+  --vlibras-btn-focus-visible-shadow: 0 0 0 5px var(--cor-fundo);
+
+  /* Alterada pelo A+ / A− (js/acessibilidade.js). 1 = 16 px. */
   --escala-fonte: 1;
 }
 
-/* Alto contraste: fundo preto, texto branco, links amarelos. */
+/* Alto contraste: fundo preto, texto branco, links e foco amarelos. */
 html.alto-contraste {
-  --fundo: #000000;
-  --superficie: #000000;
-  --texto: #ffffff;
-  --texto-2: #ffffff;
-  --primaria: #ffe600;
-  --primaria-escura: #ffe600;
-  --borda-campo: #ffffff;
-  --borda: #ffffff;
+  --cor-principal: #ffe600;
+  --cor-principal-escura: #ffe600;
+  --cor-sobre-principal: #000000;
+  --cor-destaque: #ffe600;
+  --cor-sobre-destaque: #000000;
+  --cor-destaque-claro: #000000;
+  --cor-texto: #ffffff;
+  --cor-texto-2: #ffffff;
+  --cor-fundo: #000000;
+  --cor-apoio: #000000;
+  --cor-borda: #ffffff;
+  --cor-borda-campo: #ffffff;
+  --cor-link: #ffe600;
+  --cor-foco: #ffe600;
+  --cor-foco-inverso: #ffe600;
   --critico: #ff8a80;
   --serio: #ffb74d;
   --moderado: #ffe082;
   --leve: #e0e0e0;
   --sucesso: #69f0ae;
-  --foco: #ffe600;
-  --texto-sobre-primaria: #000000;
-  --link: #ffe600;
+  --sombra: none;
 }
 
 /* ---------- Reset simples ---------- */
@@ -71,8 +96,7 @@ html.alto-contraste {
 }
 
 html {
-  /* 18 px de base, multiplicado pela escala do A+ / A−. */
-  font-size: calc(112.5% * var(--escala-fonte));
+  font-size: calc(100% * var(--escala-fonte));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -83,9 +107,9 @@ body {
   flex-direction: column;
   font-family: var(--fonte);
   font-size: 1rem;
-  line-height: 1.6;
-  color: var(--texto);
-  background: var(--fundo);
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
 }
 
 img,
@@ -110,6 +134,10 @@ ol[role='list'] {
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -126,38 +154,43 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: 1.25;
+  line-height: 1.2;
   font-weight: 700;
+  color: var(--cor-principal);
 }
 
 h1 {
   font-size: 2rem;
+  font-weight: 800;
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
 }
 
 h3 {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
 }
 
 p,
 ul,
 ol {
-  max-width: 70ch;
+  max-width: 75ch;
 }
 
 * + p,
 * + ul,
-* + ol,
+* + ol {
+  margin-top: var(--espaco-1);
+}
+
 * + h2,
 * + h3 {
   margin-top: var(--espaco-3);
 }
 
 a {
-  color: var(--link);
+  color: var(--cor-link);
   text-underline-offset: 0.15em;
 }
 
@@ -171,12 +204,13 @@ pre {
   font-size: 0.9em;
 }
 
-/* ---------- Foco visível (contorno amarelo de 3 px) ---------- */
+/* ---------- Foco visível ---------- */
+/* Contorno na cor principal (9,3:1 com o branco). Sobre a cor principal, o contorno fica
+   branco (--cor-foco-inverso). No alto contraste, amarelo. */
 
 :focus-visible {
-  outline: 3px solid var(--foco);
+  outline: 3px solid var(--cor-foco);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px var(--texto);
 }
 
 main:focus,
@@ -186,13 +220,6 @@ footer:focus {
 }
 
 /* ---------- Utilitários ---------- */
-
-.container {
-  width: 100%;
-  max-width: var(--largura-maxima);
-  margin-inline: auto;
-  padding-inline: var(--espaco-4);
-}
 
 .visualmente-oculto {
   position: absolute !important;
@@ -206,15 +233,19 @@ footer:focus {
   border: 0;
 }
 
+.texto-secundario {
+  color: var(--cor-texto-2);
+}
+
 /* Link "Ir para o conteúdo": escondido até receber o foco. */
 .pular {
   position: absolute;
-  top: var(--espaco-2);
-  left: var(--espaco-2);
+  top: var(--espaco-1);
+  left: var(--espaco-1);
   z-index: 1000;
-  padding: var(--espaco-2) var(--espaco-3);
-  background: var(--primaria-escura);
-  color: var(--texto-sobre-primaria);
+  padding: var(--espaco-1) var(--espaco-2);
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
   font-weight: 700;
   border-radius: var(--raio);
   transform: translateY(-200%);
@@ -222,267 +253,302 @@ footer:focus {
 
 .pular:focus {
   transform: none;
+  outline-color: var(--cor-foco);
+  box-shadow: 0 0 0 2px var(--cor-fundo);
 }
 
-/* ---------- Barra de acessibilidade ---------- */
-
-.barra-acessibilidade {
-  background: var(--texto);
-  color: var(--fundo);
-  font-size: 0.85rem;
-}
-
-html.alto-contraste .barra-acessibilidade {
-  background: #000000;
-  color: #ffffff;
-  border-bottom: 1px solid var(--borda);
-}
-
-html.alto-contraste .barra-acessibilidade button[aria-pressed='true'] {
-  background: var(--link);
-  color: #000000;
-}
-
-.barra-acessibilidade .container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--espaco-2);
-  padding-block: var(--espaco-1);
-}
-
-.barra-acessibilidade ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espaco-1) var(--espaco-3);
-  align-items: center;
-  margin: 0;
-  max-width: none;
-}
-
-.barra-acessibilidade a {
-  color: inherit;
-}
-
-html.alto-contraste .barra-acessibilidade a {
-  color: var(--link);
-}
-
-.barra-acessibilidade button {
-  min-height: 2rem;
-  padding: 0 var(--espaco-2);
-  background: transparent;
-  color: inherit;
-  border: 1px solid currentColor;
-  border-radius: var(--raio);
-  cursor: pointer;
-}
-
-.barra-acessibilidade button[aria-pressed='true'] {
-  background: var(--fundo);
-  color: var(--texto);
-}
-
-.barra-acessibilidade button[aria-disabled='true'] {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* ---------- Cabeçalho, menu e rodapé ---------- */
+/* ---------- Cabeçalho ---------- */
 
 .cabecalho {
-  background: var(--superficie);
-  border-bottom: 1px solid var(--borda);
+  background: var(--cor-fundo);
+  border-bottom: 2px solid var(--cor-destaque); /* linha decorativa, como no protótipo */
 }
 
-.cabecalho__principal {
+.cabecalho__interno {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: var(--espaco-3);
-  padding-block: var(--espaco-3);
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2) var(--espaco-4);
 }
 
 .logo {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--texto);
-  text-decoration: none;
+  display: inline-block;
+  border-radius: var(--raio);
 }
 
-.logo__mais {
-  color: var(--primaria);
+.logo img {
+  height: 3rem;
+  width: auto;
 }
 
-.menu ul {
+.logo__alto-contraste,
+html.alto-contraste .logo__normal {
+  display: none;
+}
+
+html.alto-contraste .logo__alto-contraste {
+  display: block;
+}
+
+.cabecalho__acoes {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--espaco-1) var(--espaco-4);
+  align-items: center;
+  gap: var(--espaco-1);
+}
+
+/* Botões do cabeçalho: Menu (celular), Acessibilidade, A−, A+ e alto contraste. */
+.controle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border: 1.5px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.controle:hover {
+  background: var(--cor-apoio);
+}
+
+.controle[aria-pressed='true'],
+.controle[aria-expanded='true'] {
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+  border-color: var(--cor-principal);
+}
+
+.controle[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.controle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+/* Menu "Acessibilidade" (abre e fecha pelo botão). */
+.acessibilidade {
+  position: relative;
+}
+
+.acessibilidade__painel {
+  position: absolute;
+  top: calc(100% + var(--espaco-1));
+  right: 0;
+  z-index: 100;
+  min-width: 17rem;
+  padding: var(--espaco-1);
+  list-style: none;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.acessibilidade__painel a {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  padding: var(--espaco-1);
+  color: var(--cor-texto);
+  text-decoration: none;
+  border-radius: calc(var(--raio) / 2);
+}
+
+.acessibilidade__painel a:hover {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+
+.acessibilidade__atalho {
+  color: var(--cor-texto-2);
+  font-size: 0.875rem;
+}
+
+.botao-menu {
+  display: none;
+}
+
+/* ---------- Estrutura: menu lateral + conteúdo ---------- */
+
+.estrutura {
+  flex: 1;
+  display: grid;
+  grid-template-columns: var(--largura-menu) minmax(0, 1fr);
+  align-items: start;
+}
+
+.menu-lateral {
+  --cor-foco: var(--cor-foco-inverso);
+  align-self: stretch;
+  padding: var(--espaco-3) var(--espaco-1);
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+  border-bottom-right-radius: var(--raio-grande);
+}
+
+.menu-lateral ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   padding: 0;
   list-style: none;
   max-width: none;
 }
 
-.menu a {
-  display: inline-block;
-  padding: var(--espaco-1) 0;
-  font-weight: 700;
-  color: var(--texto);
+.menu-lateral a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  color: var(--cor-sobre-principal);
+  font-weight: 600;
   text-decoration: none;
-  border-bottom: 3px solid transparent;
+  border-radius: var(--raio);
 }
 
-.menu a:hover,
-.menu a[aria-current='page'] {
-  border-bottom-color: var(--primaria);
+.menu-lateral a:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.menu-lateral a[aria-current='page'] {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+
+.menu-lateral svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+}
+
+html.alto-contraste .menu-lateral {
+  background: #000000;
+  color: #ffffff;
+  border-right: 2px solid #ffffff;
+}
+
+html.alto-contraste .menu-lateral a {
+  color: #ffe600;
+}
+
+html.alto-contraste .menu-lateral a[aria-current='page'] {
+  background: #ffe600;
+  color: #000000;
 }
 
 main {
-  flex: 1;
-  padding-block: var(--espaco-5);
+  min-width: 0;
+  padding: var(--espaco-4);
 }
+
+/* ---------- Rodapé ---------- */
 
 .rodape {
-  margin-top: var(--espaco-6);
-  padding-block: var(--espaco-4);
-  background: var(--superficie);
-  border-top: 1px solid var(--borda);
-  color: var(--texto-2);
-  font-size: 0.9rem;
+  background: var(--cor-apoio);
+  color: var(--cor-texto);
+  font-size: 0.9375rem;
 }
 
-.rodape a {
-  color: var(--link);
+html.alto-contraste .rodape {
+  border-top: 2px solid #ffffff;
 }
 
-/* ---------- Botões e campos ---------- */
-
-.botao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--espaco-2);
-  min-height: 2.75rem;
-  padding: var(--espaco-2) var(--espaco-4);
-  background: var(--primaria);
-  color: var(--texto-sobre-primaria);
-  font-weight: 700;
-  text-decoration: none;
-  border: 2px solid var(--primaria);
-  border-radius: var(--raio);
-  cursor: pointer;
-}
-
-.botao:hover {
-  background: var(--primaria-escura);
-  border-color: var(--primaria-escura);
-}
-
-.botao--secundario {
-  background: transparent;
-  color: var(--primaria);
-}
-
-.botao--secundario:hover {
-  background: var(--superficie);
-  color: var(--primaria-escura);
-}
-
-.campo {
+.rodape__interno {
   display: flex;
-  flex-direction: column;
-  gap: var(--espaco-1);
-  margin-top: var(--espaco-3);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  /* Espaço à direita para o botão flutuante do VLibras não cobrir o texto. */
+  padding: var(--espaco-2) 5.5rem var(--espaco-2) var(--espaco-4);
 }
 
-.campo label {
-  font-weight: 700;
+.rodape__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin: 0;
 }
 
-.campo__dica {
-  color: var(--texto-2);
-  font-size: 0.9rem;
+.rodape__marca img {
+  height: 2rem;
+  width: auto;
+  padding-right: var(--espaco-2);
+  border-right: 1px solid var(--cor-borda-campo);
 }
 
-.campo input,
-.campo textarea,
-.campo select {
-  width: 100%;
-  max-width: 40rem;
-  min-height: 2.75rem;
-  padding: var(--espaco-2) var(--espaco-3);
-  background: var(--superficie);
-  border: 2px solid var(--borda-campo);
-  border-radius: var(--raio);
+.rodape p {
+  margin: 0;
 }
 
-.campo textarea {
-  min-height: 10rem;
-  font-family: var(--fonte-codigo);
+/* ---------- Celular: o menu lateral vira um menu que abre por botão ---------- */
+
+@media (max-width: 56rem) {
+  .cabecalho__interno {
+    flex-wrap: wrap;
+    padding-inline: var(--espaco-2);
+  }
+
+  .logo img {
+    height: 2.5rem;
+  }
+
+  .botao-menu {
+    display: inline-flex;
+  }
+
+  .estrutura {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu-lateral {
+    display: none;
+    border-radius: 0;
+  }
+
+  .menu-lateral.menu-lateral--aberto {
+    display: block;
+  }
+
+  html.alto-contraste .menu-lateral {
+    border-right: none;
+    border-bottom: 2px solid #ffffff;
+  }
+
+  .cabecalho__acoes {
+    flex-wrap: wrap;
+  }
+
+  main {
+    padding: var(--espaco-3) var(--espaco-2);
+  }
+
+  .rodape__interno {
+    padding-left: var(--espaco-2);
+  }
 }
 
-.mensagem-erro {
-  color: var(--critico);
-  font-weight: 700;
-}
-
-.mensagem-erro:empty {
-  display: none;
-}
-
-/* ---------- Componentes simples ---------- */
-
-* + .cartao {
-  margin-top: var(--espaco-4);
-}
-
-.cartao > :first-child {
-  margin-top: 0;
-}
-
-details {
-  margin-top: var(--espaco-3);
-}
-
-summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--link);
-}
-
-.cartao {
-  padding: var(--espaco-4);
-  background: var(--superficie);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-}
-
-.em-construcao {
-  margin-top: var(--espaco-4);
-  padding: var(--espaco-3) var(--espaco-4);
-  background: var(--superficie);
-  border: 2px dashed var(--borda-campo);
-  border-radius: var(--raio);
-  color: var(--texto-2);
-}
-
-/* Cores de gravidade para reaproveitar (texto ou borda). */
-.gravidade-critico {
-  color: var(--critico);
-}
-
-.gravidade-serio {
-  color: var(--serio);
-}
-
-.gravidade-moderado {
-  color: var(--moderado);
-}
-
-.gravidade-leve {
-  color: var(--leve);
+/* Telas bem estreitas: o botão Acessibilidade mostra só o ícone (o nome continua para o
+   leitor de tela, como texto visualmente oculto). */
+@media (max-width: 30rem) {
+  .controle__rotulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
 }

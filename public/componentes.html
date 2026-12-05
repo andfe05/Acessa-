@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="pt-BR">
+  <!-- Responsável: Alice. Guia de referência para o grupo do front: NÃO é tela do produto. -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guia de componentes · Acessa+</title>
+    <meta name="description" content="Cores, tipografia, espaçamentos e componentes do Acessa+." />
+    <meta name="robots" content="noindex" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23164E52'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/componentes.css" />
+    <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="/js/componentes/abas.js"></script>
+    <style>
+      /* Estilos só deste guia (não use nas telas). */
+      .guia-secao {
+        margin-top: var(--espaco-4);
+      }
+      .guia-secao + .guia-secao {
+        margin-top: var(--espaco-4);
+        padding-top: var(--espaco-4);
+        border-top: 1px solid var(--cor-borda);
+      }
+      .guia-par {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+        gap: var(--espaco-2);
+        align-items: start;
+        margin-top: var(--espaco-2);
+      }
+      .guia-exemplo {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--espaco-2);
+        padding: var(--espaco-3);
+        border: 1px dashed var(--cor-borda-campo);
+        border-radius: var(--raio);
+      }
+      .guia-exemplo > * {
+        margin-top: 0;
+      }
+      .guia-exemplo--bloco {
+        display: block;
+      }
+      .guia-codigo {
+        margin: 0;
+        padding: var(--espaco-2);
+        max-height: 22rem;
+        overflow: auto;
+        background: var(--cor-apoio);
+        border: 1px solid var(--cor-borda);
+        border-radius: var(--raio);
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        white-space: pre;
+      }
+      .guia-cores {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: var(--espaco-2);
+        margin-top: var(--espaco-2);
+        padding: 0;
+        list-style: none;
+        max-width: none;
+      }
+      .guia-cor {
+        overflow: hidden;
+        border: 1px solid var(--cor-borda);
+        border-radius: var(--raio);
+      }
+      .guia-cor__amostra {
+        height: 4.5rem;
+        border-bottom: 1px solid var(--cor-borda);
+      }
+      .guia-cor__info {
+        padding: var(--espaco-1) var(--espaco-2) var(--espaco-2);
+        font-size: 0.875rem;
+      }
+      .guia-cor__info strong {
+        display: block;
+        font-size: 1rem;
+      }
+      .guia-espacos {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: var(--espaco-4);
+        margin-top: var(--espaco-2);
+        padding: 0;
+        list-style: none;
+      }
+      .guia-espacos li {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.875rem;
+      }
+      .guia-espacos span[aria-hidden] {
+        display: block;
+        height: 1.5rem;
+        background: var(--cor-destaque);
+      }
+      .guia-alerta {
+        margin-top: var(--espaco-2);
+        padding: var(--espaco-2);
+        background: #fdecb5;
+        color: #5c4300;
+        border-radius: var(--raio);
+        max-width: 75ch;
+      }
+      html.alto-contraste .guia-alerta {
+        background: #000000;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
+
+    <main id="conteudo" tabindex="-1">
+      <h1>Guia de componentes</h1>
+      <p>
+        Referência para o grupo do frontend: cores, tipografia, espaçamentos e componentes do
+        Acessa+, com o HTML pronto para copiar. Não é uma tela do produto. Os estilos estão em
+        <code>css/base.css</code> e <code>css/componentes.css</code>, e a identidade completa em
+        <code>docs/identidade-visual.pdf</code>.
+      </p>
+      <p>
+        Teste cada componente com o teclado (Tab, Shift + Tab, Enter, Espaço e setas) e com o botão
+        de alto contraste do cabeçalho.
+      </p>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-cores">
+        <h2 id="titulo-cores">Cores</h2>
+        <ul class="guia-cores">
+          <li class="guia-cor">
+            <div class="guia-cor__amostra" style="background: #164e52"></div>
+            <div class="guia-cor__info">
+              <strong>Azul-petróleo · #164E52</strong>
+              <code>--cor-principal</code><br />
+              Menu, títulos, botões e foco. 9,3:1 com o branco.
+            </div>
+          </li>
+          <li class="guia-cor">
+            <div class="guia-cor__amostra" style="background: #a8dcd2"></div>
+            <div class="guia-cor__info">
+              <strong>Verde-água · #A8DCD2</strong>
+              <code>--cor-destaque</code><br />
+              Só fundo: destaques, seleção, item atual do menu.
+            </div>
+          </li>
+          <li class="guia-cor">
+            <div class="guia-cor__amostra" style="background: #263238"></div>
+            <div class="guia-cor__info">
+              <strong>Cinza-escuro · #263238</strong>
+              <code>--cor-texto</code><br />
+              Textos e informações. 13:1 com o branco.
+            </div>
+          </li>
+          <li class="guia-cor">
+            <div class="guia-cor__amostra" style="background: #ffffff"></div>
+            <div class="guia-cor__info">
+              <strong>Branco · #FFFFFF</strong>
+              <code>--cor-fundo</code><br />
+              Fundo e áreas de leitura.
+            </div>
+          </li>
+          <li class="guia-cor">
+            <div class="guia-cor__amostra" style="background: #eef3f4"></div>
+            <div class="guia-cor__info">
+              <strong>Cinza-claro · #EEF3F4</strong>
+              <code>--cor-apoio</code><br />
+              Rodapé e áreas de apoio.
+            </div>
+          </li>
+          <li class="guia-cor">
+            <div class="guia-cor__amostra" style="background: #e3f2ef"></div>
+            <div class="guia-cor__info">
+              <strong>Verde-água claro · #E3F2EF</strong>
+              <code>--cor-destaque-claro</code><br />
+              Faixas de informação.
+            </div>
+          </li>
+          <li class="guia-cor">
+            <div class="guia-cor__amostra" style="background: #4f5b62"></div>
+            <div class="guia-cor__info">
+              <strong>Texto secundário · #4F5B62</strong>
+              <code>--cor-texto-2</code><br />
+              Dicas e legendas. 7:1 com o branco.
+            </div>
+          </li>
+          <li class="guia-cor">
+            <div class="guia-cor__amostra" style="background: #5f7377"></div>
+            <div class="guia-cor__info">
+              <strong>Borda de campo · #5F7377</strong>
+              <code>--cor-borda-campo</code><br />
+              Campos e controles. 5:1 com o branco.
+            </div>
+          </li>
+        </ul>
+        <p class="guia-alerta">
+          <strong>Regra do verde-água:</strong> o #A8DCD2 tem contraste de só 1,5:1 com o branco.
+          Nunca use como cor de texto, ícone, borda de campo ou contorno de foco. Use só como fundo,
+          com texto escuro por cima (<code>--cor-principal</code> dá 6,2:1 e
+          <code>--cor-texto</code>, 8,7:1).
+        </p>
+      </section>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-tipografia">
+        <h2 id="titulo-tipografia">Tipografia</h2>
+        <p>
+          Fonte Inter. Texto normal de 16 px (1rem) na cor <code>--cor-texto</code>. Títulos em
+          negrito na cor principal. Use os níveis em ordem, sem pular (h1 → h2 → h3).
+        </p>
+        <div class="guia-par">
+          <div class="guia-exemplo guia-exemplo--bloco" data-exemplo>
+            <p class="visualmente-oculto">Exemplos de títulos:</p>
+            <p
+              style="
+                font-size: 2rem;
+                font-weight: 800;
+                color: var(--cor-principal);
+                line-height: 1.2;
+              "
+            >
+              Título da página (h1, 32 px)
+            </p>
+            <p style="font-size: 1.375rem; font-weight: 700; color: var(--cor-principal)">
+              Título de seção (h2, 22 px)
+            </p>
+            <p style="font-size: 1.125rem; font-weight: 700; color: var(--cor-principal)">
+              Subtítulo (h3, 18 px)
+            </p>
+            <p>Texto de apoio, 16 px.</p>
+            <p class="texto-secundario">Texto secundário, para dicas e legendas.</p>
+          </div>
+          <pre
+            class="guia-codigo"
+            tabindex="0"
+            aria-label="HTML de exemplo: tipografia"
+          ><code>&lt;h1&gt;Título da página&lt;/h1&gt;
+&lt;h2&gt;Título de seção&lt;/h2&gt;
+&lt;h3&gt;Subtítulo&lt;/h3&gt;
+&lt;p&gt;Texto de apoio, 16 px.&lt;/p&gt;
+&lt;p class="texto-secundario"&gt;Texto secundário.&lt;/p&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-espacos">
+        <h2 id="titulo-espacos">Espaçamento</h2>
+        <ul class="guia-espacos">
+          <li>
+            <span aria-hidden="true" style="width: 8px"></span>
+            <code>--espaco-1</code> 8 px: elementos próximos
+          </li>
+          <li>
+            <span aria-hidden="true" style="width: 16px"></span>
+            <code>--espaco-2</code> 16 px: entre campos
+          </li>
+          <li>
+            <span aria-hidden="true" style="width: 24px"></span>
+            <code>--espaco-3</code> 24 px: entre seções
+          </li>
+          <li>
+            <span aria-hidden="true" style="width: 32px"></span>
+            <code>--espaco-4</code> 32 px: margens principais
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-botoes">
+        <h2 id="titulo-botoes">Botões</h2>
+        <p>
+          Use <code>&lt;button&gt;</code> para ações e <code>&lt;a&gt;</code> para ir a outra
+          página. Os dois podem ter a aparência de botão.
+        </p>
+        <div class="guia-par">
+          <div class="guia-exemplo" data-exemplo>
+            <button type="button" class="botao">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" />
+              </svg>
+              Analisar
+            </button>
+            <button type="button" class="botao botao--secundario">Ver detalhes</button>
+            <a class="botao botao--pequeno" href="#titulo-botoes">Link com cara de botão</a>
+          </div>
+          <pre
+            class="guia-codigo"
+            tabindex="0"
+            aria-label="HTML de exemplo: botões"
+          ><code data-codigo></code></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-campos">
+        <h2 id="titulo-campos">Campo de texto com rótulo</h2>
+        <p>
+          Todo campo tem um <code>&lt;label&gt;</code> ligado pelo <code>for</code>. Dicas e erros
+          ficam ligados pelo <code>aria-describedby</code>.
+        </p>
+        <div class="guia-par">
+          <div class="guia-exemplo guia-exemplo--bloco" data-exemplo>
+            <div class="campo">
+              <label for="exemplo-nome">Nome</label>
+              <input id="exemplo-nome" name="nome" type="text" autocomplete="name" />
+            </div>
+            <div class="campo">
+              <label for="exemplo-email">E-mail</label>
+              <span id="dica-email" class="campo__dica">Exemplo: nome@exemplo.com</span>
+              <input
+                id="exemplo-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                aria-invalid="true"
+                aria-describedby="dica-email erro-email"
+              />
+              <span id="erro-email" class="campo__erro">Digite um e-mail válido.</span>
+            </div>
+          </div>
+          <pre
+            class="guia-codigo"
+            tabindex="0"
+            aria-label="HTML de exemplo: campo de texto"
+          ><code data-codigo></code></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-seletor">
+        <h2 id="titulo-seletor">Seletor URL / HTML</h2>
+        <p>
+          São rádios de verdade com aparência de botões: o leitor de tela anuncia "URL, botão de
+          opção, selecionado" e as setas trocam a opção. Trocar o campo de URL por uma área de HTML
+          quando a pessoa escolhe "HTML" fica com o JavaScript da página.
+        </p>
+        <div class="guia-par">
+          <div class="guia-exemplo guia-exemplo--bloco" data-exemplo>
+            <div class="seletor-origem">
+              <fieldset class="seletor-origem__opcoes">
+                <legend class="visualmente-oculto">O que você quer analisar?</legend>
+                <input
+                  type="radio"
+                  id="exemplo-origem-url"
+                  name="exemplo-origem"
+                  value="url"
+                  checked
+                />
+                <label for="exemplo-origem-url">URL</label>
+                <input type="radio" id="exemplo-origem-html" name="exemplo-origem" value="html" />
+                <label for="exemplo-origem-html">HTML</label>
+              </fieldset>
+              <div class="seletor-origem__campo">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+                  <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+                </svg>
+                <label for="exemplo-url" class="visualmente-oculto">Endereço do site</label>
+                <input
+                  id="exemplo-url"
+                  name="url"
+                  type="url"
+                  autocomplete="url"
+                  placeholder="Cole aqui a URL do site"
+                />
+              </div>
+            </div>
+          </div>
+          <pre
+            class="guia-codigo"
+            tabindex="0"
+            aria-label="HTML de exemplo: seletor URL ou HTML"
+          ><code data-codigo></code></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-abas">
+        <h2 id="titulo-abas">Abas</h2>
+        <p>
+          Precisa de <code>js/componentes/abas.js</code>. Com o teclado, o Tab entra na aba atual,
+          as setas trocam de aba e o próximo Tab vai para o conteúdo da aba.
+        </p>
+        <div class="guia-par">
+          <div class="guia-exemplo guia-exemplo--bloco" data-exemplo>
+            <div class="abas" data-abas>
+              <div class="abas__lista" role="tablist" aria-label="Seções do resultado">
+                <button
+                  class="abas__aba"
+                  role="tab"
+                  id="exemplo-aba-resumo"
+                  aria-controls="exemplo-painel-resumo"
+                  aria-selected="true"
+                >
+                  Resumo
+                </button>
+                <button
+                  class="abas__aba"
+                  role="tab"
+                  id="exemplo-aba-problemas"
+                  aria-controls="exemplo-painel-problemas"
+                  aria-selected="false"
+                >
+                  Problemas
+                </button>
+                <button
+                  class="abas__aba"
+                  role="tab"
+                  id="exemplo-aba-mapa"
+                  aria-controls="exemplo-painel-mapa"
+                  aria-selected="false"
+                >
+                  Mapa visual
+                </button>
+              </div>
+              <div
+                class="abas__painel"
+                role="tabpanel"
+                id="exemplo-painel-resumo"
+                aria-labelledby="exemplo-aba-resumo"
+                tabindex="0"
+              >
+                <p>Conteúdo da aba Resumo.</p>
+              </div>
+              <div
+                class="abas__painel"
+                role="tabpanel"
+                id="exemplo-painel-problemas"
+                aria-labelledby="exemplo-aba-problemas"
+                tabindex="0"
+                hidden
+              >
+                <p>Conteúdo da aba Problemas.</p>
+              </div>
+              <div
+                class="abas__painel"
+                role="tabpanel"
+                id="exemplo-painel-mapa"
+                aria-labelledby="exemplo-aba-mapa"
+                tabindex="0"
+                hidden
+              >
+                <p>Conteúdo da aba Mapa visual.</p>
+              </div>
+            </div>
+          </div>
+          <pre
+            class="guia-codigo"
+            tabindex="0"
+            aria-label="HTML de exemplo: abas"
+          ><code data-codigo></code></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-cartao">
+        <h2 id="titulo-cartao">Cartão e faixa de informação</h2>
+        <div class="guia-par">
+          <div class="guia-exemplo guia-exemplo--bloco" data-exemplo>
+            <p class="faixa"><strong>Site analisado:</strong> exemplo.com.br</p>
+            <section
+              class="cartao"
+              aria-labelledby="exemplo-titulo-cartao"
+              style="margin-top: var(--espaco-2)"
+            >
+              <h3 id="exemplo-titulo-cartao" class="cartao__titulo">Resumo da análise</h3>
+              <p>Um cartão agrupa um bloco de conteúdo, como nos protótipos.</p>
+            </section>
+          </div>
+          <pre
+            class="guia-codigo"
+            tabindex="0"
+            aria-label="HTML de exemplo: cartão"
+          ><code data-codigo></code></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-selos">
+        <h2 id="titulo-selos">Selo de gravidade</h2>
+        <p>
+          Quatro níveis, iguais aos do contrato JSON: <code>critico</code>, <code>serio</code>,
+          <code>moderado</code> e <code>leve</code>. Sempre com o texto escrito: a cor nunca é a
+          única informação. Todos têm contraste de pelo menos 4,5:1.
+        </p>
+        <div class="guia-par">
+          <div class="guia-exemplo" data-exemplo>
+            <span class="selo selo--critico">Crítico</span>
+            <span class="selo selo--serio">Sério</span>
+            <span class="selo selo--moderado">Moderado</span>
+            <span class="selo selo--leve">Leve</span>
+            <span class="selo selo--critico"><span class="selo__numero">3</span> Críticos</span>
+          </div>
+          <pre
+            class="guia-codigo"
+            tabindex="0"
+            aria-label="HTML de exemplo: selos de gravidade"
+          ><code data-codigo></code></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-nota">
+        <h2 id="titulo-nota">Área de nota</h2>
+        <p>
+          A nota vai em <code>--nota</code> (para o anel) e escrita no texto (para o leitor de
+          tela). A classificação ("Bom") e as faixas de nota são decisão do grupo do front.
+        </p>
+        <div class="guia-par">
+          <div class="guia-exemplo" data-exemplo>
+            <div class="nota">
+              <div class="nota__anel" style="--nota: 76">
+                <p class="nota__valor">
+                  <span class="nota__numero">76</span>
+                  <span class="nota__total">de 100</span>
+                </p>
+              </div>
+              <div class="nota__descricao">
+                <p class="nota__classificacao">Bom</p>
+                <p>O site atende à maior parte dos critérios de acessibilidade.</p>
+              </div>
+            </div>
+          </div>
+          <pre
+            class="guia-codigo"
+            tabindex="0"
+            aria-label="HTML de exemplo: área de nota"
+          ><code data-codigo></code></pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Preenche cada bloco de código com o HTML do exemplo ao lado, sem recuo extra.
+      // Script comum (não module): roda antes de abas.js mexer nos atributos.
+      for (const exemplo of document.querySelectorAll('[data-exemplo]')) {
+        const codigo = exemplo.parentElement.querySelector('[data-codigo]');
+        if (!codigo) continue;
+        const linhas = exemplo.innerHTML.replace(/^\n+|\s+$/g, '').split('\n');
+        const recuo = Math.min(
+          ...linhas.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length),
+        );
+        codigo.textContent = linhas.map((l) => l.slice(recuo)).join('\n');
+      }
+    </script>
+  </body>
+</html>

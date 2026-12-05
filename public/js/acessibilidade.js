@@ -5,7 +5,7 @@
 const CHAVE_CONTRASTE = 'acessa:altoContraste';
 const CHAVE_FONTE = 'acessa:escalaFonte';
 
-/** Escalas possíveis da fonte. 1 = 18 px. */
+/** Escalas possíveis da fonte. 1 = 16 px. */
 const ESCALAS = [0.875, 1, 1.125, 1.25, 1.5, 1.75];
 const ESCALA_PADRAO = 1;
 

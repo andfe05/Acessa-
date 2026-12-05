@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="100" viewBox="0 0 350 100" role="img" aria-labelledby="titulo">
+  <!-- Logo do Acessa+ redesenhado em SVG a partir de docs/identidade-visual.pdf.
+       Substitua pelo arquivo oficial exportado pelo design quando ele existir. -->
+  <title id="titulo">Acessa+</title>
+  <g fill="none" stroke="#164E52" stroke-width="7" stroke-linecap="round">
+    <path d="M6.6 43.1 A40 40 0 0 1 85.4 43.1"/>
+    <path d="M6.6 56.9 A40 40 0 0 0 54 89.2"/>
+    <path d="M25 38 Q46 46 67 38"/>
+    <path d="M46 44 V60" stroke-width="10"/>
+    <path d="M45 59 L36 76 M47 59 L56 76"/>
+  </g>
+  <circle cx="46" cy="28" r="7.5" fill="#164E52"/>
+  <circle cx="70" cy="74" r="15" fill="#14A89D" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M63 74.5 L68 79.5 L77.5 69" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104" y="71" fill="#164E52" font-family="'Nunito', 'Varela Round', 'Segoe UI', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-0.5">Acessa<tspan fill="#14A89D" font-size="64" dy="3">+</tspan></text>
+</svg>
