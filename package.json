@@ -1,0 +1,33 @@
+{
+  "name": "acessa-mais",
+  "version": "0.1.0",
+  "description": "Plataforma que analisa a acessibilidade de sites (WCAG + eMAG) e explica os problemas em português.",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "testar-motor": "node scripts/testar-motor.js",
+    "gerar-mock": "node scripts/gerar-mock.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@axe-core/puppeteer": "^4.14.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "puppeteer": "^26.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  }
+}

@@ -1,0 +1,24 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (nunca vão para o GitHub)
+.env
+.env.*
+!.env.example
+
+# Prints gerados pelas análises
+prints/
+public/prints/
+*.print.png
+
+# Logs
+npm-debug.log*
+*.log
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,488 @@
+/* Responsável: Alice
+   Base visual do Acessa+: variáveis de cor, reset, tipografia, layout e alto contraste.
+   Todo o frontend usa estas variáveis. Não use cores soltas no CSS das telas. */
+
+:root {
+  --fundo: #fafaf7;
+  --superficie: #ffffff;
+  --texto: #1c1f24;
+  --texto-2: #4a5260;
+  --primaria: #1546a0;
+  --primaria-escura: #0e3374;
+  --borda-campo: #6b7280;
+  --borda: #d5d8dd;
+  --critico: #b42318;
+  --serio: #b54708;
+  --moderado: #8a5a00;
+  --leve: #475467;
+  --sucesso: #1f7a3e;
+  --foco: #ffd43b;
+
+  --texto-sobre-primaria: #ffffff;
+  --link: var(--primaria);
+
+  --fonte: 'Atkinson Hyperlegible', Verdana, Tahoma, sans-serif;
+  --fonte-codigo: Consolas, 'Courier New', monospace;
+
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 1rem;
+  --espaco-4: 1.5rem;
+  --espaco-5: 2rem;
+  --espaco-6: 3rem;
+
+  --raio: 6px;
+  --largura-maxima: 72rem;
+
+  /* Alterada pelo A+ / A− (js/acessibilidade.js). */
+  --escala-fonte: 1;
+}
+
+/* Alto contraste: fundo preto, texto branco, links amarelos. */
+html.alto-contraste {
+  --fundo: #000000;
+  --superficie: #000000;
+  --texto: #ffffff;
+  --texto-2: #ffffff;
+  --primaria: #ffe600;
+  --primaria-escura: #ffe600;
+  --borda-campo: #ffffff;
+  --borda: #ffffff;
+  --critico: #ff8a80;
+  --serio: #ffb74d;
+  --moderado: #ffe082;
+  --leve: #e0e0e0;
+  --sucesso: #69f0ae;
+  --foco: #ffe600;
+  --texto-sobre-primaria: #000000;
+  --link: #ffe600;
+}
+
+/* ---------- Reset simples ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  /* 18 px de base, multiplicado pela escala do A+ / A−. */
+  font-size: calc(112.5% * var(--escala-fonte));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Tipografia ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p,
+ul,
+ol {
+  max-width: 70ch;
+}
+
+* + p,
+* + ul,
+* + ol,
+* + h2,
+* + h3 {
+  margin-top: var(--espaco-3);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+code,
+pre {
+  font-family: var(--fonte-codigo);
+  font-size: 0.9em;
+}
+
+/* ---------- Foco visível (contorno amarelo de 3 px) ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--texto);
+}
+
+main:focus,
+nav:focus,
+footer:focus {
+  outline: none;
+}
+
+/* ---------- Utilitários ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin-inline: auto;
+  padding-inline: var(--espaco-4);
+}
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Link "Ir para o conteúdo": escondido até receber o foco. */
+.pular {
+  position: absolute;
+  top: var(--espaco-2);
+  left: var(--espaco-2);
+  z-index: 1000;
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--primaria-escura);
+  color: var(--texto-sobre-primaria);
+  font-weight: 700;
+  border-radius: var(--raio);
+  transform: translateY(-200%);
+}
+
+.pular:focus {
+  transform: none;
+}
+
+/* ---------- Barra de acessibilidade ---------- */
+
+.barra-acessibilidade {
+  background: var(--texto);
+  color: var(--fundo);
+  font-size: 0.85rem;
+}
+
+html.alto-contraste .barra-acessibilidade {
+  background: #000000;
+  color: #ffffff;
+  border-bottom: 1px solid var(--borda);
+}
+
+html.alto-contraste .barra-acessibilidade button[aria-pressed='true'] {
+  background: var(--link);
+  color: #000000;
+}
+
+.barra-acessibilidade .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding-block: var(--espaco-1);
+}
+
+.barra-acessibilidade ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1) var(--espaco-3);
+  align-items: center;
+  margin: 0;
+  max-width: none;
+}
+
+.barra-acessibilidade a {
+  color: inherit;
+}
+
+html.alto-contraste .barra-acessibilidade a {
+  color: var(--link);
+}
+
+.barra-acessibilidade button {
+  min-height: 2rem;
+  padding: 0 var(--espaco-2);
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.barra-acessibilidade button[aria-pressed='true'] {
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.barra-acessibilidade button[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Cabeçalho, menu e rodapé ---------- */
+
+.cabecalho {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho__principal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding-block: var(--espaco-3);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.logo__mais {
+  color: var(--primaria);
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1) var(--espaco-4);
+  padding: 0;
+  list-style: none;
+  max-width: none;
+}
+
+.menu a {
+  display: inline-block;
+  padding: var(--espaco-1) 0;
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.menu a:hover,
+.menu a[aria-current='page'] {
+  border-bottom-color: var(--primaria);
+}
+
+main {
+  flex: 1;
+  padding-block: var(--espaco-5);
+}
+
+.rodape {
+  margin-top: var(--espaco-6);
+  padding-block: var(--espaco-4);
+  background: var(--superficie);
+  border-top: 1px solid var(--borda);
+  color: var(--texto-2);
+  font-size: 0.9rem;
+}
+
+.rodape a {
+  color: var(--link);
+}
+
+/* ---------- Botões e campos ---------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: 2.75rem;
+  padding: var(--espaco-2) var(--espaco-4);
+  background: var(--primaria);
+  color: var(--texto-sobre-primaria);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--primaria);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--primaria-escura);
+  border-color: var(--primaria-escura);
+}
+
+.botao--secundario {
+  background: transparent;
+  color: var(--primaria);
+}
+
+.botao--secundario:hover {
+  background: var(--superficie);
+  color: var(--primaria-escura);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  margin-top: var(--espaco-3);
+}
+
+.campo label {
+  font-weight: 700;
+}
+
+.campo__dica {
+  color: var(--texto-2);
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  max-width: 40rem;
+  min-height: 2.75rem;
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--superficie);
+  border: 2px solid var(--borda-campo);
+  border-radius: var(--raio);
+}
+
+.campo textarea {
+  min-height: 10rem;
+  font-family: var(--fonte-codigo);
+}
+
+.mensagem-erro {
+  color: var(--critico);
+  font-weight: 700;
+}
+
+.mensagem-erro:empty {
+  display: none;
+}
+
+/* ---------- Componentes simples ---------- */
+
+* + .cartao {
+  margin-top: var(--espaco-4);
+}
+
+.cartao > :first-child {
+  margin-top: 0;
+}
+
+details {
+  margin-top: var(--espaco-3);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--link);
+}
+
+.cartao {
+  padding: var(--espaco-4);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.em-construcao {
+  margin-top: var(--espaco-4);
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--superficie);
+  border: 2px dashed var(--borda-campo);
+  border-radius: var(--raio);
+  color: var(--texto-2);
+}
+
+/* Cores de gravidade para reaproveitar (texto ou borda). */
+.gravidade-critico {
+  color: var(--critico);
+}
+
+.gravidade-serio {
+  color: var(--serio);
+}
+
+.gravidade-moderado {
+  color: var(--moderado);
+}
+
+.gravidade-leve {
+  color: var(--leve);
+}

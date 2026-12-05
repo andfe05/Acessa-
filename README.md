@@ -151,16 +151,19 @@ STORAGE_KEY=
 
 ```
 acessa-mais/
-├── prisma/                  # Esquema e migrações do banco
-├── public/                  # Frontend (HTML, CSS e JS)
-│   ├── css/
+├── prisma/                  # Esquema e migrações do banco (Igor)
+├── public/                  # Frontend (HTML, CSS e JS), servido pelo Express
+│   ├── css/base.css         # Cores, fontes, layout e alto contraste
 │   ├── js/
+│   │   ├── api.js           # Funções que chamam a API
+│   │   ├── layout.js        # Cabeçalho, rodapé e VLibras
+│   │   ├── acessibilidade.js # Alto contraste e A+ / A−
 │   │   ├── componentes/     # Abas, modal, avisos acessíveis
 │   │   ├── resultado/       # Tela de resultado
 │   │   ├── mapa/            # Mapa visual
 │   │   ├── simuladores/     # Daltonismo, leitor de tela, teclado
 │   │   └── painel/          # Painel, histórico, observatório
-│   ├── mocks/               # Dados de exemplo (analise.json)
+│   ├── mocks/               # Dados de exemplo (analise.json, observatorio.json, print)
 │   ├── index.html
 │   ├── analise.html
 │   ├── relatorio.html
@@ -169,17 +172,22 @@ acessa-mais/
 │   └── ...
 ├── conteudo/
 │   └── regras.json          # Textos em português de cada regra
+├── docs/
+│   ├── contrato-analise.md  # Formato do JSON da análise
+│   └── responsaveis.md      # Quem cuida de cada pasta
 ├── src/                     # Backend (Node.js + Express)
 │   ├── motor/               # Puppeteer, axe-core, regras do eMAG
-│   │   └── emag/
+│   │   ├── emag/
+│   │   └── index.js         # analisar({ url, html })
 │   ├── routes/              # Rotas da API
 │   ├── ia/                  # Correção com IA
-│   ├── db.js
+│   ├── db.js                # Conexão com o banco (Igor, a criar)
 │   ├── nota.js
 │   ├── pdf.js
 │   └── server.js
-├── scripts/                 # Script do observatório
-├── Dockerfile
+├── scripts/                 # testar-motor.js, gerar-mock.js e o script do observatório
+├── CONTRIBUTING.md
+├── Dockerfile               # Igor, a criar
 ├── .env.example
 └── package.json
 ```

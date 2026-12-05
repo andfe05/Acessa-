@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+public/mocks/print-*.png
+public/mocks/analise.json
+public/prints/
+README.md

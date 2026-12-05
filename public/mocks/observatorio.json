@@ -1,0 +1,173 @@
+{
+  "aviso": "Dados FICTÍCIOS de exemplo. Os órgãos abaixo não existem.",
+  "atualizadoEm": "2026-12-01T09:00:00.000Z",
+  "tipos": {
+    "prefeitura": "Prefeitura",
+    "legislativo": "Poder Legislativo",
+    "estado": "Governo do Estado",
+    "educacao": "Educação",
+    "saude": "Saúde"
+  },
+  "sites": [
+    {
+      "posicao": 1,
+      "id": "instituto-exemplo",
+      "nome": "Instituto Federal Exemplo (exemplo)",
+      "tipo": "educacao",
+      "url": "https://instituto-exemplo.example/",
+      "nota": 88,
+      "notaAnterior": 85,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 0,
+        "serio": 0,
+        "moderado": 2,
+        "leve": 3
+      }
+    },
+    {
+      "posicao": 2,
+      "id": "assembleia-ficticia",
+      "nome": "Assembleia Legislativa Fictícia (exemplo)",
+      "tipo": "legislativo",
+      "url": "https://assembleia-ficticia.example/",
+      "nota": 82,
+      "notaAnterior": 79,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 0,
+        "serio": 1,
+        "moderado": 2,
+        "leve": 2
+      }
+    },
+    {
+      "posicao": 3,
+      "id": "secretaria-exemplo",
+      "nome": "Secretaria Estadual de Exemplo (exemplo)",
+      "tipo": "estado",
+      "url": "https://secretaria-exemplo.example/",
+      "nota": 76,
+      "notaAnterior": 70,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 0,
+        "serio": 2,
+        "moderado": 3,
+        "leve": 1
+      }
+    },
+    {
+      "posicao": 4,
+      "id": "serra-do-exemplo",
+      "nome": "Prefeitura de Serra do Exemplo (exemplo)",
+      "tipo": "prefeitura",
+      "url": "https://serra-do-exemplo.example/",
+      "nota": 71,
+      "notaAnterior": 66,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 0,
+        "serio": 2,
+        "moderado": 4,
+        "leve": 3
+      }
+    },
+    {
+      "posicao": 5,
+      "id": "camara-vila-exemplo",
+      "nome": "Câmara Municipal de Vila Exemplo (exemplo)",
+      "tipo": "legislativo",
+      "url": "https://camara-vila-exemplo.example/",
+      "nota": 63,
+      "notaAnterior": null,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 1,
+        "serio": 2,
+        "moderado": 3,
+        "leve": 4
+      }
+    },
+    {
+      "posicao": 6,
+      "id": "lagoa-ficticia",
+      "nome": "Prefeitura de Lagoa Fictícia (exemplo)",
+      "tipo": "prefeitura",
+      "url": "https://lagoa-ficticia.example/",
+      "nota": 58,
+      "notaAnterior": 58,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 1,
+        "serio": 3,
+        "moderado": 5,
+        "leve": 2
+      }
+    },
+    {
+      "posicao": 7,
+      "id": "detran-ficticio",
+      "nome": "Departamento de Trânsito Fictício (exemplo)",
+      "tipo": "estado",
+      "url": "https://detran-ficticio.example/",
+      "nota": 52,
+      "notaAnterior": 55,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 1,
+        "serio": 3,
+        "moderado": 4,
+        "leve": 3
+      }
+    },
+    {
+      "posicao": 8,
+      "id": "morro-modelo",
+      "nome": "Prefeitura de Morro Modelo (exemplo)",
+      "tipo": "prefeitura",
+      "url": "https://morro-modelo.example/",
+      "nota": 44,
+      "notaAnterior": 39,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 2,
+        "serio": 4,
+        "moderado": 6,
+        "leve": 1
+      }
+    },
+    {
+      "posicao": 9,
+      "id": "hospital-modelo",
+      "nome": "Hospital Regional Modelo (exemplo)",
+      "tipo": "saude",
+      "url": "https://hospital-modelo.example/",
+      "nota": 39,
+      "notaAnterior": null,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 2,
+        "serio": 5,
+        "moderado": 3,
+        "leve": 2
+      }
+    },
+    {
+      "posicao": 10,
+      "id": "vila-exemplo",
+      "nome": "Prefeitura de Vila Exemplo (exemplo)",
+      "tipo": "prefeitura",
+      "url": "https://vila-exemplo.example/",
+      "nota": 30,
+      "notaAnterior": 24,
+      "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "resumo": {
+        "critico": 3,
+        "serio": 3,
+        "moderado": 2,
+        "leve": 0
+      }
+    }
+  ]
+}

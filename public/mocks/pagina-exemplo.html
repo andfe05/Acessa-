@@ -1,0 +1,128 @@
+<!doctype html>
+<!--
+  Página FICTÍCIA usada para gerar o mock (scripts/gerar-mock.js).
+  Ela tem erros de acessibilidade DE PROPÓSITO. Não corrija!
+    1. Imagem sem alt (brasão)
+    2. Campo sem rótulo (CPF)
+    3. Contraste baixo (texto do aviso)
+    4. Botão feito de <div> (Buscar)
+    5. Título pulando nível (h1 → h4)
+    6. Falta do atributo lang no <html>
+  Também não tem link "Ir para o conteúdo" nem opção de alto contraste (regras do eMAG).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prefeitura de Vila Exemplo (fictícia)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222;
+        background: #fff;
+      }
+      .topo {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 48px;
+        background: #1f6f43;
+        color: #fff;
+      }
+      .topo h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+      .menu {
+        display: flex;
+        gap: 24px;
+        padding: 12px 48px;
+        background: #e8f3ec;
+      }
+      .menu a {
+        color: #0b3d22;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      main {
+        padding: 32px 48px;
+        max-width: 1100px;
+      }
+      .aviso {
+        color: #b5b5b5;
+        font-size: 15px;
+      }
+      .servico {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 24px;
+        margin-top: 24px;
+        max-width: 560px;
+      }
+      .servico input {
+        display: block;
+        margin: 8px 0 16px;
+        padding: 10px;
+        width: 100%;
+        font-size: 16px;
+        border: 1px solid #888;
+      }
+      .botao {
+        display: inline-block;
+        padding: 10px 24px;
+        background: #1f6f43;
+        color: #fff;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .noticias {
+        margin-top: 32px;
+      }
+      .noticias h4 {
+        font-size: 22px;
+        margin: 0 0 8px;
+      }
+      footer {
+        margin-top: 48px;
+        padding: 24px 48px;
+        background: #f2f2f2;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topo">
+      <img src="brasao-exemplo.svg" width="72" height="72" />
+      <h1>Prefeitura de Vila Exemplo</h1>
+    </header>
+    <nav class="menu">
+      <a href="#">Início</a>
+      <a href="#">Serviços</a>
+      <a href="#">Transparência</a>
+      <a href="#">Contato</a>
+    </nav>
+    <main>
+      <p class="aviso">
+        Atenção: o atendimento presencial funciona de segunda a sexta, das 8h às 14h.
+      </p>
+
+      <section class="servico">
+        <h2>Consultar IPTU</h2>
+        <p>CPF do proprietário</p>
+        <input type="text" id="cpf" />
+        <div class="botao" onclick="alert('Buscando...')">Buscar</div>
+      </section>
+
+      <section class="noticias">
+        <h4>Últimas notícias</h4>
+        <p>Campanha de vacinação começa na próxima segunda-feira em todas as unidades de saúde.</p>
+        <p><a href="#">Ler mais notícias</a></p>
+      </section>
+    </main>
+    <footer>Prefeitura de Vila Exemplo · site fictício criado para testes do Acessa+</footer>
+  </body>
+</html>

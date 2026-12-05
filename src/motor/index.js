@@ -1,0 +1,173 @@
+// Responsáveis: Ysmael e Kayk (funções do motor), André (orquestração)
+// Ponto de entrada do motor de análise. A rota POST /api/analises chama analisar().
+// O formato de cada tipo abaixo está explicado em docs/contrato-analise.md.
+import puppeteer from 'puppeteer';
+
+import { rodarAxe } from './axe.js';
+import { rodarEmag } from './emag/index.js';
+import { leitorDeTela } from './leitor.js';
+import { ordemTeclado } from './teclado.js';
+import { medirPosicoes, tirarPrint } from './print.js';
+import { calcularNota } from '../nota.js';
+
+/** Largura da janela usada em todas as análises, em pixels. */
+export const LARGURA_JANELA = 1366;
+/** Altura inicial da janela, em pixels. O print usa a altura da página inteira. */
+export const ALTURA_JANELA = 768;
+/** Tempo máximo para abrir uma página, em milissegundos. */
+export const TEMPO_LIMITE_MS = 30_000;
+
+/**
+ * @typedef {'critico' | 'serio' | 'moderado' | 'leve'} Gravidade
+ * @typedef {'perceptivel' | 'operavel' | 'compreensivel' | 'robusto'} Principio
+ *
+ * @typedef {object} Caixa Posição em pixels do print, com origem no canto superior esquerdo.
+ * @property {number} x
+ * @property {number} y
+ * @property {number} largura
+ * @property {number} altura
+ *
+ * @typedef {object} Ocorrencia
+ * @property {string} id         Ex.: "p1-o1"
+ * @property {string} seletor    Seletor CSS do elemento
+ * @property {string} html       Trecho do HTML do elemento
+ * @property {Caixa | null} caixa  null quando o problema é da página inteira
+ *
+ * @typedef {object} Problema
+ * @property {string} id          Ex.: "p1"
+ * @property {string} regra       Id da regra da axe-core (ex.: "image-alt") ou do eMAG (ex.: "emag-teclado")
+ * @property {'axe' | 'emag'} fonte
+ * @property {Principio} principio
+ * @property {'A' | 'AA'} nivel
+ * @property {Gravidade} gravidade
+ * @property {string} titulo
+ * @property {string} explicacao
+ * @property {string[]} quemAfeta
+ * @property {string} comoCorrigir
+ * @property {{ wcag: string[], emag: string[] }} referencias
+ * @property {Ocorrencia[]} ocorrencias
+ *
+ * @typedef {object} RegraAprovada
+ * @property {string} regra
+ * @property {'axe' | 'emag'} fonte
+ * @property {Principio} principio
+ *
+ * @typedef {object} ItemLeitor
+ * @property {number} ordem
+ * @property {string} papel       Em português: "botão", "link", "imagem", "campo de texto"...
+ * @property {string} nome        O que o leitor anuncia ("" quando não tem nome)
+ * @property {string | null} problema  Texto curto em português, ou null
+ *
+ * @typedef {object} ItemTeclado
+ * @property {number | null} ordem  null quando o teclado não alcança o elemento
+ * @property {string} seletor
+ * @property {Caixa | null} caixa
+ * @property {boolean} alcancavel
+ *
+ * @typedef {object} Nota
+ * @property {number} geral
+ * @property {number} perceptivel
+ * @property {number} operavel
+ * @property {number} compreensivel
+ * @property {number} robusto
+ *
+ * @typedef {object} Resumo
+ * @property {number} critico
+ * @property {number} serio
+ * @property {number} moderado
+ * @property {number} leve
+ * @property {number} regrasAprovadas
+ *
+ * @typedef {object} Screenshot
+ * @property {string} url
+ * @property {number} largura
+ * @property {number} altura
+ */
+
+/**
+ * Abre o Chromium do Puppeteer.
+ * @returns {Promise<import('puppeteer').Browser>}
+ */
+export function abrirNavegador() {
+  return puppeteer.launch({
+    headless: true,
+    defaultViewport: { width: LARGURA_JANELA, height: ALTURA_JANELA, deviceScaleFactor: 1 },
+  });
+}
+
+/**
+ * Abre uma nova aba com a página a analisar, já em 1366 px de largura.
+ * @param {import('puppeteer').Browser} navegador
+ * @param {{ url?: string, html?: string }} entrada  Endereço do site ou HTML colado
+ * @returns {Promise<import('puppeteer').Page>}
+ */
+export async function abrirPagina(navegador, { url, html }) {
+  const page = await navegador.newPage();
+  await page.setViewport({ width: LARGURA_JANELA, height: ALTURA_JANELA, deviceScaleFactor: 1 });
+  page.setDefaultTimeout(TEMPO_LIMITE_MS);
+
+  if (url) {
+    await page.goto(url, { waitUntil: 'networkidle2', timeout: TEMPO_LIMITE_MS });
+  } else {
+    await page.setContent(html, { waitUntil: 'networkidle2', timeout: TEMPO_LIMITE_MS });
+  }
+  return page;
+}
+
+/**
+ * Analisa um site e devolve o resultado no formato do contrato (sem id, status e datas,
+ * que a rota acrescenta).
+ *
+ * Ordem: abrir a página → axe → eMAG → leitor → teclado → posições → print → nota.
+ *
+ * @param {{ url?: string, html?: string }} entrada
+ * @returns {Promise<{
+ *   nota: Nota, resumo: Resumo, screenshot: Screenshot, problemas: Problema[],
+ *   leitorDeTela: ItemLeitor[], ordemTeclado: ItemTeclado[], duracaoMs: number
+ * }>}
+ */
+export async function analisar({ url, html }) {
+  const inicio = Date.now();
+  const navegador = await abrirNavegador();
+
+  try {
+    // 1. Abrir a página
+    const page = await abrirPagina(navegador, { url, html });
+
+    // 2. axe-core (Ysmael)
+    const axe = await rodarAxe(page);
+
+    // 3. Regras do eMAG (Ysmael)
+    const emag = await rodarEmag(page);
+
+    // 4. Leitor de tela (Kayk)
+    const itensLeitor = await leitorDeTela(page);
+
+    // 5. Ordem do teclado (Kayk)
+    const itensTeclado = await ordemTeclado(page);
+
+    // 6. Posição de cada ocorrência no print (Ysmael)
+    const problemas = await medirPosicoes(page, [...axe.problemas, ...emag.problemas]);
+
+    // 7. Print da página inteira (Ysmael)
+    const screenshot = await tirarPrint(page);
+
+    // 8. Nota (Kayk)
+    const { nota, resumo } = calcularNota({
+      problemas,
+      aprovadas: [...axe.aprovadas, ...emag.aprovadas],
+    });
+
+    return {
+      nota,
+      resumo,
+      screenshot,
+      problemas,
+      leitorDeTela: itensLeitor,
+      ordemTeclado: itensTeclado,
+      duracaoMs: Date.now() - inicio,
+    };
+  } finally {
+    await navegador.close();
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <!-- Responsável: Alice -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acessa+ · Acessibilidade digital em português</title>
+    <meta
+      name="description"
+      content="Descubra se o seu site pode ser usado por pessoas com deficiência e saiba como corrigir."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231546A0'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <script type="module" src="/js/layout.js"></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
+
+    <main id="conteudo" class="container" tabindex="-1">
+      <h1>Descubra se o seu site é acessível</h1>
+      <p>
+        Cole o endereço de um site e veja, em poucos segundos, uma nota de 0 a 100, cada problema
+        marcado no print da página e como corrigir, em português simples.
+      </p>
+
+      <form id="form-analise" class="cartao" novalidate>
+        <div class="campo">
+          <label for="campo-url">Endereço do site</label>
+          <span id="dica-url" class="campo__dica">Exemplo: https://www.exemplo.com.br</span>
+          <input
+            id="campo-url"
+            name="url"
+            type="url"
+            autocomplete="url"
+            inputmode="url"
+            aria-describedby="dica-url"
+          />
+        </div>
+
+        <details>
+          <summary>Ou cole o código HTML</summary>
+          <div class="campo">
+            <label for="campo-html">Código HTML da página</label>
+            <span id="dica-html" class="campo__dica"
+              >Para páginas que ainda não estão no ar ou que exigem login.</span
+            >
+            <textarea id="campo-html" name="html" aria-describedby="dica-html"></textarea>
+          </div>
+        </details>
+
+        <p id="erro-analise" class="mensagem-erro" role="alert"></p>
+        <p><button type="submit" class="botao">Analisar</button></p>
+      </form>
+    </main>
+    <script type="module">
+      import { iniciarAnalise } from '/js/api.js';
+
+      const form = document.getElementById('form-analise');
+      const erro = document.getElementById('erro-analise');
+
+      form.addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        erro.textContent = '';
+        const url = form.url.value.trim();
+        const html = form.html.value.trim();
+        try {
+          const { id } = await iniciarAnalise(url ? { url } : { html });
+          location.href = '/analise.html?id=' + encodeURIComponent(id);
+        } catch (e) {
+          erro.textContent = e.message;
+        }
+      });
+    </script>
+  </body>
+</html>

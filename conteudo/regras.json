@@ -1,0 +1,110 @@
+{
+  "image-alt": {
+    "titulo": "Imagem sem descrição",
+    "explicacao": "A imagem não tem texto alternativo (o atributo alt). Quem usa leitor de tela não sabe o que ela mostra: o leitor anuncia só \"imagem\" ou lê o nome do arquivo.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas com baixa visão que usam leitor de tela"],
+    "comoCorrigir": "Coloque o atributo alt com uma descrição curta do que a imagem mostra. Se a imagem for só decorativa, use alt vazio (alt=\"\") para o leitor de tela pular.",
+    "exemploErrado": "<img src=\"brasao.svg\">",
+    "exemploCerto": "<img src=\"brasao.svg\" alt=\"Brasão da Prefeitura de Vila Exemplo\">",
+    "referencias": {
+      "wcag": ["1.1.1 Conteúdo Não Textual (A)"],
+      "emag": ["3.6 Fornecer alternativa em texto para as imagens do sítio"]
+    }
+  },
+  "label": {
+    "titulo": "Campo de formulário sem rótulo",
+    "explicacao": "O campo não está ligado a um rótulo. O leitor de tela anuncia só \"campo de edição\", e a pessoa não sabe o que digitar.",
+    "quemAfeta": [
+      "Pessoas cegas",
+      "Pessoas com deficiência intelectual",
+      "Pessoas que usam comandos de voz"
+    ],
+    "comoCorrigir": "Use um elemento <label> com o atributo for igual ao id do campo. Assim o texto do rótulo é anunciado e clicar nele também coloca o foco no campo.",
+    "exemploErrado": "<p>CPF do proprietário</p>\n<input type=\"text\" id=\"cpf\">",
+    "exemploCerto": "<label for=\"cpf\">CPF do proprietário</label>\n<input type=\"text\" id=\"cpf\">",
+    "referencias": {
+      "wcag": ["1.3.1 Informações e Relações (A)", "4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["6.2 Associar etiquetas aos seus campos"]
+    }
+  },
+  "color-contrast": {
+    "titulo": "Texto com pouco contraste",
+    "explicacao": "A cor do texto é muito parecida com a cor do fundo. Quem tem baixa visão, daltonismo ou está usando o celular no sol tem dificuldade para ler.",
+    "quemAfeta": ["Pessoas com baixa visão", "Pessoas com daltonismo", "Pessoas idosas"],
+    "comoCorrigir": "Escureça o texto ou o fundo até a relação de contraste chegar a pelo menos 4,5:1 (ou 3:1 para textos grandes, a partir de 24 px, ou 18,66 px em negrito).",
+    "exemploErrado": "<p style=\"color: #b5b5b5; background: #ffffff\">Atendimento das 8h às 14h.</p>",
+    "exemploCerto": "<p style=\"color: #595959; background: #ffffff\">Atendimento das 8h às 14h.</p>",
+    "referencias": {
+      "wcag": ["1.4.3 Contraste (Mínimo) (AA)"],
+      "emag": ["4.1 Oferecer contraste mínimo entre plano de fundo e primeiro plano"]
+    }
+  },
+  "html-has-lang": {
+    "titulo": "Idioma da página não informado",
+    "explicacao": "A página não diz em que idioma está escrita (falta o atributo lang). O leitor de tela pode ler o texto em português com pronúncia de inglês, e fica impossível de entender.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas que usam tradutores automáticos"],
+    "comoCorrigir": "Coloque o atributo lang na tag <html> com o idioma principal da página.",
+    "exemploErrado": "<html>",
+    "exemploCerto": "<html lang=\"pt-BR\">",
+    "referencias": {
+      "wcag": ["3.1.1 Idioma da Página (A)"],
+      "emag": ["3.1 Identificar o idioma principal da página"]
+    }
+  },
+  "emag-ir-para-conteudo": {
+    "titulo": "Falta o link \"Ir para o conteúdo\"",
+    "explicacao": "A página não tem um link no começo que leve direto ao conteúdo principal. Quem navega pelo teclado ou pelo leitor de tela precisa passar por todo o cabeçalho e o menu em todas as páginas.",
+    "quemAfeta": [
+      "Pessoas cegas",
+      "Pessoas que navegam só pelo teclado",
+      "Pessoas com deficiência motora"
+    ],
+    "comoCorrigir": "Coloque como primeiro elemento da página um link para o conteúdo principal (por exemplo, href=\"#conteudo\") e dê esse id ao <main>. O link pode ficar escondido e aparecer quando receber o foco.",
+    "exemploErrado": "<body>\n  <header>...</header>\n  <main>...</main>\n</body>",
+    "exemploCerto": "<body>\n  <a href=\"#conteudo\" accesskey=\"1\">Ir para o conteúdo</a>\n  <header>...</header>\n  <main id=\"conteudo\">...</main>\n</body>",
+    "referencias": {
+      "wcag": ["2.4.1 Ignorar Blocos (A)"],
+      "emag": ["1.5 Fornecer âncoras para ir direto a um bloco de conteúdo"]
+    }
+  },
+  "emag-niveis-cabecalho": {
+    "titulo": "Títulos pulando de nível",
+    "explicacao": "Os títulos da página pulam níveis (por exemplo, de <h1> direto para <h4>). Quem usa leitor de tela navega pelos títulos para entender como a página está organizada, e o salto dá a impressão de que falta uma parte.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas com deficiência intelectual"],
+    "comoCorrigir": "Use os títulos em ordem, sem pular níveis: um <h1> para o assunto da página, <h2> para as seções e <h3> para as partes de cada seção. Se quiser um título menor, mude o tamanho no CSS, não o nível.",
+    "exemploErrado": "<h1>Prefeitura de Vila Exemplo</h1>\n<h4>Últimas notícias</h4>",
+    "exemploCerto": "<h1>Prefeitura de Vila Exemplo</h1>\n<h2>Últimas notícias</h2>",
+    "referencias": {
+      "wcag": ["1.3.1 Informações e Relações (A)", "2.4.6 Cabeçalhos e Rótulos (AA)"],
+      "emag": ["1.3 Utilizar corretamente os níveis de cabeçalho"]
+    }
+  },
+  "emag-teclado": {
+    "titulo": "Elemento clicável que o teclado não alcança",
+    "explicacao": "Este elemento funciona com o clique do mouse, mas não recebe o foco pela tecla Tab. Quem não usa mouse não consegue acioná-lo. É comum quando um botão é feito com <div> ou <span>.",
+    "quemAfeta": [
+      "Pessoas que navegam só pelo teclado",
+      "Pessoas cegas",
+      "Pessoas com deficiência motora"
+    ],
+    "comoCorrigir": "Use um elemento <button> para ações e <a href> para links. Eles já recebem o foco e funcionam com Enter e Espaço, sem precisar de código extra.",
+    "exemploErrado": "<div class=\"botao\" onclick=\"buscar()\">Buscar</div>",
+    "exemploCerto": "<button type=\"button\" class=\"botao\" onclick=\"buscar()\">Buscar</button>",
+    "referencias": {
+      "wcag": ["2.1.1 Teclado (A)", "4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["2.1 Disponibilizar todas as funções da página via teclado"]
+    }
+  },
+  "emag-alto-contraste": {
+    "titulo": "Sem opção de alto contraste",
+    "explicacao": "A página não oferece um botão para trocar para alto contraste. O eMAG pede essa opção em sites do governo para quem tem baixa visão ou sensibilidade à luz.",
+    "quemAfeta": ["Pessoas com baixa visão", "Pessoas com sensibilidade à luz"],
+    "comoCorrigir": "Coloque no topo da página, na barra de acessibilidade, um botão \"Alto contraste\" que troca as cores do site e guarda a escolha da pessoa.",
+    "exemploErrado": "<header>\n  <nav>...</nav>\n</header>",
+    "exemploCerto": "<header>\n  <button type=\"button\" aria-pressed=\"false\">Alto contraste</button>\n  <nav>...</nav>\n</header>",
+    "referencias": {
+      "wcag": [],
+      "emag": ["Elementos padronizados de acessibilidade digital: alto contraste"]
+    }
+  }
+}
