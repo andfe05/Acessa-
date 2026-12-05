@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+  <!-- Responsável: Brenda (página, daltonismo, baixa visão e teclado) e Maria Vitória (leitor de tela) -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simuladores · Acessa+</title>
+    <meta
+      name="description"
+      content="Simuladores de daltonismo, baixa visão, navegação por teclado e leitor de tela."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23164E52'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/componentes.css" />
+    <script type="module" src="/js/layout.js"></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
+
+    <main id="conteudo" tabindex="-1">
+      <h1>Simuladores</h1>
+      <p>Experimente diferentes condições de acesso e veja como o site analisado é percebido.</p>
+
+      <ul class="grade grade--larga" role="list">
+        <li class="cartao cartao-icone">
+          <div class="cartao-icone__icone">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <g fill-opacity="0.85">
+                <circle cx="32" cy="22" r="15" fill="#E5484D" />
+                <circle cx="23" cy="38" r="15" fill="#30A46C" />
+                <circle cx="41" cy="38" r="15" fill="#3E8EDE" />
+              </g>
+            </svg>
+          </div>
+          <div class="cartao-icone__conteudo">
+            <h2 class="cartao__titulo">Daltonismo</h2>
+            <p>
+              Simule os principais tipos de daltonismo e verifique a percepção das cores do site.
+            </p>
+            <a class="botao" href="/simuladores.html?simulador=daltonismo#simulador"
+              >Simular<span class="visualmente-oculto"> daltonismo</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+          </div>
+        </li>
+        <li class="cartao cartao-icone">
+          <div class="cartao-icone__icone">
+            <svg
+              viewBox="0 0 64 64"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M4 32s10-16 28-16 28 16 28 16-10 16-28 16S4 32 4 32z" />
+              <circle cx="32" cy="32" r="8" />
+              <circle cx="50" cy="48" r="9" fill="currentColor" stroke="none" />
+              <path d="M50 43v10M45 48h10" stroke="#fff" stroke-width="3" />
+            </svg>
+          </div>
+          <div class="cartao-icone__conteudo">
+            <h2 class="cartao__titulo">Baixa visão</h2>
+            <p>
+              Aplique ajustes que simulam diferentes níveis de baixa visão, como redução de
+              contraste e desfoque.
+            </p>
+            <a class="botao" href="/simuladores.html?simulador=baixa-visao#simulador"
+              >Simular<span class="visualmente-oculto"> baixa visão</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+          </div>
+        </li>
+        <li class="cartao cartao-icone">
+          <div class="cartao-icone__icone">
+            <svg
+              viewBox="0 0 64 64"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="6" y="16" width="52" height="32" rx="5" />
+              <path
+                d="M14 25h2M22 25h2M30 25h2M38 25h2M46 25h2M14 32h2M22 32h2M30 32h2M38 32h2M46 32h2M20 40h24"
+              />
+            </svg>
+          </div>
+          <div class="cartao-icone__conteudo">
+            <h2 class="cartao__titulo">Navegação por teclado</h2>
+            <p>
+              Veja a ordem em que o foco passa pelos elementos com a tecla Tab e o que o teclado não
+              alcança.
+            </p>
+            <a class="botao" href="/simuladores.html?simulador=teclado#simulador"
+              >Simular<span class="visualmente-oculto"> navegação por teclado</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+          </div>
+        </li>
+        <li class="cartao cartao-icone">
+          <div class="cartao-icone__icone">
+            <svg
+              viewBox="0 0 64 64"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M8 25h10l14-11v36L18 39H8z" />
+              <path d="M42 24a11 11 0 0 1 0 16M48 18a19 19 0 0 1 0 28" />
+            </svg>
+          </div>
+          <div class="cartao-icone__conteudo">
+            <h2 class="cartao__titulo">Leitor de tela</h2>
+            <p>
+              Ouça a leitura dos principais elementos da página e avalie a ordem e a clareza das
+              informações.
+            </p>
+            <a class="botao" href="/simuladores.html?simulador=leitor#simulador"
+              >Simular<span class="visualmente-oculto"> leitor de tela</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Área onde o simulador escolhido aparece.
+           TODO (Brenda e Maria Vitória): carregar a análise (?id=, com aguardarAnalise de /js/api.js,
+           ou o mock) e chamar iniciarDaltonismo, iniciarBaixaVisao, iniciarTeclado ou iniciarLeitor. -->
+      <section
+        id="simulador"
+        class="cartao"
+        aria-labelledby="titulo-simulador"
+        tabindex="-1"
+        hidden
+      >
+        <h2 id="titulo-simulador" class="cartao__titulo">Simulador</h2>
+        <p id="simulador-aviso" class="em-construcao"></p>
+      </section>
+    </main>
+    <script type="module">
+      const SIMULADORES = {
+        daltonismo: {
+          titulo: 'Daltonismo',
+          responsavel: 'Brenda (public/js/simuladores/daltonismo.js)',
+        },
+        'baixa-visao': {
+          titulo: 'Baixa visão',
+          responsavel: 'Brenda (public/js/simuladores/baixa-visao.js)',
+        },
+        teclado: {
+          titulo: 'Navegação por teclado',
+          responsavel: 'Brenda (public/js/simuladores/teclado.js)',
+        },
+        leitor: {
+          titulo: 'Leitor de tela',
+          responsavel: 'Maria Vitória (public/js/simuladores/leitor.js)',
+        },
+      };
+      const escolhido = SIMULADORES[new URLSearchParams(location.search).get('simulador')];
+      if (escolhido) {
+        const area = document.getElementById('simulador');
+        document.getElementById('titulo-simulador').textContent = 'Simulador: ' + escolhido.titulo;
+        document.getElementById('simulador-aviso').textContent =
+          'Este simulador ainda está em construção. Responsável: ' + escolhido.responsavel + '.';
+        area.hidden = false;
+        area.focus();
+      }
+    </script>
+  </body>
+</html>

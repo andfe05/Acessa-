@@ -5,23 +5,24 @@ Precisa mexer no arquivo de outra pessoa? Combine com ela antes e marque-a no pu
 
 ## Frontend
 
-| Pasta / arquivo                                                           | Responsável   |
-| ------------------------------------------------------------------------- | ------------- |
-| `public/css/base.css`                                                     | Alice         |
-| `public/js/layout.js`                                                     | Alice         |
-| `public/js/acessibilidade.js`                                             | Alice         |
-| `public/js/componentes/` (abas, modal, avisos)                            | Alice         |
-| `public/index.html`, `public/sobre.html`, `public/404.html`               | Alice         |
-| `public/analise.html`, `public/relatorio.html`                            | Clara         |
-| `public/js/resultado/`                                                    | Clara         |
-| `public/js/mapa/`                                                         | Brenda        |
-| `public/js/simuladores/daltonismo.js`, `public/js/simuladores/teclado.js` | Brenda        |
-| `public/js/simuladores/leitor.js`                                         | Maria Vitória |
-| `conteudo/regras.json`                                                    | Maria Vitória |
-| `public/aprenda.html`, `public/regra.html`                                | Maria Vitória |
-| `public/entrar.html`, `public/cadastro.html`, `public/painel.html`        | Isaac         |
-| `public/site.html`, `public/comparar.html`, `public/observatorio.html`    | Isaac         |
-| `public/js/painel/`                                                       | Isaac         |
+| Pasta / arquivo                                                                  | Responsável   |
+| -------------------------------------------------------------------------------- | ------------- |
+| `public/css/base.css`, `public/css/componentes.css`                              | Alice         |
+| `public/js/layout.js`, `public/js/acessibilidade.js`                             | Alice         |
+| `public/js/componentes/` (abas e outros componentes acessíveis)                  | Alice         |
+| `public/componentes.html` (guia de componentes), `public/img/`                   | Alice         |
+| `public/index.html`, `public/sobre.html`, `public/404.html`                      | Alice         |
+| `public/analise.html`, `public/relatorio.html`                                   | Clara         |
+| `public/js/resultado/`                                                           | Clara         |
+| `public/simuladores.html` (página dos 4 simuladores)                             | Brenda        |
+| `public/js/mapa/` (aba Mapa visual)                                              | Brenda        |
+| `public/js/simuladores/daltonismo.js`, `baixa-visao.js`, `teclado.js`            | Brenda        |
+| `public/js/simuladores/leitor.js`                                                | Maria Vitória |
+| `conteudo/regras.json`                                                           | Maria Vitória |
+| `public/aprenda.html`, `public/regra.html`                                       | Maria Vitória |
+| `public/entrar.html`, `public/cadastro.html`, `public/painel.html` (Minha conta) | Isaac         |
+| `public/site.html`, `public/comparar.html`, `public/observatorio.html`           | Isaac         |
+| `public/js/painel/`                                                              | Isaac         |
 
 ## Backend
 
@@ -41,5 +42,6 @@ Precisa mexer no arquivo de outra pessoa? Combine com ela antes e marque-a no pu
 
 ## Arquivos de todo mundo
 
-`package.json`, `eslint.config.js`, `.prettierrc.json`, `.editorconfig` e `.env.example`: avise
-no grupo antes de mudar. Para adicionar uma dependência, diga qual e por quê no pull request.
+`package.json`, `eslint.config.js`, `.prettierrc.json`, `.editorconfig`, `.env.example`,
+`CLAUDE.md` e `.claude/skills/`: avise no grupo antes de mudar. Para adicionar uma dependência,
+diga qual e por quê no pull request.

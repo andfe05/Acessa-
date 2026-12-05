@@ -36,6 +36,8 @@ O Acessa+ resolve isso com uma ferramenta em português, feita para quem não é
 
 ## Funcionalidades
 
+São 16 funcionalidades, organizadas em 5 grupos.
+
 ### Análise
 - **Análise por URL:** qualquer site público pode ser analisado colando o endereço.
 - **Análise por HTML:** colando o código ou enviando um arquivo `.html`, para páginas em desenvolvimento ou que exigem login.
@@ -49,7 +51,9 @@ O Acessa+ resolve isso com uma ferramenta em português, feita para quem não é
 - **Relatório em PDF:** documento completo para enviar a quem cuida do site.
 
 ### Simuladores
+Quatro simuladores, reunidos na página Simuladores:
 - **Daltonismo:** a página vista com 4 tipos de daltonismo.
+- **Baixa visão:** a página com desfoque e redução de contraste, em diferentes níveis.
 - **Leitor de tela:** a ordem e a forma como um leitor de tela anuncia cada elemento, com leitura em voz alta.
 - **Navegação por teclado:** a ordem do foco ao apertar Tab e os elementos que o teclado não alcança.
 
@@ -153,28 +157,35 @@ STORAGE_KEY=
 acessa-mais/
 ├── prisma/                  # Esquema e migrações do banco (Igor)
 ├── public/                  # Frontend (HTML, CSS e JS), servido pelo Express
-│   ├── css/base.css         # Cores, fontes, layout e alto contraste
+│   ├── css/
+│   │   ├── base.css         # Cores, fontes, layout e alto contraste
+│   │   └── componentes.css  # Botões, campos, abas, cartões, selos, nota
+│   ├── img/                 # Logo (normal e alto contraste)
 │   ├── js/
 │   │   ├── api.js           # Funções que chamam a API
-│   │   ├── layout.js        # Cabeçalho, rodapé e VLibras
+│   │   ├── layout.js        # Cabeçalho, menu lateral, rodapé e VLibras
 │   │   ├── acessibilidade.js # Alto contraste e A+ / A−
-│   │   ├── componentes/     # Abas, modal, avisos acessíveis
+│   │   ├── componentes/     # Abas e outros componentes acessíveis
 │   │   ├── resultado/       # Tela de resultado
 │   │   ├── mapa/            # Mapa visual
-│   │   ├── simuladores/     # Daltonismo, leitor de tela, teclado
+│   │   ├── simuladores/     # Daltonismo, baixa visão, teclado, leitor de tela
 │   │   └── painel/          # Painel, histórico, observatório
 │   ├── mocks/               # Dados de exemplo (analise.json, observatorio.json, print)
 │   ├── index.html
 │   ├── analise.html
+│   ├── simuladores.html
 │   ├── relatorio.html
 │   ├── observatorio.html
 │   ├── aprenda.html
+│   ├── componentes.html     # Guia de componentes para o grupo do front
 │   └── ...
 ├── conteudo/
 │   └── regras.json          # Textos em português de cada regra
 ├── docs/
 │   ├── contrato-analise.md  # Formato do JSON da análise
-│   └── responsaveis.md      # Quem cuida de cada pasta
+│   ├── responsaveis.md      # Quem cuida de cada pasta
+│   ├── identidade-visual.pdf # Cores, fonte e logo
+│   └── telas.pdf            # Protótipos das telas
 ├── src/                     # Backend (Node.js + Express)
 │   ├── motor/               # Puppeteer, axe-core, regras do eMAG
 │   │   ├── emag/
@@ -186,6 +197,8 @@ acessa-mais/
 │   ├── pdf.js
 │   └── server.js
 ├── scripts/                 # testar-motor.js, gerar-mock.js e o script do observatório
+├── .claude/skills/          # Skills do Claude Code: minha-parte, checklist-acessibilidade
+├── CLAUDE.md                # Instruções do projeto para o Claude Code
 ├── CONTRIBUTING.md
 ├── Dockerfile               # Igor, a criar
 ├── .env.example

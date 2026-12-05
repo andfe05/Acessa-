@@ -36,6 +36,8 @@ entregar. Referências: `docs/identidade-visual.pdf`, `docs/telas.pdf` e o guia
 - [ ] Texto normal com contraste mínimo de 4,5:1; texto grande (24 px, ou 18,66 px em negrito) 3:1.
 - [ ] Bordas de campos e controles com pelo menos 3:1 (`--cor-borda-campo`).
 - [ ] A cor nunca é a única informação: selos de gravidade sempre com o texto escrito.
+- [ ] Gravidade com os 4 níveis do contrato (crítico, sério, moderado, leve), sem agrupar,
+      usando os selos `.selo--critico`, `.selo--serio`, `.selo--moderado` e `.selo--leve`.
 - [ ] Funciona no alto contraste (`html.alto-contraste`): fundo preto, texto branco, links e
       foco amarelos. Teste com o botão ◐ do cabeçalho.
 

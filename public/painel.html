@@ -4,11 +4,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Meu painel · Acessa+</title>
-    <meta name="description" content="Suas análises e sites acompanhados." />
+    <title>Minha conta · Acessa+</title>
+    <meta name="description" content="Suas análises, seus sites e suas preferências." />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231546A0'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23164E52'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,12 +23,25 @@
   <body>
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
 
+    <!-- TODO (Isaac): se a pessoa não estiver logada (GET /api/auth/eu responde 401), mandar para
+         /entrar.html. O login no servidor é do Igor. -->
     <main id="conteudo" tabindex="-1">
-      <h1>Meu painel</h1>
-      <p class="em-construcao">
-        Esta página ainda está em construção. Aqui vão a lista de análises e de sites e o botão
-        "Reanalisar".
-      </p>
+      <h1>Minha conta</h1>
+      <p>Gerencie suas análises, seus sites e suas preferências de acessibilidade.</p>
+      <div class="grade">
+        <section class="cartao" aria-labelledby="titulo-analises">
+          <h2 id="titulo-analises" class="cartao__titulo">Histórico de análises</h2>
+          <p class="em-construcao">Lista de análises com o botão "Reanalisar".</p>
+        </section>
+        <section class="cartao" aria-labelledby="titulo-sites">
+          <h2 id="titulo-sites" class="cartao__titulo">Meus sites</h2>
+          <p class="em-construcao">Sites acompanhados, com link para a evolução de cada um.</p>
+        </section>
+        <section class="cartao" aria-labelledby="titulo-dados">
+          <h2 id="titulo-dados" class="cartao__titulo">Dados da conta</h2>
+          <p class="em-construcao">Nome, e-mail e preferências de acessibilidade.</p>
+        </section>
+      </div>
     </main>
   </body>
 </html>

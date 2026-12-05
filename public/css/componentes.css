@@ -3,9 +3,8 @@
    pronto para copiar: /componentes.html
    Depende das variáveis de base.css.
 
-   NOTA SOBRE A GRAVIDADE: o contrato JSON tem 4 níveis (critico, serio, moderado, leve) e o
-   protótipo mostra só 3 (Graves, Moderados, Leves). Aqui existem os 4 selos. O grupo do
-   front decide se mostra os 4 ou se agrupa "critico" e "serio" como "Graves" na tela. */
+   Gravidade: 4 níveis, iguais aos do contrato JSON (critico, serio, moderado, leve). A
+   interface mostra os 4, cada um com o seu selo. */
 
 /* ---------- Botões ---------- */
 
@@ -259,8 +258,14 @@ html.alto-contraste .abas__aba[aria-selected='true'] {
 }
 
 * + .cartao,
-* + .grade {
+* + .grade,
+* + .abas {
   margin-top: var(--espaco-3);
+}
+
+/* Dentro da grade, quem dá o espaço é o gap. */
+.grade > * {
+  margin-top: 0;
 }
 
 .cartao > :first-child {
@@ -269,6 +274,67 @@ html.alto-contraste .abas__aba[aria-selected='true'] {
 
 .cartao__titulo {
   font-size: 1.25rem;
+}
+
+.cartao--estreito {
+  max-width: 32rem;
+}
+
+/* Cartão com ícone à esquerda (cartões dos simuladores e do guia). */
+.cartao-icone {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-3);
+}
+
+.cartao-icone__icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  aspect-ratio: 1;
+  background: var(--cor-apoio);
+  color: var(--cor-principal);
+  border-radius: var(--raio-grande);
+}
+
+.cartao-icone__icone svg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.cartao-icone__conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-1);
+}
+
+.cartao-icone__conteudo > * {
+  margin-top: 0;
+}
+
+.cartao-icone__conteudo .botao {
+  margin-top: var(--espaco-1);
+}
+
+html.alto-contraste .cartao-icone__icone {
+  border: 1px solid #ffffff;
+}
+
+@media (max-width: 30rem) {
+  .cartao-icone {
+    flex-direction: column;
+  }
+}
+
+/* Linha de botões no fim de um formulário ou cartão. */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-3);
 }
 
 /* Faixa de informação clara, como "Site analisado: exemplo.com.br". */
@@ -285,11 +351,18 @@ html.alto-contraste .faixa {
   border: 1px solid #ffffff;
 }
 
-/* Grade simples de cartões. */
+/* Grade simples de cartões. .grade--larga: cartões maiores (2 por linha no computador). */
 .grade {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: var(--espaco-3);
+  padding: 0;
+  list-style: none;
+  max-width: none;
+}
+
+.grade--larga {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
 }
 
 /* Aviso de página em construção (usado nos esqueletos). */

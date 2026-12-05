@@ -8,7 +8,7 @@
     <meta name="description" content="Compare duas análises do mesmo site." />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231546A0'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23164E52'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,10 +25,21 @@
 
     <main id="conteudo" tabindex="-1">
       <h1>Comparar análises</h1>
-      <p class="em-construcao">
-        Esta página ainda está em construção. Aqui vão os erros resolvidos, os novos e os que
-        continuam.
-      </p>
+      <p>Veja o que mudou entre duas análises do mesmo site.</p>
+      <div class="grade">
+        <section class="cartao" aria-labelledby="titulo-resolvidos">
+          <h2 id="titulo-resolvidos" class="cartao__titulo">Erros resolvidos</h2>
+          <p class="em-construcao">Problemas que estavam na análise antiga e não aparecem mais.</p>
+        </section>
+        <section class="cartao" aria-labelledby="titulo-novos">
+          <h2 id="titulo-novos" class="cartao__titulo">Erros novos</h2>
+          <p class="em-construcao">Problemas que surgiram na análise mais recente.</p>
+        </section>
+        <section class="cartao" aria-labelledby="titulo-continuam">
+          <h2 id="titulo-continuam" class="cartao__titulo">Erros que continuam</h2>
+          <p class="em-construcao">Problemas presentes nas duas análises.</p>
+        </section>
+      </div>
     </main>
   </body>
 </html>

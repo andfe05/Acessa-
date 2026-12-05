@@ -511,6 +511,48 @@
       </section>
 
       <!-- ===================================================================== -->
+      <section class="guia-secao" aria-labelledby="titulo-cartao-icone">
+        <h2 id="titulo-cartao-icone">Cartão com ícone</h2>
+        <p>
+          Usado nos cartões dos simuladores. Quando vários botões têm o mesmo texto ("Simular"),
+          complete o nome com texto visualmente oculto para o leitor de tela saber qual é qual.
+        </p>
+        <div class="guia-par">
+          <div class="guia-exemplo guia-exemplo--bloco" data-exemplo>
+            <article class="cartao cartao-icone">
+              <div class="cartao-icone__icone">
+                <svg
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M8 25h10l14-11v36L18 39H8z" />
+                  <path d="M42 24a11 11 0 0 1 0 16M48 18a19 19 0 0 1 0 28" />
+                </svg>
+              </div>
+              <div class="cartao-icone__conteudo">
+                <h3 class="cartao__titulo">Leitor de tela</h3>
+                <p>Ouça a leitura dos principais elementos da página.</p>
+                <a class="botao" href="/simuladores.html?simulador=leitor#simulador"
+                  >Simular<span class="visualmente-oculto"> leitor de tela</span></a
+                >
+              </div>
+            </article>
+          </div>
+          <pre
+            class="guia-codigo"
+            tabindex="0"
+            aria-label="HTML de exemplo: cartão com ícone"
+          ><code data-codigo></code></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
       <section class="guia-secao" aria-labelledby="titulo-selos">
         <h2 id="titulo-selos">Selo de gravidade</h2>
         <p>

@@ -8,7 +8,7 @@
     <meta name="description" content="Histórico da nota de acessibilidade de um site." />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231546A0'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23164E52'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,9 +25,21 @@
 
     <main id="conteudo" tabindex="-1">
       <h1>Evolução do site</h1>
-      <p class="em-construcao">
-        Esta página ainda está em construção. Aqui vai o gráfico da nota ao longo do tempo
-        (Chart.js).
+      <p class="faixa"><strong>Site:</strong> <span id="nome-site">exemplo.com.br</span></p>
+      <div class="grade grade--larga">
+        <section class="cartao" aria-labelledby="titulo-grafico">
+          <h2 id="titulo-grafico" class="cartao__titulo">Nota ao longo do tempo</h2>
+          <p class="em-construcao">
+            Gráfico da nota com Chart.js, com uma tabela equivalente para leitor de tela.
+          </p>
+        </section>
+        <section class="cartao" aria-labelledby="titulo-historico">
+          <h2 id="titulo-historico" class="cartao__titulo">Análises deste site</h2>
+          <p class="em-construcao">Lista das análises, com a opção de comparar duas delas.</p>
+        </section>
+      </div>
+      <p class="acoes">
+        <a class="botao botao--secundario" href="/comparar.html">Comparar análises</a>
       </p>
     </main>
   </body>

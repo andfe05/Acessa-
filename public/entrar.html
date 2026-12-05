@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-  <!-- Responsável: Isaac -->
+  <!-- Responsável: Isaac (o login no servidor é do Igor) -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +8,7 @@
     <meta name="description" content="Entre na sua conta para salvar e acompanhar as análises." />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231546A0'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23164E52'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,11 +25,40 @@
 
     <main id="conteudo" tabindex="-1">
       <h1>Entrar</h1>
-      <p class="em-construcao">
-        Esta página ainda está em construção. Aqui vão o login com e-mail e senha e o botão de
-        entrar com o Google.
-      </p>
+      <p>Entre na sua conta para salvar e acompanhar as análises.</p>
+
+      <!-- TODO (Isaac): enviar para POST /api/auth/entrar quando o Igor terminar o login. -->
+      <form id="form-conta" class="cartao cartao--estreito" method="post" novalidate>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required />
+        </div>
+        <p id="aviso-conta" class="campo__erro" role="alert"></p>
+        <div class="acoes">
+          <button type="submit" class="botao">Entrar</button>
+          <button type="button" class="botao botao--secundario" data-google>
+            Entrar com o Google
+          </button>
+        </div>
+      </form>
       <p>Ainda não tem conta? <a href="/cadastro.html">Cadastre-se</a>.</p>
     </main>
+    <script type="module">
+      // Esqueleto: o login ainda não existe no servidor. Avisa em vez de enviar a senha.
+      const form = document.getElementById('form-conta');
+      const aviso = document.getElementById('aviso-conta');
+      const avisar = () => {
+        aviso.textContent = 'O login ainda não está pronto. Em breve você poderá usar a sua conta.';
+      };
+      form.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        avisar();
+      });
+      form.querySelector('[data-google]').addEventListener('click', avisar);
+    </script>
   </body>
 </html>

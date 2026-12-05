@@ -23,6 +23,20 @@ problemas em português. Projeto de 9 estudantes de ADS do IFPI Campus Floriano.
 - Git: uma branch por tarefa, commits curtos em português (`feat:`, `fix:`, `docs:`, `style:`,
   `chore:`), pull request revisado por alguém do mesmo grupo. Nada direto na `main` sem pedido.
 
+## Telas e menu
+
+Menu lateral (em `layout.js`): Início (`index.html`), Resultado da análise (`analise.html`, com
+as abas Resumo, Problemas, Mapa visual e Relatório), Simuladores (`simuladores.html`), Guia de
+acessibilidade (`aprenda.html`, `regra.html`), Observatório (`observatorio.html`), Minha conta
+(`painel.html`; sem login, manda para `entrar.html`) e Sobre (`sobre.html`). Telas sem protótipo:
+`site.html`, `comparar.html`, `entrar.html`, `cadastro.html`.
+
+São 16 funcionalidades. Os **4 simuladores** ficam em `simuladores.html`, cada um num arquivo de
+`public/js/simuladores/`: `daltonismo.js`, `baixa-visao.js` e `teclado.js` (Brenda) e `leitor.js`
+(Maria Vitória).
+
+Para saber o que cabe a cada pessoa, use a skill `minha-parte`.
+
 ## Identidade visual e frontend
 
 - Identidade: `docs/identidade-visual.pdf`. Protótipos das telas: `docs/telas.pdf`.
@@ -37,5 +51,6 @@ problemas em português. Projeto de 9 estudantes de ADS do IFPI Campus Floriano.
   Nunca use como cor de texto, ícone, borda de campo ou contorno de foco. Só como fundo, com
   texto escuro por cima (`--cor-principal` ou `--cor-texto`).
 - Fonte Inter, texto de 16 px, títulos em negrito na cor principal. Espaçamentos: 8, 16, 24 e 32 px.
-- Gravidade: 4 níveis (`critico`, `serio`, `moderado`, `leve`), selos `.selo--*` sempre com texto.
+- Gravidade: 4 níveis (`critico`, `serio`, `moderado`, `leve`), iguais no contrato e na
+  interface. Mostre os 4, sem agrupar, com os selos `.selo--*` sempre com o texto escrito.
 - Antes de entregar qualquer tela ou componente, siga a skill `checklist-acessibilidade`.

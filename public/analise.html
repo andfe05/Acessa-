@@ -1,17 +1,14 @@
 <!doctype html>
 <html lang="pt-BR">
-  <!-- Responsável: Clara (tela e abas). Abas: Brenda (Mapa visual e teclado), Maria Vitória (Leitor de tela) -->
+  <!-- Responsável: Clara (tela, abas Resumo, Problemas e Relatório). Aba Mapa visual: Brenda -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Resultado da análise · Acessa+</title>
-    <meta
-      name="description"
-      content="Nota de acessibilidade, problemas encontrados e simuladores."
-    />
+    <meta name="description" content="Nota de acessibilidade e problemas encontrados no site." />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231546A0'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23164E52'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,16 +19,109 @@
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
     <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="/js/componentes/abas.js"></script>
   </head>
   <body>
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
 
     <main id="conteudo" tabindex="-1">
       <h1>Resultado da análise</h1>
+      <p>Veja a avaliação de acessibilidade do site e os problemas encontrados.</p>
       <p id="status-analise" role="status">Carregando a análise...</p>
-      <p class="em-construcao">
-        Esta página ainda está em construção. Aqui vão a nota, as abas Problemas, Mapa visual,
-        Simuladores e Relatório.
+
+      <div class="abas" data-abas>
+        <div class="abas__lista" role="tablist" aria-label="Seções do resultado">
+          <button
+            class="abas__aba"
+            role="tab"
+            id="aba-resumo"
+            aria-controls="painel-resumo"
+            aria-selected="true"
+          >
+            Resumo
+          </button>
+          <button
+            class="abas__aba"
+            role="tab"
+            id="aba-problemas"
+            aria-controls="painel-problemas"
+            aria-selected="false"
+          >
+            Problemas
+          </button>
+          <button
+            class="abas__aba"
+            role="tab"
+            id="aba-mapa"
+            aria-controls="painel-mapa"
+            aria-selected="false"
+          >
+            Mapa visual
+          </button>
+          <button
+            class="abas__aba"
+            role="tab"
+            id="aba-relatorio"
+            aria-controls="painel-relatorio"
+            aria-selected="false"
+          >
+            Relatório
+          </button>
+        </div>
+        <div
+          class="abas__painel"
+          role="tabpanel"
+          id="painel-resumo"
+          aria-labelledby="aba-resumo"
+          tabindex="0"
+        >
+          <p class="em-construcao">
+            Aqui vão a nota geral, as notas dos 4 princípios e a contagem por gravidade.
+            Responsável: Clara.
+          </p>
+        </div>
+        <div
+          class="abas__painel"
+          role="tabpanel"
+          id="painel-problemas"
+          aria-labelledby="aba-problemas"
+          tabindex="0"
+          hidden
+        >
+          <p class="em-construcao">
+            Aqui vai a lista de problemas com filtros por gravidade e por princípio. Responsável:
+            Clara.
+          </p>
+        </div>
+        <div
+          class="abas__painel"
+          role="tabpanel"
+          id="painel-mapa"
+          aria-labelledby="aba-mapa"
+          tabindex="0"
+          hidden
+        >
+          <p class="em-construcao">
+            Aqui vai o print com as caixas numeradas sobre cada erro. Responsável: Brenda.
+          </p>
+        </div>
+        <div
+          class="abas__painel"
+          role="tabpanel"
+          id="painel-relatorio"
+          aria-labelledby="aba-relatorio"
+          tabindex="0"
+          hidden
+        >
+          <p class="em-construcao">
+            Aqui vão o resumo para imprimir e o botão de baixar o PDF. Responsável: Clara.
+          </p>
+        </div>
+      </div>
+
+      <!-- TODO (Clara): levar o id da análise para os simuladores (simuladores.html?id=...). -->
+      <p class="acoes">
+        <a class="botao botao--secundario" href="/simuladores.html">Testar nos simuladores</a>
       </p>
     </main>
     <script type="module">
