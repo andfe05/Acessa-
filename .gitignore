@@ -25,3 +25,6 @@ desktop.ini
 
 # Configurações pessoais do Claude Code
 .claude/settings.local.json
+
+# Rascunhos locais
+mensagem-grupo.md

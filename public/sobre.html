@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
     <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="/js/componentes/carrossel.js"></script>
   </head>
   <body>
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
@@ -33,11 +34,234 @@
         português simples, o que precisa ser corrigido.
       </p>
 
-      <h2>Equipe</h2>
-      <p>
-        Projeto de estudantes de Análise e Desenvolvimento de Sistemas do IFPI Campus Floriano:
-        Alice, André, Brenda, Clara, Igor, Isaac, Kayk, Maria Vitória e Ysmael.
-      </p>
+      <section
+        class="secao-destaque carrossel"
+        data-carrossel
+        data-rotulo-ponto="Ir para a pessoa"
+        role="region"
+        aria-roledescription="carrossel"
+        aria-label="Equipe"
+      >
+        <div class="secao-destaque__cabecalho">
+          <h2 id="titulo-equipe">Equipe</h2>
+        </div>
+        <p class="equipe__grupos">
+          <span
+            >9 estudantes de <abbr title="Análise e Desenvolvimento de Sistemas">ADS</abbr> do IFPI
+            Campus Floriano, em dois grupos:</span
+          >
+          <span class="equipe__area equipe__area--front">Front-end</span>
+          <span class="equipe__area equipe__area--back">Back-end</span>
+        </p>
+        <div class="carrossel__corpo">
+          <button
+            type="button"
+            class="carrossel__seta"
+            data-carrossel-anterior
+            aria-label="Pessoa anterior"
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="m15 5-7 7 7 7" />
+            </svg>
+          </button>
+          <div class="carrossel__palco">
+            <div class="carrossel__trilho">
+              <div
+                class="carrossel__slide equipe__pessoa"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="1 de 9"
+                data-anuncio="Alice, Front-end"
+              >
+                <img
+                  class="equipe__foto"
+                  src="/img/equipe/alice.jpg"
+                  alt="Foto de Alice"
+                  width="88"
+                  height="88"
+                />
+                <p class="equipe__nome">Alice</p>
+                <p class="equipe__area equipe__area--front">Front-end</p>
+                <p class="equipe__funcao">Base visual, acessibilidade e apresentação</p>
+              </div>
+              <div
+                class="carrossel__slide equipe__pessoa"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="2 de 9"
+                data-anuncio="André, Back-end"
+              >
+                <img
+                  class="equipe__foto"
+                  src="/img/equipe/andre.jpg"
+                  alt="Foto de André"
+                  width="88"
+                  height="88"
+                />
+                <p class="equipe__nome">André</p>
+                <p class="equipe__area equipe__area--back">Back-end</p>
+                <p class="equipe__funcao">Rotas de análise, IA e relatório</p>
+              </div>
+              <div
+                class="carrossel__slide equipe__pessoa"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="3 de 9"
+                data-anuncio="Isaac, Front-end"
+              >
+                <img
+                  class="equipe__foto"
+                  src="/img/equipe/isaac.jpg"
+                  alt="Foto de Isaac"
+                  width="88"
+                  height="88"
+                />
+                <p class="equipe__nome">Isaac</p>
+                <p class="equipe__area equipe__area--front">Front-end</p>
+                <p class="equipe__funcao">Contas, histórico e observatório</p>
+              </div>
+              <div
+                class="carrossel__slide equipe__pessoa"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="4 de 9"
+                data-anuncio="Igor, Back-end"
+              >
+                <img
+                  class="equipe__foto"
+                  src="/img/equipe/igor.jpg"
+                  alt="Foto de Igor"
+                  width="88"
+                  height="88"
+                />
+                <p class="equipe__nome">Igor</p>
+                <p class="equipe__area equipe__area--back">Back-end</p>
+                <p class="equipe__funcao">Banco de dados, contas e infraestrutura</p>
+              </div>
+              <div
+                class="carrossel__slide equipe__pessoa"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="5 de 9"
+                data-anuncio="Maria Vitória, Front-end"
+              >
+                <img
+                  class="equipe__foto"
+                  src="/img/equipe/maria-vitoria.jpg"
+                  alt="Foto de Maria Vitória"
+                  width="88"
+                  height="88"
+                />
+                <p class="equipe__nome">Maria Vitória</p>
+                <p class="equipe__area equipe__area--front">Front-end</p>
+                <p class="equipe__funcao">Leitor de tela, textos e guia</p>
+              </div>
+              <div
+                class="carrossel__slide equipe__pessoa"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="6 de 9"
+                data-anuncio="Ysmael, Back-end"
+              >
+                <img
+                  class="equipe__foto"
+                  src="/img/equipe/ysmael.jpg"
+                  alt="Foto de Ysmael"
+                  width="88"
+                  height="88"
+                />
+                <p class="equipe__nome">Ysmael</p>
+                <p class="equipe__area equipe__area--back">Back-end</p>
+                <p class="equipe__funcao">Motor de análise, parte 1</p>
+              </div>
+              <div
+                class="carrossel__slide equipe__pessoa"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="7 de 9"
+                data-anuncio="Brenda, Front-end"
+              >
+                <img
+                  class="equipe__foto"
+                  src="/img/equipe/brenda.jpg"
+                  alt="Foto de Brenda"
+                  width="88"
+                  height="88"
+                />
+                <p class="equipe__nome">Brenda</p>
+                <p class="equipe__area equipe__area--front">Front-end</p>
+                <p class="equipe__funcao">Mapa visual e simuladores</p>
+              </div>
+              <div
+                class="carrossel__slide equipe__pessoa"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="8 de 9"
+                data-anuncio="Kayk, Back-end"
+              >
+                <img
+                  class="equipe__foto"
+                  src="/img/equipe/kayk.jpg"
+                  alt="Foto de Kayk"
+                  width="88"
+                  height="88"
+                />
+                <p class="equipe__nome">Kayk</p>
+                <p class="equipe__area equipe__area--back">Back-end</p>
+                <p class="equipe__funcao">Motor de análise, parte 2, e nota</p>
+              </div>
+              <div
+                class="carrossel__slide equipe__pessoa"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="9 de 9"
+                data-anuncio="Maria Clara, Front-end"
+              >
+                <img
+                  class="equipe__foto"
+                  src="/img/equipe/maria-clara.jpg"
+                  alt="Foto de Maria Clara"
+                  width="88"
+                  height="88"
+                />
+                <p class="equipe__nome">Maria Clara</p>
+                <p class="equipe__area equipe__area--front">Front-end</p>
+                <p class="equipe__funcao">Tela de resultado e relatório</p>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="carrossel__seta"
+            data-carrossel-proximo
+            aria-label="Próxima pessoa"
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
 
       <h2 id="acessibilidade">Declaração de acessibilidade</h2>
       <p>O Acessa+ segue a WCAG 2.1 nível AA e o eMAG. Recursos disponíveis em todas as páginas:</p>

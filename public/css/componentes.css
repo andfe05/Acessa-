@@ -503,3 +503,306 @@ html.alto-contraste .selo__numero {
 html.alto-contraste .nota__anel {
   background: conic-gradient(#ffe600 calc(var(--nota) * 1%), #555555 0);
 }
+
+/* ---------- Seção em destaque ---------- */
+/* Bloco com fundo claro que agrupa título, texto e conteúdo (ex.: a Equipe, na página Sobre). */
+
+.secao-destaque {
+  padding: var(--espaco-4);
+  background: var(--cor-fundo-secao);
+  border-radius: var(--raio);
+}
+
+* + .secao-destaque {
+  margin-top: var(--espaco-3);
+}
+
+/* O que vem depois da seção fica bem separado, para não competir com ela. */
+.secao-destaque + * {
+  margin-top: var(--espaco-4);
+}
+
+html.alto-contraste .secao-destaque {
+  border: 2px solid #ffffff;
+}
+
+/* Cabeçalho numa linha: título à esquerda, ações à direita. */
+.secao-destaque__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+}
+
+.secao-destaque__cabecalho > * {
+  margin-top: 0;
+}
+
+@media (max-width: 36rem) {
+  .secao-destaque {
+    padding: var(--espaco-3) var(--espaco-2);
+  }
+}
+
+/* ---------- Carrossel ---------- */
+/* Comportamento em js/componentes/carrossel.js. Sem JavaScript, os cartões ficam em grade.
+   Com JavaScript (.carrossel--ativo), os cartões ficam lado a lado, todos do mesmo tamanho,
+   com as setas nas laterais: 5 visíveis em áreas largas, 3 em médias e 1 em estreitas (e
+   sempre 1 em telas de até 600 px). O do meio é o atual. */
+
+/* Seta anterior → cartões → seta próxima, na mesma ordem do HTML (e do Tab). */
+.carrossel__corpo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  margin-top: var(--espaco-3);
+}
+
+.carrossel__seta {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-principal);
+  border: 2px solid var(--cor-principal);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.carrossel__seta:hover {
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+}
+
+.carrossel__seta svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.carrossel__palco {
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.carrossel__trilho {
+  --vao-cartoes: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: var(--vao-cartoes);
+}
+
+.carrossel--ativo .carrossel__palco {
+  overflow: hidden;
+  /* Espaço para a sombra do cartão atual não ser cortada. */
+  padding-block: 10px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* Todos os cartões na mesma célula do grid: a altura da linha é a do cartão mais alto,
+   então todos ficam do mesmo tamanho e alinhados pela base. */
+.carrossel--ativo .carrossel__trilho {
+  --largura-cartao: min(100cqi, 17rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: 'cartao';
+  justify-items: center;
+  gap: 0;
+}
+
+@container (min-width: 24rem) {
+  .carrossel--ativo .carrossel__trilho {
+    --largura-cartao: calc((100cqi - 2 * var(--vao-cartoes)) / 3);
+  }
+}
+
+@container (min-width: 46rem) {
+  .carrossel--ativo .carrossel__trilho {
+    --largura-cartao: calc((100cqi - 4 * var(--vao-cartoes)) / 5);
+  }
+}
+
+.carrossel--ativo .carrossel__slide {
+  grid-area: cartao;
+  width: var(--largura-cartao);
+  transform: translateX(calc(var(--pos, 0) * (var(--largura-cartao) + var(--vao-cartoes))));
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.4s;
+}
+
+/* Áreas estreitas: só o cartão atual. */
+.carrossel--ativo .carrossel__slide:not([data-distancia='0']) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@container (min-width: 24rem) {
+  .carrossel--ativo .carrossel__slide[data-distancia='1'] {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@container (min-width: 46rem) {
+  .carrossel--ativo .carrossel__slide[data-distancia='2'] {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Celular (até 600 px): um cartão por vez, com as setas nas laterais. */
+@media (max-width: 37.5rem) {
+  .carrossel--ativo .carrossel__trilho {
+    --largura-cartao: min(100cqi, 17rem);
+  }
+
+  .carrossel--ativo .carrossel__slide[data-distancia='1'],
+  .carrossel--ativo .carrossel__slide[data-distancia='2'] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* O cartão atual se destaca só com a borda na cor principal e uma sombra leve. */
+.carrossel--ativo .carrossel__slide[data-distancia='0'] {
+  border-color: var(--cor-principal);
+  box-shadow: 0 6px 16px rgb(22 78 82 / 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrossel--ativo .carrossel__slide {
+    transition: none;
+  }
+}
+
+/* Bolinhas: área de toque de 24 px, o ponto visível é menor. */
+.carrossel__pontos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: var(--espaco-2);
+}
+
+.carrossel__ponto {
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.carrossel__ponto::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--cor-principal);
+  border-radius: 999px;
+}
+
+.carrossel__ponto[aria-current='true']::before {
+  width: 1.5rem;
+  background: var(--cor-principal);
+}
+
+.carrossel__ponto:hover::before {
+  background: var(--cor-principal);
+}
+
+/* ---------- Equipe ---------- */
+/* Cartão de cada integrante: foto, nome, área (front ou back) e função.
+   Nenhum texto abaixo de 14 px (0,875rem). */
+
+.equipe__grupos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1);
+  margin-top: var(--espaco-1);
+}
+
+.equipe__pessoa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-1);
+  padding: var(--espaco-2) 12px;
+  text-align: center;
+  background: var(--cor-fundo);
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.equipe__pessoa > * {
+  margin-top: 0;
+}
+
+.equipe__foto {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: cover;
+  border: 3px solid var(--cor-fundo);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--cor-destaque);
+}
+
+.equipe__nome {
+  margin-top: 4px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-wrap: balance;
+  color: var(--cor-principal);
+}
+
+/* Área: back-end com a cor principal, front-end com o verde-água (texto escuro). */
+.equipe__area {
+  display: inline-block;
+  padding: 2px 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  border-radius: 999px;
+}
+
+.equipe__area--back {
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+}
+
+.equipe__area--front {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+
+.equipe__funcao {
+  color: var(--cor-texto-2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+html.alto-contraste .equipe__area {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+html.alto-contraste .equipe__foto {
+  border-color: #000000;
+  box-shadow: 0 0 0 3px #ffe600;
+}
+
+html.alto-contraste .carrossel--ativo .carrossel__slide[data-distancia='0'] {
+  border-width: 3px;
+  box-shadow: none;
+}

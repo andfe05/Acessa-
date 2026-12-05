@@ -21,6 +21,7 @@
   --cor-sobre-principal: #ffffff; /* texto sobre a cor principal */
   --cor-sobre-destaque: var(--cor-principal); /* texto sobre o verde-água (6,2:1) */
   --cor-destaque-claro: #e3f2ef; /* fundo bem claro, ex.: "Site analisado" */
+  --cor-fundo-secao: #f4f9f8; /* fundo bem leve de seções em destaque (derivado do verde-água) */
   --cor-texto-2: #4f5b62; /* texto secundário (7:1 com o branco) */
   --cor-borda: #d3dfe0; /* bordas decorativas de cartões e divisórias */
   --cor-borda-campo: #5f7377; /* borda de campos e controles (5:1, mínimo 3:1) */
@@ -66,6 +67,7 @@ html.alto-contraste {
   --cor-destaque: #ffe600;
   --cor-sobre-destaque: #000000;
   --cor-destaque-claro: #000000;
+  --cor-fundo-secao: #000000;
   --cor-texto: #ffffff;
   --cor-texto-2: #ffffff;
   --cor-fundo: #000000;
