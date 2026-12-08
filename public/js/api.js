@@ -45,6 +45,32 @@ export function iniciarAnalise({ url, html }) {
   });
 }
 
+/** Tamanho máximo do HTML aceito pelo servidor (2 MB). */
+export const TAMANHO_MAXIMO_HTML = 2 * 1024 * 1024;
+
+/**
+ * Lê um arquivo .html escolhido pelo usuário (input type="file") e devolve o texto,
+ * pronto para iniciarAnalise({ html }). Lança erro com mensagem em português se não der.
+ *
+ * Exemplo:
+ *   const html = await lerArquivoHtml(campoArquivo.files[0]);
+ *   const { id } = await iniciarAnalise({ html });
+ *
+ * @param {File} arquivo
+ * @returns {Promise<string>}
+ */
+export async function lerArquivoHtml(arquivo) {
+  if (!arquivo) throw new Error('Escolha um arquivo HTML para analisar.');
+  const ehHtml = /\.(html?|xhtml)$/i.test(arquivo.name) || /html/.test(arquivo.type);
+  if (!ehHtml) throw new Error('O arquivo precisa ser uma página HTML (.html ou .htm).');
+  if (arquivo.size > TAMANHO_MAXIMO_HTML) {
+    throw new Error('O arquivo passa do limite de 2 MB.');
+  }
+  const texto = await arquivo.text();
+  if (!texto.trim()) throw new Error('O arquivo está vazio.');
+  return texto;
+}
+
 /**
  * Busca uma análise pelo id. Enquanto status for "processando", os campos do resultado vêm null.
  * @param {string} id

@@ -216,10 +216,25 @@ clicáveis que o teclado **não** alcança.
 
 ### `POST /api/analises`
 
-Corpo: `{ "url": "https://..." }` **ou** `{ "html": "<html>..." }` (até 2 MB).
+Corpo: `{ "url": "https://..." }` **ou** `{ "html": "<html>..." }` (até 2 MB). A `url` pode vir
+sem `https://` (ex.: `"www.pi.gov.br"`): o servidor completa.
 
-- `202` → `{ "id": "..." }`
-- `400` → `{ "erro": "Envie o endereço do site (url) ou o código HTML (html) para analisar." }`
+- `202` → `{ "id": "..." }`. A análise começa com status `"processando"` e roda em segundo plano.
+- `400` → `{ "erro": "Envie o endereço do site (url) ou o código HTML (html) para analisar." }`,
+  endereço inválido ou endereço de rede interna (bloqueado no site publicado).
+
+Para enviar um **arquivo** `.html`, leia o arquivo no navegador com `lerArquivoHtml()` de
+`public/js/api.js` e mande o texto como `{ "html": "..." }`.
+
+Quando a análise termina com `status: "erro"`, a `mensagem` explica o motivo em português.
+Exemplos: endereço não encontrado, site fora do ar, mais de 30 segundos para responder, página
+com erro 404/403/500, análise com mais de 2 minutos.
+
+### `GET /api/analises/:id`
+
+- `200` → a análise no formato descrito acima.
+- `404` → `{ "erro": "Análise não encontrada. Confira o endereço da página." }`
+- O id `"mock"` sempre devolve `public/mocks/analise.json`, mesmo com `USAR_MOCK=false`.
 
 ### `POST /api/analises/:id/correcao`
 
@@ -266,7 +281,7 @@ mostrar ao usuário.
 | Status | Quando                                                           |
 | ------ | ---------------------------------------------------------------- |
 | `400`  | Dados inválidos (falta url/html, URL malformada, JSON inválido). |
-| `404`  | Rota da API não existe.                                          |
+| `404`  | Rota da API não existe, ou análise não encontrada.               |
 | `413`  | Corpo maior que 2 MB.                                            |
 | `501`  | Rota ainda não implementada.                                     |
 | `500`  | Erro inesperado no servidor.                                     |
