@@ -10,6 +10,8 @@ import { prisma } from '../db.js';
 import { criarAnalise, paraContrato } from '../analise/processar.js';
 import { bloquearRedeInterna, hostPermitido } from '../analise/seguranca.js';
 import { ErroIA, gerarCorrecao } from '../ia/index.js';
+import { ErroAnalise } from '../analise/erros.js';
+import { gerarPdf } from '../pdf.js';
 
 const router = Router();
 
@@ -36,10 +38,6 @@ function lerUrl(texto) {
   } catch {
     return null;
   }
-}
-
-function naoImplementado(res) {
-  res.status(501).json({ erro: 'Ainda não implementado' });
 }
 
 const CORRECAO_EXEMPLO = {
@@ -166,9 +164,39 @@ router.post('/:id/correcao', async (req, res) => {
 });
 
 // GET /api/analises/:id/pdf
-router.get('/:id/pdf', (_req, res) => {
-  // TODO (André): gerar o PDF com src/pdf.js a partir de relatorio.html.
-  naoImplementado(res);
+// Baixa o relatório em PDF (gerado a partir de public/relatorio.html, página da Clara).
+router.get('/:id/pdf', async (req, res) => {
+  const id = req.params.id;
+  let nome = 'exemplo';
+
+  if (!usarMock() && id !== 'mock') {
+    const analise = await prisma.analise.findUnique({ where: { id } });
+    if (!analise) {
+      return res
+        .status(404)
+        .json({ erro: 'Análise não encontrada. Confira o endereço da página.' });
+    }
+    if (analise.status !== 'concluida') {
+      return res.status(409).json({ erro: 'A análise ainda não terminou. Espere o resultado.' });
+    }
+    nome = analise.url ? new URL(analise.url).hostname.replace(/^www\./, '') : 'codigo-html';
+  }
+
+  let pdf;
+  try {
+    pdf = await gerarPdf(id);
+  } catch (erro) {
+    if (erro instanceof ErroAnalise) return res.status(500).json({ erro: erro.mensagem });
+    throw erro;
+  }
+
+  const data = new Date().toISOString().slice(0, 10);
+  res.set({
+    'Content-Type': 'application/pdf',
+    'Content-Disposition': `attachment; filename="relatorio-acessibilidade-${nome}-${data}.pdf"`,
+    'Cache-Control': 'no-store',
+  });
+  return res.send(Buffer.from(pdf));
 });
 
 export default router;
