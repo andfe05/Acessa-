@@ -18,6 +18,7 @@
     />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
+    <link rel="stylesheet" href="/css/resultado.css" />
     <script type="module" src="/js/layout.js"></script>
     <script type="module" src="/js/componentes/abas.js"></script>
   </head>
@@ -27,7 +28,8 @@
     <main id="conteudo" tabindex="-1">
       <h1>Resultado da análise</h1>
       <p>Veja a avaliação de acessibilidade do site e os problemas encontrados.</p>
-      <p id="status-analise" role="status">Carregando a análise...</p>
+      <!-- Só para o leitor de tela: anuncia quando a análise termina (o resto está na aba). -->
+      <p id="status-analise" class="visualmente-oculto" role="status">Carregando a análise...</p>
 
       <div class="abas" data-abas>
         <div class="abas__lista" role="tablist" aria-label="Seções do resultado">
@@ -75,10 +77,7 @@
           aria-labelledby="aba-resumo"
           tabindex="0"
         >
-          <p class="em-construcao">
-            Aqui vão a nota geral, as notas dos 4 princípios e a contagem por gravidade.
-            Responsável: Clara.
-          </p>
+          <p>Carregando a análise...</p>
         </div>
         <div
           class="abas__painel"
@@ -119,27 +118,64 @@
         </div>
       </div>
 
-      <!-- TODO (Clara): levar o id da análise para os simuladores (simuladores.html?id=...). -->
       <p class="acoes">
-        <a class="botao botao--secundario" href="/simuladores.html">Testar nos simuladores</a>
+        <a id="link-simuladores" class="botao botao--secundario" href="/simuladores.html"
+          >Testar nos simuladores</a
+        >
       </p>
     </main>
     <script type="module">
-      // Exemplo mínimo de integração com a API. A Clara substitui pela tela de verdade.
       import { aguardarAnalise } from '/js/api.js';
+      import { classificar, mostrarEspera, mostrarResumo } from '/js/resultado/resumo.js';
 
       const status = document.getElementById('status-analise');
+      const painelResumo = document.getElementById('painel-resumo');
       const id = new URLSearchParams(location.search).get('id') ?? 'mock';
+
+      document.getElementById('link-simuladores').href =
+        '/simuladores.html?id=' + encodeURIComponent(id);
+
+      let pararEspera = null;
       try {
-        const analise = await aguardarAnalise(id);
+        const analise = await aguardarAnalise(id, {
+          aoAtualizar: (a) => {
+            if (a.status === 'processando' && !pararEspera) {
+              status.textContent = 'Analisando o site. Isso costuma levar de 10 a 30 segundos.';
+              pararEspera = mostrarEspera(painelResumo);
+            }
+          },
+        });
+        pararEspera?.();
+
+        mostrarResumo(painelResumo, analise, {
+          aoVerTodos: () => {
+            const aba = document.getElementById('aba-problemas');
+            aba.click();
+            aba.focus();
+          },
+        });
         status.textContent =
-          'Análise carregada: nota geral ' +
-          analise.nota.geral +
-          ', ' +
-          analise.problemas.length +
-          ' problemas encontrados.';
+          `Análise concluída. Nota geral ${analise.nota.geral} de 100, ` +
+          `${classificar(analise.nota.geral).nome.toLowerCase()}.`;
       } catch (e) {
-        status.textContent = e.message;
+        pararEspera?.();
+        const erro = document.createElement('div');
+        erro.className = 'cartao';
+        const titulo = document.createElement('h2');
+        titulo.className = 'cartao__titulo';
+        titulo.textContent = 'Não foi possível analisar';
+        const texto = document.createElement('p');
+        texto.textContent = e.message;
+        const acoes = document.createElement('p');
+        acoes.className = 'acoes';
+        const voltar = document.createElement('a');
+        voltar.className = 'botao';
+        voltar.href = '/';
+        voltar.textContent = 'Fazer outra análise';
+        acoes.append(voltar);
+        erro.append(titulo, texto, acoes);
+        painelResumo.replaceChildren(erro);
+        status.textContent = 'Não foi possível analisar. ' + e.message;
       }
     </script>
   </body>
