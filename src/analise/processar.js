@@ -16,17 +16,27 @@ import { carregarRegras, juntarTextos } from './textos.js';
 const PASTA_PRINTS_LOCAIS = fileURLToPath(new URL('../../public/prints/', import.meta.url));
 
 /**
- * Cria a análise no banco e coloca o processamento na fila. Não espera o motor terminar.
+ * Cria a análise no banco e coloca o processamento na fila.
  *
  * Se o usuário estiver logado e enviou uma URL, a análise fica ligada ao site dele
- * (tabela Site), para aparecer no histórico (rotas do Igor).
+ * (tabela Site), para aparecer no histórico (rotas do Igor). O observatório passa o siteId
+ * direto (sites sem dono).
  *
- * @param {{ url?: string, html?: string, usuarioId?: string | null }} entrada
+ * @param {{
+ *   url?: string, html?: string, usuarioId?: string | null, siteId?: string | null,
+ *   esperar?: boolean
+ * }} entrada  esperar: true espera o motor terminar (usado pelo observatório); por padrão
+ *   devolve na hora e o motor roda em segundo plano
  * @returns {Promise<string>} O id da análise
  */
-export async function criarAnalise({ url, html, usuarioId = null }) {
-  let siteId = null;
-  if (usuarioId && url) {
+export async function criarAnalise({
+  url,
+  html,
+  usuarioId = null,
+  siteId = null,
+  esperar = false,
+}) {
+  if (!siteId && usuarioId && url) {
     const site = await prisma.site.upsert({
       where: { usuarioId_url: { usuarioId, url } },
       update: {},
@@ -39,10 +49,13 @@ export async function criarAnalise({ url, html, usuarioId = null }) {
     data: { origem: url ? 'url' : 'html', url: url ?? null, usuarioId, siteId },
   });
 
-  // Roda em segundo plano: a rota responde na hora e a tela consulta o status.
-  enfileirar(() => processarAnalise(analise.id, url ? { url } : { html })).catch((erro) =>
-    console.error(`Falha ao processar a análise ${analise.id}:`, erro),
-  );
+  const tarefa = enfileirar(() => processarAnalise(analise.id, url ? { url } : { html }));
+  if (esperar) {
+    await tarefa;
+  } else {
+    // Roda em segundo plano: a rota responde na hora e a tela consulta o status.
+    tarefa.catch((erro) => console.error(`Falha ao processar a análise ${analise.id}:`, erro));
+  }
 
   return analise.id;
 }

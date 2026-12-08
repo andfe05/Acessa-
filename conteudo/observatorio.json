@@ -1,0 +1,139 @@
+{
+  "_sobre": "Sites do Observatório (ranking de acessibilidade dos sites públicos do Piauí). Para incluir um site, acrescente um item em \"sites\" com id (único, sem acento), nome, tipo (chave de \"tipos\") e url. Depois rode npm run atualizar-observatorio.",
+  "tipos": {
+    "estado": "Governo do Estado",
+    "prefeitura": "Prefeitura",
+    "legislativo": "Poder Legislativo",
+    "justica": "Justiça e controle",
+    "educacao": "Educação",
+    "saude": "Saúde"
+  },
+  "sites": [
+    {
+      "id": "governo-piaui",
+      "nome": "Governo do Estado do Piauí",
+      "tipo": "estado",
+      "url": "https://www.pi.gov.br/"
+    },
+    {
+      "id": "sefaz-pi",
+      "nome": "Secretaria da Fazenda do Piauí (Sefaz)",
+      "tipo": "estado",
+      "url": "https://portal.sefaz.pi.gov.br/"
+    },
+    {
+      "id": "seduc-pi",
+      "nome": "Secretaria da Educação do Piauí (Seduc)",
+      "tipo": "educacao",
+      "url": "https://seduc.pi.gov.br/"
+    },
+    {
+      "id": "assembleia-pi",
+      "nome": "Assembleia Legislativa do Piauí",
+      "tipo": "legislativo",
+      "url": "https://www.al.pi.leg.br/"
+    },
+    {
+      "id": "camara-teresina",
+      "nome": "Câmara Municipal de Teresina",
+      "tipo": "legislativo",
+      "url": "https://www.teresina.pi.leg.br/"
+    },
+    {
+      "id": "tjpi",
+      "nome": "Tribunal de Justiça do Piauí",
+      "tipo": "justica",
+      "url": "https://www.tjpi.jus.br/"
+    },
+    {
+      "id": "mppi",
+      "nome": "Ministério Público do Piauí",
+      "tipo": "justica",
+      "url": "https://www.mppi.mp.br/internet/"
+    },
+    {
+      "id": "tce-pi",
+      "nome": "Tribunal de Contas do Estado do Piauí",
+      "tipo": "justica",
+      "url": "https://www.tcepi.tc.br/"
+    },
+    {
+      "id": "ufpi",
+      "nome": "Universidade Federal do Piauí (UFPI)",
+      "tipo": "educacao",
+      "url": "https://ufpi.br/"
+    },
+    {
+      "id": "ifpi",
+      "nome": "Instituto Federal do Piauí (IFPI)",
+      "tipo": "educacao",
+      "url": "https://www.ifpi.edu.br/"
+    },
+    {
+      "id": "uespi",
+      "nome": "Universidade Estadual do Piauí (Uespi)",
+      "tipo": "educacao",
+      "url": "https://uespi.br/"
+    },
+    {
+      "id": "prefeitura-teresina",
+      "nome": "Prefeitura de Teresina",
+      "tipo": "prefeitura",
+      "url": "https://www.teresina.pi.gov.br/"
+    },
+    {
+      "id": "prefeitura-parnaiba",
+      "nome": "Prefeitura de Parnaíba",
+      "tipo": "prefeitura",
+      "url": "https://parnaiba.pi.gov.br/"
+    },
+    {
+      "id": "prefeitura-picos",
+      "nome": "Prefeitura de Picos",
+      "tipo": "prefeitura",
+      "url": "https://www2.picos.pi.gov.br/"
+    },
+    {
+      "id": "prefeitura-floriano",
+      "nome": "Prefeitura de Floriano",
+      "tipo": "prefeitura",
+      "url": "https://floriano.pi.gov.br/"
+    },
+    {
+      "id": "prefeitura-piripiri",
+      "nome": "Prefeitura de Piripiri",
+      "tipo": "prefeitura",
+      "url": "https://www.piripiri.pi.gov.br/"
+    },
+    {
+      "id": "prefeitura-campo-maior",
+      "nome": "Prefeitura de Campo Maior",
+      "tipo": "prefeitura",
+      "url": "https://campomaior.pi.gov.br/"
+    },
+    {
+      "id": "prefeitura-barras",
+      "nome": "Prefeitura de Barras",
+      "tipo": "prefeitura",
+      "url": "https://www.barras.pi.gov.br/"
+    },
+    {
+      "id": "prefeitura-oeiras",
+      "nome": "Prefeitura de Oeiras",
+      "tipo": "prefeitura",
+      "url": "https://oeiras.pi.gov.br/oeiras"
+    },
+    {
+      "id": "prefeitura-esperantina",
+      "nome": "Prefeitura de Esperantina",
+      "tipo": "prefeitura",
+      "url": "https://esperantina.pi.gov.br/esperantina"
+    },
+    {
+      "id": "prefeitura-sao-raimundo-nonato",
+      "nome": "Prefeitura de São Raimundo Nonato",
+      "tipo": "prefeitura",
+      "url": "https://saoraimundononato.pi.gov.br/"
+    }
+  ]
+}
