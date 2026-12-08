@@ -16,6 +16,7 @@ const PORTA = Number(process.env.PORT) || 3000;
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
 // Limite de 2 MB para caber o HTML colado pelo usuário.
 app.use(express.json({ limit: '2mb' }));
