@@ -170,10 +170,16 @@ Posição em **pixels do print**, com origem no **canto superior esquerdo** da i
 Para desenhar a caixa sobre o print mostrado num tamanho diferente, multiplique tudo pela escala:
 `escala = larguraDaImagemNaTela / screenshot.largura`.
 
-A `caixa` vem `null` quando o problema não está num elemento específico, como a falta do atributo
-`lang` (seletor `"html"`) ou do link "Ir para o conteúdo". O mapa visual mostra esses problemas
-numa lista à parte ("Problemas da página inteira"). Elementos abaixo do limite de 8.000 px do
-Já os elementos que ficam além dos 8.000 px do print vêm com `y` maior que
+A `caixa` vem `null` quando não há o que desenhar no print:
+
+- o problema não está num elemento específico, como a falta do atributo `lang` (seletor `"html"`)
+  ou do link "Ir para o conteúdo";
+- o elemento não aparece na tela (escondido, com 1 px ou totalmente fora da página, como um link
+  "Ir para o conteúdo" que só aparece ao receber o foco);
+- o elemento está dentro de um iframe ou de um shadow DOM (o seletor tem `" >>> "`).
+
+O mapa visual mostra esses problemas numa lista à parte ("Problemas da página inteira"). Já os
+elementos que ficam além dos 8.000 px do print vêm com caixa, mas com `y` maior que
 `screenshot.altura`: não desenhe essas caixas.
 
 ---

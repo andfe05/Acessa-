@@ -38,7 +38,7 @@ export const TEMPO_LIMITE_MS = 30_000;
  * @property {string} regra       Id da regra da axe-core (ex.: "image-alt") ou do eMAG (ex.: "emag-teclado")
  * @property {'axe' | 'emag'} fonte
  * @property {Principio} principio
- * @property {'A' | 'AA'} nivel
+ * @property {'A' | 'AA' | null} nivel  null para regras do eMAG sem critério WCAG equivalente
  * @property {Gravidade} gravidade
  * @property {string} titulo
  * @property {string} explicacao
@@ -47,10 +47,33 @@ export const TEMPO_LIMITE_MS = 30_000;
  * @property {{ wcag: string[], emag: string[] }} referencias
  * @property {Ocorrencia[]} ocorrencias
  *
+ * @typedef {object} OcorrenciaMotor  Ocorrência como sai do motor, antes de a rota dar o id.
+ * @property {string} seletor
+ * @property {string} html
+ * @property {Caixa | null} caixa  null até medirPosicoes() preencher
+ *
+ * @typedef {object} ProblemaMotor  Problema como sai do motor (axe.js e emag/), antes de a
+ *   rota juntar os textos de conteudo/regras.json e dar os ids "p1", "p1-o1"...
+ * @property {string} regra
+ * @property {'axe' | 'emag'} fonte
+ * @property {Principio} principio
+ * @property {'A' | 'AA' | null} nivel
+ * @property {Gravidade} gravidade
+ * @property {string} tituloOriginal  Título de reserva: o da axe-core (em inglês) ou o do eMAG
+ *   (em português), usado quando a regra ainda não tem texto em conteudo/regras.json
+ * @property {OcorrenciaMotor[]} ocorrencias
+ *
  * @typedef {object} RegraAprovada
  * @property {string} regra
  * @property {'axe' | 'emag'} fonte
  * @property {Principio} principio
+ * @property {Gravidade | null} gravidade  Do eMAG sempre vem. Da axe-core vem null, porque
+ *   ela não informa a gravidade das regras em que a página passou.
+ *
+ * @typedef {object} Print  Print da página, ainda não enviado ao armazenamento.
+ * @property {Uint8Array} imagem  PNG
+ * @property {number} largura     Sempre LARGURA_JANELA (1366)
+ * @property {number} altura      No máximo ALTURA_MAXIMA_PRINT (8.000)
  *
  * @typedef {object} ItemLeitor
  * @property {number} ordem
@@ -115,14 +138,15 @@ export async function abrirPagina(navegador, { url, html }) {
 }
 
 /**
- * Analisa um site e devolve o resultado no formato do contrato (sem id, status e datas,
- * que a rota acrescenta).
+ * Analisa um site e devolve o resultado do motor. A rota completa o resultado antes de salvar:
+ * envia o print ao armazenamento (vira "screenshot"), junta os textos de conteudo/regras.json
+ * aos problemas e acrescenta id, status e datas.
  *
  * Ordem: abrir a página → axe → eMAG → leitor → teclado → posições → print → nota.
  *
  * @param {{ url?: string, html?: string }} entrada
  * @returns {Promise<{
- *   nota: Nota, resumo: Resumo, screenshot: Screenshot, problemas: Problema[],
+ *   nota: Nota, resumo: Resumo, print: Print, problemas: ProblemaMotor[],
  *   leitorDeTela: ItemLeitor[], ordemTeclado: ItemTeclado[], duracaoMs: number
  * }>}
  */
@@ -149,8 +173,8 @@ export async function analisar({ url, html }) {
     // 6. Posição de cada ocorrência no print (Ysmael)
     const problemas = await medirPosicoes(page, [...axe.problemas, ...emag.problemas]);
 
-    // 7. Print da página inteira (Ysmael)
-    const screenshot = await tirarPrint(page);
+    // 7. Print da página inteira (Ysmael). A rota envia ao armazenamento.
+    const print = await tirarPrint(page);
 
     // 8. Nota (Kayk)
     const { nota, resumo } = calcularNota({
@@ -161,7 +185,7 @@ export async function analisar({ url, html }) {
     return {
       nota,
       resumo,
-      screenshot,
+      print,
       problemas,
       leitorDeTela: itensLeitor,
       ordemTeclado: itensTeclado,
