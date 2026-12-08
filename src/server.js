@@ -71,11 +71,14 @@ app.listen(PORTA, () => {
   if (process.env.USAR_MOCK === 'true') {
     console.log('USAR_MOCK=true: as rotas de análise e do observatório usam public/mocks/.');
   } else if (process.env.DATABASE_URL) {
-    marcarInterrompidas()
-      .then((total) => {
-        if (total)
-          console.log(`${total} análise(s) interrompida(s) pelo reinício marcada(s) como erro.`);
-      })
-      .catch((erro) => console.error('Não foi possível conferir as análises interrompidas:', erro));
+    // Ao subir e a cada 5 minutos, marca como erro as análises que ficaram presas.
+    const conferir = () =>
+      marcarInterrompidas()
+        .then((total) => {
+          if (total) console.log(`${total} análise(s) interrompida(s) marcada(s) como erro.`);
+        })
+        .catch((erro) => console.error('Não foi possível conferir as análises presas:', erro));
+    conferir();
+    setInterval(conferir, 5 * 60 * 1000).unref();
   }
 });

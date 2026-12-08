@@ -248,6 +248,16 @@ Corpo: `{ "problemaId": "p1", "ocorrenciaId": "p1-o1" }`
 }
 ```
 
+- `codigoAntes` é o trecho do HTML da ocorrência (o mesmo de `ocorrencias[].html`).
+- Leva de 1 a 15 segundos (a IA responde na hora). Pedir de novo a mesma ocorrência devolve a
+  resposta guardada, na hora e sem gastar a cota da IA.
+- **Mostre `codigoAntes` e `codigoDepois` como texto** (`textContent`), nunca como HTML
+  (`innerHTML`): o código vem do site analisado e da IA, e pode ter scripts.
+- `400` → faltou `problemaId` ou `ocorrenciaId`.
+- `404` → análise ou problema não encontrado.
+- `409` → a análise ainda não terminou.
+- `503` → as duas IAs (Gemini e Groq) estão indisponíveis; a mensagem pede para tentar depois.
+
 ### `GET /api/observatorio`
 
 Exemplo: [`public/mocks/observatorio.json`](../public/mocks/observatorio.json) (órgãos fictícios).
