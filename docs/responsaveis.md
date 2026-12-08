@@ -33,6 +33,7 @@ Precisa mexer no arquivo de outra pessoa? Combine com ela antes e marque-a no pu
 | `src/nota.js` (e os testes do cálculo)                                       | Kayk        |
 | `src/server.js`, `src/motor/index.js`, `src/motor/provisorio.js`             | André       |
 | `src/analise/` (criar e processar análises, textos, erros, fila, segurança)  | André       |
+| `src/observatorio.js`, `conteudo/observatorio.json` (lista de sites)         | André       |
 | `src/routes/analises.js`, `src/routes/observatorio.js`                       | André       |
 | `src/ia/`, `src/pdf.js`                                                      | André       |
 | `public/js/api.js`, `public/mocks/`, `scripts/`                              | André       |

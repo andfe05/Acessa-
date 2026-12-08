@@ -290,11 +290,47 @@ Exemplo: [`public/mocks/observatorio.json`](../public/mocks/observatorio.json) (
       "nota": 88,
       "notaAnterior": 85, // null se for a primeira análise
       "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "ultimaAnaliseId": "cmx...", // id para abrir /analise.html?id=... (null no mock)
       "resumo": { "critico": 0, "serio": 0, "moderado": 2, "leve": 3 },
     },
   ],
 }
 ```
+
+- A lista de sites fica em [`conteudo/observatorio.json`](../conteudo/observatorio.json). As
+  notas vêm da última análise concluída de cada site (`npm run atualizar-observatorio`).
+- Ordem: maior nota primeiro. Sites que ainda não têm análise concluída (ex.: estavam fora do
+  ar) vêm **no fim**, com `posicao`, `nota`, `ultimaAnalise`, `ultimaAnaliseId` e `resumo`
+  iguais a `null`.
+- `tipos` traz só os tipos que têm sites na lista.
+
+### `GET /api/observatorio/:id`
+
+Um site do observatório com o histórico de notas, para o gráfico da página do site. `:id` é o
+`id` do ranking (ex.: `"prefeitura-teresina"`).
+
+```json
+{
+  "id": "prefeitura-teresina",
+  "nome": "Prefeitura de Teresina",
+  "tipo": "prefeitura",
+  "tipoNome": "Prefeitura",
+  "url": "https://www.teresina.pi.gov.br/",
+  "historico": [{ "analiseId": "cmx...", "data": "2026-12-08T21:24:31.498Z", "nota": 73 }]
+}
+```
+
+- `historico` vem da análise mais antiga para a mais nova (só as concluídas).
+- `404` → o site não faz parte do observatório (ou `USAR_MOCK=true`).
+
+### `POST /api/observatorio/atualizar`
+
+Reanalisa todos os sites da lista em segundo plano (alguns minutos). Protegida: precisa do
+cabeçalho `Authorization: Bearer <OBSERVATORIO_TOKEN>`. Feita para um agendador do deploy
+chamar (ex.: uma vez por semana). No computador, use `npm run atualizar-observatorio`.
+
+- `202` → `{ "mensagem": "Atualização iniciada: 21 sites na fila." }`
+- `401` → token errado. `409` → já está atualizando. `503` → `OBSERVATORIO_TOKEN` não configurado.
 
 ### Erros
 

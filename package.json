@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "testar-motor": "node scripts/testar-motor.js",
-    "gerar-mock": "node scripts/gerar-mock.js"
+    "gerar-mock": "node scripts/gerar-mock.js",
+    "atualizar-observatorio": "node scripts/atualizar-observatorio.js"
   },
   "license": "UNLICENSED",
   "dependencies": {
