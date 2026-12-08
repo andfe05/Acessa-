@@ -7,6 +7,7 @@ import analisesRouter from './routes/analises.js';
 import observatorioRouter from './routes/observatorio.js';
 import sitesRouter from './routes/sites.js';
 import authRouter from './routes/auth.js';
+import { sessao } from './sessao.js';
 
 dotenv.config({ quiet: true });
 
@@ -18,7 +19,8 @@ app.disable('x-powered-by');
 
 // Limite de 2 MB para caber o HTML colado pelo usuário.
 app.use(express.json({ limit: '2mb' }));
-
+// Sessão de login (Igor): precisa vir antes das rotas.
+app.use(sessao);
 // Frontend estático. "extensions" permite abrir /analise em vez de /analise.html.
 app.use(express.static(PASTA_PUBLIC, { extensions: ['html'] }));
 
