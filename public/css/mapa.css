@@ -1,0 +1,174 @@
+/* Responsável: Brenda */
+
+.mapa__captura > p,
+.mapa__aviso {
+  color: var(--cor-texto-2);
+}
+
+.mapa__zoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1);
+  margin-block: var(--espaco-2) var(--espaco-1);
+}
+
+.mapa__zoom p {
+  margin: 0;
+  min-inline-size: 4ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.mapa__zoom button[aria-disabled='true'] {
+  color: var(--cor-texto-2);
+  background: var(--cor-apoio);
+  border-color: var(--cor-borda-campo);
+  cursor: default;
+}
+
+.mapa__viewport {
+  max-block-size: 30rem;
+  overflow: auto;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+  background: var(--cor-apoio);
+}
+
+.mapa__imagem {
+  position: relative;
+  isolation: isolate;
+  width: var(--mapa-zoom, 100%);
+  margin-inline: auto;
+}
+
+.mapa__imagem img {
+  width: 100%;
+  height: auto;
+}
+
+.mapa__caixa {
+  position: absolute;
+  container-type: inline-size;
+  --marca: var(--cor-principal);
+}
+
+.mapa__caixa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  outline: 2px dashed var(--marca);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 1px var(--cor-fundo);
+  pointer-events: none;
+}
+
+.mapa__caixa--critico {
+  --marca: var(--critico);
+}
+
+.mapa__caixa--serio {
+  --marca: var(--serio);
+}
+
+.mapa__caixa--moderado {
+  --marca: var(--moderado);
+}
+
+.mapa__caixa--leve {
+  --marca: var(--leve);
+}
+
+.mapa__caixa:focus-within,
+.mapa__caixa:hover {
+  z-index: 1;
+}
+
+.mapa__marca {
+  display: flex;
+  align-items: flex-start;
+  position: absolute;
+  inset: 0;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mapa__marca:focus-visible {
+  box-shadow: 0 0 0 2px var(--cor-fundo);
+}
+
+.mapa__numero {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  padding-inline: 0.25rem;
+  border: 2px solid var(--marca, var(--cor-principal));
+  border-radius: 999px;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Em telas estreitas, separa os números de caixas largas e estreitas empilhadas. */
+@media (max-width: 48rem) {
+  @container (min-width: 4rem) {
+    .mapa__marca .mapa__numero {
+      margin-inline-start: 2rem;
+    }
+  }
+}
+
+.mapa__listas,
+.mapa__detalhes {
+  margin-top: var(--espaco-3);
+}
+
+.mapa__detalhes {
+  padding: var(--espaco-2);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo-secao);
+}
+
+.mapa__detalhes button {
+  margin-top: var(--espaco-2);
+}
+
+.mapa__listas ul {
+  display: grid;
+  gap: var(--espaco-1);
+  max-width: none;
+}
+
+.mapa__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1);
+  width: 100%;
+  padding: var(--espaco-1) var(--espaco-2);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mapa__item:hover {
+  background: var(--cor-apoio);
+  text-decoration: underline;
+}
+
+.mapa__item-titulo {
+  flex: 1 1 12rem;
+  overflow-wrap: anywhere;
+}
