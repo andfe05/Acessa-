@@ -110,6 +110,15 @@ export function gerarCorrecao(id, { problemaId, ocorrenciaId }) {
   });
 }
 
+/**
+ * Endereço para baixar o relatório em PDF. Use num link: <a href="..." download>.
+ * O PDF leva alguns segundos para ser gerado (o servidor abre o relatorio.html e imprime).
+ * @param {string} id  Id da análise
+ */
+export function enderecoDoPdf(id) {
+  return `/api/analises/${encodeURIComponent(id)}/pdf`;
+}
+
 /** Ranking do observatório. */
 export function buscarObservatorio() {
   return requisitar('/api/observatorio');

@@ -258,6 +258,19 @@ Corpo: `{ "problemaId": "p1", "ocorrenciaId": "p1-o1" }`
 - `409` → a análise ainda não terminou.
 - `503` → as duas IAs (Gemini e Groq) estão indisponíveis; a mensagem pede para tentar depois.
 
+### `GET /api/analises/:id/pdf`
+
+Baixa o relatório em PDF. O servidor abre `public/relatorio.html?id=...` (página da Clara) no
+Chromium e imprime: **o visual do PDF é o da página**, com o CSS de impressão (`@media print`,
+`@page`). Use `enderecoDoPdf(id)` de `public/js/api.js` num link com `download`.
+
+- `200` → o arquivo PDF (`relatorio-acessibilidade-<site>-<data>.pdf`). Leva alguns segundos.
+- `404` → análise não encontrada. `409` → a análise ainda não terminou.
+
+**Combinado com a página do relatório:** quando terminar de montar (dados carregados, imagens
+na tela), a página marca `<body data-pronto="true">`; se der erro, `data-pronto="erro"`. O
+PDF espera esse sinal por até 10 segundos. Sem o sinal, imprime do jeito que estiver.
+
 ### `GET /api/observatorio`
 
 Exemplo: [`public/mocks/observatorio.json`](../public/mocks/observatorio.json) (órgãos fictícios).
