@@ -1,13 +1,26 @@
-// Confere se o ambiente do motor funciona: abre a página de exemplo com o Puppeteer,
-// roda a axe-core (WCAG 2.1 A e AA) e mostra quantas violações encontrou.
-// Uso: npm run testar-motor
-import { AxePuppeteer } from '@axe-core/puppeteer';
-import { pathToFileURL, fileURLToPath } from 'node:url';
+// Roda a parte 1 do motor (Ysmael) no terminal, sem servidor e sem banco:
+// abre a página → axe-core → regras do eMAG → posições → print.
+//
+// Uso:
+//   npm run testar-motor                         (página de exemplo, public/mocks/pagina-exemplo.html)
+//   npm run testar-motor -- https://www.pi.gov.br (qualquer endereço)
+//
+// Salva o resultado em prints/teste-motor.json e o print em prints/teste-motor.png
+// (a pasta prints/ não vai para o GitHub).
+import { mkdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { abrirNavegador, abrirPagina } from '../src/motor/index.js';
-import { TAGS_WCAG } from '../src/motor/axe.js';
+import { rodarAxe } from '../src/motor/axe.js';
+import { rodarEmag } from '../src/motor/emag/index.js';
+import { medirPosicoes, tirarPrint } from '../src/motor/print.js';
 
-const PAGINA = fileURLToPath(new URL('../public/mocks/pagina-exemplo.html', import.meta.url));
+const caminho = (relativo) => fileURLToPath(new URL(relativo, import.meta.url));
+const PAGINA_EXEMPLO = pathToFileURL(caminho('../public/mocks/pagina-exemplo.html')).href;
+const PASTA_SAIDA = caminho('../prints/');
+
+const url = process.argv[2] ?? PAGINA_EXEMPLO;
+const ORDEM = ['critico', 'serio', 'moderado', 'leve'];
 
 let navegador;
 try {
@@ -19,21 +32,53 @@ try {
 }
 
 try {
-  console.log('Abrindo public/mocks/pagina-exemplo.html no Chromium...');
-  const page = await abrirPagina(navegador, { url: pathToFileURL(PAGINA).href });
+  const inicio = Date.now();
+  const etapa = (nome) => console.log(`${((Date.now() - inicio) / 1000).toFixed(1)}s  ${nome}`);
 
-  console.log('Rodando a axe-core...');
-  const resultado = await new AxePuppeteer(page).withTags(TAGS_WCAG).analyze();
+  etapa(`Abrindo ${url}`);
+  const page = await abrirPagina(navegador, { url });
 
-  const total = resultado.violations.reduce((soma, v) => soma + v.nodes.length, 0);
+  etapa('axe-core...');
+  const axe = await rodarAxe(page);
+
+  etapa('eMAG...');
+  const emag = await rodarEmag(page);
+
+  etapa('Posições...');
+  const problemas = await medirPosicoes(page, [...axe.problemas, ...emag.problemas]);
+
+  etapa('Print...');
+  const print = await tirarPrint(page);
+  etapa('Pronto.');
+
+  problemas.sort((a, b) => ORDEM.indexOf(a.gravidade) - ORDEM.indexOf(b.gravidade));
+  const aprovadas = [...axe.aprovadas, ...emag.aprovadas];
+
   console.log(
-    `\n${resultado.violations.length} regras violadas (${total} ocorrências), ` +
-      `${resultado.passes.length} regras aprovadas.\n`,
+    `\n${problemas.length} regras com problema, ${aprovadas.length} aprovadas. ` +
+      `Print: ${print.largura} x ${print.altura} px.\n`,
   );
-  for (const v of resultado.violations) {
-    console.log(`  - ${v.id} [${v.impact}] ${v.nodes.length} ocorrência(s): ${v.help}`);
+  for (const p of problemas) {
+    const comCaixa = p.ocorrencias.filter((o) => o.caixa).length;
+    console.log(
+      `  [${p.gravidade.padEnd(8)}] ${p.regra.padEnd(28)} ${String(p.ocorrencias.length).padStart(3)} ocorrência(s), ` +
+        `${comCaixa} com caixa · ${p.tituloOriginal}`,
+    );
   }
-  console.log('\nTudo certo: o Puppeteer e a axe-core estão funcionando.');
+  const emagAprovadas = emag.aprovadas.map((a) => a.regra);
+  console.log(`\n  eMAG aprovadas: ${emagAprovadas.length ? emagAprovadas.join(', ') : 'nenhuma'}`);
+
+  await mkdir(PASTA_SAIDA, { recursive: true });
+  await writeFile(`${PASTA_SAIDA}teste-motor.png`, print.imagem);
+  await writeFile(
+    `${PASTA_SAIDA}teste-motor.json`,
+    JSON.stringify(
+      { url, print: { largura: print.largura, altura: print.altura }, problemas, aprovadas },
+      null,
+      2,
+    ) + '\n',
+  );
+  console.log('\nSalvo em prints/teste-motor.json e prints/teste-motor.png');
 } catch (erro) {
   console.error('\nO teste do motor falhou:', erro.message);
   process.exitCode = 1;
