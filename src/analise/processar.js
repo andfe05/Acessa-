@@ -146,14 +146,25 @@ export function paraContrato(analise) {
   };
 }
 
+/** Uma análise "processando" há mais tempo que isso com certeza foi interrompida. */
+const IDADE_INTERROMPIDA_MS = 10 * 60 * 1000;
+
 /**
  * A fila fica na memória: se o servidor reiniciar no meio de uma análise, ela ficaria
- * "processando" para sempre. Ao subir o servidor, essas análises viram "erro".
+ * "processando" para sempre. Esta função marca como "erro" as que estão "processando" há
+ * mais de 10 minutos (uma análise leva no máximo 2).
+ *
+ * Só as antigas, e não todas: no deploy, o servidor novo sobe enquanto o antigo ainda
+ * termina as análises dele, e elas não podem ser marcadas como erro.
+ *
  * @returns {Promise<number>} Quantas foram marcadas
  */
 export async function marcarInterrompidas() {
   const { count } = await prisma.analise.updateMany({
-    where: { status: 'processando' },
+    where: {
+      status: 'processando',
+      criadaEm: { lt: new Date(Date.now() - IDADE_INTERROMPIDA_MS) },
+    },
     data: {
       status: 'erro',
       mensagem: 'A análise foi interrompida porque o servidor reiniciou. Tente de novo.',

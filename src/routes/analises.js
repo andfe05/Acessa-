@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { prisma } from '../db.js';
 import { criarAnalise, paraContrato } from '../analise/processar.js';
 import { bloquearRedeInterna, hostPermitido } from '../analise/seguranca.js';
+import { ErroIA, gerarCorrecao } from '../ia/index.js';
 
 const router = Router();
 
@@ -108,12 +109,60 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST /api/analises/:id/correcao  { problemaId, ocorrenciaId }
-router.post('/:id/correcao', (_req, res) => {
-  if (usarMock()) {
+// Pede à IA o código corrigido de uma ocorrência. A resposta fica guardada na tabela Correcao:
+// pedir de novo a mesma ocorrência devolve a guardada, sem gastar a cota da IA.
+router.post('/:id/correcao', async (req, res) => {
+  if (usarMock() || req.params.id === 'mock') {
     return res.json(CORRECAO_EXEMPLO);
   }
-  // TODO (André): chamar src/ia/index.js (Gemini, com Groq de reserva) e guardar na tabela Correcao.
-  return naoImplementado(res);
+
+  const { problemaId, ocorrenciaId } = req.body ?? {};
+  if (typeof problemaId !== 'string' || typeof ocorrenciaId !== 'string') {
+    return res
+      .status(400)
+      .json({ erro: 'Informe o problema (problemaId) e a ocorrência (ocorrenciaId).' });
+  }
+
+  const analiseId = req.params.id;
+  const analise = await prisma.analise.findUnique({ where: { id: analiseId } });
+  if (!analise) {
+    return res.status(404).json({ erro: 'Análise não encontrada. Confira o endereço da página.' });
+  }
+  if (analise.status !== 'concluida') {
+    return res.status(409).json({ erro: 'A análise ainda não terminou. Espere o resultado.' });
+  }
+
+  const problema = analise.resultado.problemas.find((p) => p.id === problemaId);
+  const ocorrencia = problema?.ocorrencias.find((o) => o.id === ocorrenciaId);
+  if (!ocorrencia) {
+    return res.status(404).json({ erro: 'Esse problema não existe nesta análise.' });
+  }
+
+  const chave = { analiseId, problemaId, ocorrenciaId };
+  const guardada = await prisma.correcao.findUnique({
+    where: { analiseId_problemaId_ocorrenciaId: chave },
+  });
+  if (guardada) {
+    const { codigoAntes, codigoDepois, explicacao } = guardada;
+    return res.json({ codigoAntes, codigoDepois, explicacao });
+  }
+
+  let correcao;
+  try {
+    correcao = await gerarCorrecao({ problema, ocorrencia });
+  } catch (erro) {
+    if (erro instanceof ErroIA) return res.status(503).json({ erro: erro.mensagem });
+    throw erro;
+  }
+
+  const { codigoAntes, codigoDepois, explicacao } = correcao;
+  // upsert: se a pessoa clicou duas vezes, o segundo pedido não dá erro de duplicado.
+  await prisma.correcao.upsert({
+    where: { analiseId_problemaId_ocorrenciaId: chave },
+    update: {},
+    create: { ...chave, codigoAntes, codigoDepois, explicacao },
+  });
+  return res.json({ codigoAntes, codigoDepois, explicacao });
 });
 
 // GET /api/analises/:id/pdf
