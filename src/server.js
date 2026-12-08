@@ -8,6 +8,7 @@ import observatorioRouter from './routes/observatorio.js';
 import sitesRouter from './routes/sites.js';
 import authRouter from './routes/auth.js';
 import { sessao } from './sessao.js';
+import { marcarInterrompidas } from './analise/processar.js';
 
 dotenv.config({ quiet: true });
 
@@ -69,5 +70,12 @@ app.listen(PORTA, () => {
   console.log(`Acessa+ rodando em http://localhost:${PORTA}`);
   if (process.env.USAR_MOCK === 'true') {
     console.log('USAR_MOCK=true: as rotas de análise e do observatório usam public/mocks/.');
+  } else if (process.env.DATABASE_URL) {
+    marcarInterrompidas()
+      .then((total) => {
+        if (total)
+          console.log(`${total} análise(s) interrompida(s) pelo reinício marcada(s) como erro.`);
+      })
+      .catch((erro) => console.error('Não foi possível conferir as análises interrompidas:', erro));
   }
 });

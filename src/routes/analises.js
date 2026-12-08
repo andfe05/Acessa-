@@ -1,9 +1,14 @@
 // Responsável: André
-// Rotas de análise. Com USAR_MOCK=true elas devolvem os dados de public/mocks/,
-// para o frontend integrar antes de o motor ficar pronto.
-// Formato do resultado: docs/contrato-analise.md
+// Rotas de análise. Formato do resultado: docs/contrato-analise.md
+//
+// Com USAR_MOCK=true elas devolvem os dados de public/mocks/, para o frontend trabalhar sem
+// banco nem motor. O id "mock" devolve o exemplo sempre, mesmo com USAR_MOCK=false.
 import { Router } from 'express';
 import { fileURLToPath } from 'node:url';
+
+import { prisma } from '../db.js';
+import { criarAnalise, paraContrato } from '../analise/processar.js';
+import { bloquearRedeInterna, hostPermitido } from '../analise/seguranca.js';
 
 const router = Router();
 
@@ -11,12 +16,24 @@ const ARQUIVO_MOCK = fileURLToPath(new URL('../../public/mocks/analise.json', im
 
 const usarMock = () => process.env.USAR_MOCK === 'true';
 
-function urlValida(texto) {
+/** Tamanho máximo do endereço, em caracteres. */
+const TAMANHO_MAXIMO_URL = 2048;
+
+/**
+ * Confere e arruma o endereço digitado. Aceita sem "https://" (ex.: "www.pi.gov.br").
+ * @param {string} texto
+ * @returns {URL | null}  null se não for um endereço http/https válido
+ */
+function lerUrl(texto) {
+  const comProtocolo = /^[a-z][a-z0-9+.-]*:/i.test(texto) ? texto : `https://${texto}`;
   try {
-    const url = new URL(texto);
-    return url.protocol === 'http:' || url.protocol === 'https:';
+    const url = new URL(comProtocolo);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+    // "https://exemplo" sem ponto não é um site de verdade (exceto localhost, para testes).
+    if (!url.hostname.includes('.') && url.hostname !== 'localhost') return null;
+    return url;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -33,7 +50,9 @@ const CORRECAO_EXEMPLO = {
 };
 
 // POST /api/analises  { url } ou { html }
-router.post('/', (req, res) => {
+// Cria a análise com status "processando" e responde na hora com o id (202).
+// O motor roda em segundo plano; a tela consulta GET /api/analises/:id a cada 2 segundos.
+router.post('/', async (req, res) => {
   const { url, html } = req.body ?? {};
   const temUrl = typeof url === 'string' && url.trim() !== '';
   const temHtml = typeof html === 'string' && html.trim() !== '';
@@ -43,28 +62,49 @@ router.post('/', (req, res) => {
       .status(400)
       .json({ erro: 'Envie o endereço do site (url) ou o código HTML (html) para analisar.' });
   }
-  if (temUrl && !urlValida(url.trim())) {
-    return res.status(400).json({
-      erro: 'Endereço inválido. Use um endereço completo, como https://www.exemplo.com.br',
-    });
+
+  let endereco = null;
+  if (temUrl) {
+    endereco = url.trim().length <= TAMANHO_MAXIMO_URL ? lerUrl(url.trim()) : null;
+    if (!endereco) {
+      return res.status(400).json({
+        erro: 'Endereço inválido. Use um endereço completo, como https://www.exemplo.com.br',
+      });
+    }
+    if (bloquearRedeInterna() && !(await hostPermitido(endereco.hostname))) {
+      return res
+        .status(400)
+        .json({ erro: 'Esse endereço aponta para uma rede interna e não pode ser analisado.' });
+    }
   }
 
   if (usarMock()) {
     return res.status(202).json({ id: 'mock' });
   }
 
-  // TODO (André): criar a análise no banco com status "processando",
-  // chamar analisar() do motor em segundo plano e devolver o id.
-  return naoImplementado(res);
+  const id = await criarAnalise({
+    url: endereco?.href,
+    html: endereco ? undefined : html,
+    usuarioId: req.session?.usuarioId ?? null,
+  });
+  return res.status(202).json({ id });
 });
 
 // GET /api/analises/:id
-router.get('/:id', (_req, res) => {
-  if (usarMock()) {
+// Devolve o status e, quando "concluida", o resultado completo.
+router.get('/:id', async (req, res) => {
+  // A tela consulta a cada 2 segundos: nada de cache.
+  res.set('Cache-Control', 'no-store');
+
+  if (usarMock() || req.params.id === 'mock') {
     return res.sendFile(ARQUIVO_MOCK);
   }
-  // TODO (André): buscar a análise no banco e devolver status e resultado.
-  return naoImplementado(res);
+
+  const analise = await prisma.analise.findUnique({ where: { id: req.params.id } });
+  if (!analise) {
+    return res.status(404).json({ erro: 'Análise não encontrada. Confira o endereço da página.' });
+  }
+  return res.json(paraContrato(analise));
 });
 
 // POST /api/analises/:id/correcao  { problemaId, ocorrenciaId }
