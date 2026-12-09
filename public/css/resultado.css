@@ -1,0 +1,265 @@
+/* Responsável: Clara (aba Resumo feita pelo André, combinado com ela)
+   Estilos da tela de resultado (analise.html). Só variáveis de base.css: nada de cor solta.
+   Componentes reaproveitados de componentes.css: .cartao, .faixa, .nota, .selo, .botao. */
+
+/* ---------- Aba Resumo ---------- */
+
+.resumo > * + * {
+  margin-top: var(--espaco-3);
+}
+
+/* Nota geral e gravidades lado a lado no computador; um embaixo do outro no celular. */
+.resumo__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--espaco-3);
+}
+
+.resumo__grade > .cartao {
+  margin-top: 0;
+}
+
+.resumo .cartao__titulo {
+  margin-bottom: var(--espaco-2);
+}
+
+.resumo__ajuda {
+  margin-bottom: var(--espaco-2);
+  color: var(--cor-texto-2);
+}
+
+/* Faixa "Site analisado" */
+.resumo__site {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--espaco-3);
+  row-gap: 0.25rem;
+}
+
+.resumo__site a {
+  color: var(--cor-link);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.resumo__quando {
+  color: var(--cor-texto-2);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Problemas por gravidade ---------- */
+
+/* Sempre 2 × 2: os 4 níveis lado a lado, sem sobrar um sozinho na linha. */
+.gravidades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-1);
+  max-width: none;
+}
+
+.gravidade {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  padding: var(--espaco-2);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-left-width: 6px;
+  border-radius: var(--raio);
+}
+
+.gravidade--critico {
+  border-left-color: var(--critico);
+}
+
+.gravidade--serio {
+  border-left-color: var(--serio);
+}
+
+.gravidade--moderado {
+  border-left-color: var(--moderado);
+}
+
+.gravidade--leve {
+  border-left-color: var(--leve);
+}
+
+.gravidade__numero {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cor-texto);
+}
+
+.gravidade__regras {
+  font-size: 0.875rem;
+  color: var(--cor-texto-2);
+}
+
+/* Sem problemas nessa gravidade: número mais discreto (o texto "nenhum" diz o mesmo). */
+.gravidade--zero .gravidade__numero {
+  color: var(--cor-texto-2);
+  font-weight: 600;
+}
+
+.resumo__aprovadas {
+  margin-top: var(--espaco-2);
+  color: var(--cor-texto);
+}
+
+.resumo__marca {
+  color: var(--sucesso);
+  font-weight: 800;
+}
+
+/* ---------- Notas por princípio ---------- */
+
+.resumo__principios {
+  margin-top: var(--espaco-3);
+  padding-top: var(--espaco-3);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.resumo__subtitulo {
+  font-size: 1.0625rem;
+  margin-bottom: 0.25rem;
+}
+
+.principios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--espaco-2) var(--espaco-3);
+  max-width: none;
+}
+
+.principio__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espaco-1);
+}
+
+.principio__nome {
+  font-weight: 700;
+}
+
+.principio__valor {
+  font-weight: 700;
+  color: var(--cor-principal);
+  white-space: nowrap;
+}
+
+.principio__barra {
+  height: 0.625rem;
+  margin: 0.375rem 0;
+  background: var(--cor-apoio);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.principio__barra span {
+  display: block;
+  width: var(--valor);
+  height: 100%;
+  background: var(--cor-principal);
+  border-radius: 999px;
+}
+
+.principio__pergunta {
+  font-size: 0.9375rem;
+  color: var(--cor-texto-2);
+}
+
+html.alto-contraste .principio__barra {
+  border: 1px solid #ffffff;
+}
+
+/* ---------- Problemas mais graves ---------- */
+
+.destaques {
+  display: grid;
+  gap: var(--espaco-1);
+  max-width: none;
+}
+
+.destaque {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2);
+  background: var(--cor-fundo-secao);
+  border-radius: var(--raio);
+}
+
+html.alto-contraste .destaque {
+  border: 1px solid #ffffff;
+}
+
+.destaque .selo {
+  flex: none;
+  min-width: 6rem;
+  justify-content: center;
+}
+
+.destaque__titulo {
+  font-weight: 700;
+}
+
+.destaque__detalhe {
+  font-size: 0.9375rem;
+  color: var(--cor-texto-2);
+}
+
+@media (max-width: 30rem) {
+  .destaque {
+    flex-direction: column;
+    gap: var(--espaco-1);
+  }
+}
+
+/* ---------- Espera enquanto a análise roda ---------- */
+
+.resumo__espera {
+  display: grid;
+  gap: var(--espaco-2);
+  max-width: 36rem;
+  padding: var(--espaco-3);
+  background: var(--cor-fundo-secao);
+  border-radius: var(--raio);
+}
+
+html.alto-contraste .resumo__espera {
+  border: 1px solid #ffffff;
+}
+
+/* Barra que corre de um lado para o outro (não sabemos quanto falta). */
+.resumo__barra-espera {
+  height: 0.5rem;
+  background: var(--cor-apoio);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.resumo__barra-espera span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--cor-principal);
+  border-radius: 999px;
+  animation: resumo-correr 1.4s ease-in-out infinite;
+}
+
+@keyframes resumo-correr {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.resumo__relogio {
+  font-weight: 700;
+  color: var(--cor-principal);
+}

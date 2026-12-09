@@ -31,7 +31,9 @@ Precisa mexer no arquivo de outra pessoa? Combine com ela antes e marque-a no pu
 | `src/motor/axe.js`, `src/motor/print.js`, `src/motor/emag/` (motor, parte 1) | Ysmael      |
 | `src/motor/leitor.js`, `src/motor/teclado.js` (motor, parte 2)               | Kayk        |
 | `src/nota.js` (e os testes do cálculo)                                       | Kayk        |
-| `src/server.js`, `src/motor/index.js`                                        | André       |
+| `src/server.js`, `src/motor/index.js`, `src/motor/provisorio.js`             | André       |
+| `src/analise/` (criar e processar análises, textos, erros, fila, segurança)  | André       |
+| `src/observatorio.js`, `conteudo/observatorio.json` (lista de sites)         | André       |
 | `src/routes/analises.js`, `src/routes/observatorio.js`                       | André       |
 | `src/ia/`, `src/pdf.js`                                                      | André       |
 | `public/js/api.js`, `public/mocks/`, `scripts/`                              | André       |

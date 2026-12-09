@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Origem {
+  url
+  html
+}
+
+enum StatusAnalise {
+  processando
+  concluida
+  erro
+}
+
+model Usuario {
+  id        String    @id @default(cuid())
+  nome      String
+  email     String    @unique
+  senhaHash String?
+  googleId  String?   @unique
+  criadoEm  DateTime  @default(now())
+  sites     Site[]
+  analises  Analise[]
+}
+
+model Site {
+  id        String    @id @default(cuid())
+  url       String
+  nome      String?
+  tipo      String?
+  usuarioId String?
+  usuario   Usuario?  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  analises  Analise[]
+  criadoEm  DateTime  @default(now())
+
+  @@unique([usuarioId, url])
+}
+
+model Analise {
+  id        String        @id @default(cuid())
+  origem    Origem
+  url       String?
+  status    StatusAnalise @default(processando)
+  mensagem  String?
+  duracaoMs Int?
+  notaGeral Int?
+  resultado Json?
+  criadaEm  DateTime      @default(now())
+  siteId    String?
+  site      Site?         @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  usuarioId String?
+  usuario   Usuario?      @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  correcoes Correcao[]
+
+  @@index([siteId, criadaEm])
+}
+
+model Correcao {
+  id           String   @id @default(cuid())
+  analiseId    String
+  analise      Analise  @relation(fields: [analiseId], references: [id], onDelete: Cascade)
+  problemaId   String
+  ocorrenciaId String
+  codigoAntes  String
+  codigoDepois String
+  explicacao   String
+  criadaEm     DateTime @default(now())
+
+  @@unique([analiseId, problemaId, ocorrenciaId])
+}
+
+model Sessao {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire])
+  @@map("sessoes")
+}

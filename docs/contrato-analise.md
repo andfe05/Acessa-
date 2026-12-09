@@ -170,10 +170,16 @@ Posição em **pixels do print**, com origem no **canto superior esquerdo** da i
 Para desenhar a caixa sobre o print mostrado num tamanho diferente, multiplique tudo pela escala:
 `escala = larguraDaImagemNaTela / screenshot.largura`.
 
-A `caixa` vem `null` quando o problema não está num elemento específico, como a falta do atributo
-`lang` (seletor `"html"`) ou do link "Ir para o conteúdo". O mapa visual mostra esses problemas
-numa lista à parte ("Problemas da página inteira"). Elementos abaixo do limite de 8.000 px do
-Já os elementos que ficam além dos 8.000 px do print vêm com `y` maior que
+A `caixa` vem `null` quando não há o que desenhar no print:
+
+- o problema não está num elemento específico, como a falta do atributo `lang` (seletor `"html"`)
+  ou do link "Ir para o conteúdo";
+- o elemento não aparece na tela (escondido, com 1 px ou totalmente fora da página, como um link
+  "Ir para o conteúdo" que só aparece ao receber o foco);
+- o elemento está dentro de um iframe ou de um shadow DOM (o seletor tem `" >>> "`).
+
+O mapa visual mostra esses problemas numa lista à parte ("Problemas da página inteira"). Já os
+elementos que ficam além dos 8.000 px do print vêm com caixa, mas com `y` maior que
 `screenshot.altura`: não desenhe essas caixas.
 
 ---
@@ -210,10 +216,25 @@ clicáveis que o teclado **não** alcança.
 
 ### `POST /api/analises`
 
-Corpo: `{ "url": "https://..." }` **ou** `{ "html": "<html>..." }` (até 2 MB).
+Corpo: `{ "url": "https://..." }` **ou** `{ "html": "<html>..." }` (até 2 MB). A `url` pode vir
+sem `https://` (ex.: `"www.pi.gov.br"`): o servidor completa.
 
-- `202` → `{ "id": "..." }`
-- `400` → `{ "erro": "Envie o endereço do site (url) ou o código HTML (html) para analisar." }`
+- `202` → `{ "id": "..." }`. A análise começa com status `"processando"` e roda em segundo plano.
+- `400` → `{ "erro": "Envie o endereço do site (url) ou o código HTML (html) para analisar." }`,
+  endereço inválido ou endereço de rede interna (bloqueado no site publicado).
+
+Para enviar um **arquivo** `.html`, leia o arquivo no navegador com `lerArquivoHtml()` de
+`public/js/api.js` e mande o texto como `{ "html": "..." }`.
+
+Quando a análise termina com `status: "erro"`, a `mensagem` explica o motivo em português.
+Exemplos: endereço não encontrado, site fora do ar, mais de 30 segundos para responder, página
+com erro 404/403/500, análise com mais de 2 minutos.
+
+### `GET /api/analises/:id`
+
+- `200` → a análise no formato descrito acima.
+- `404` → `{ "erro": "Análise não encontrada. Confira o endereço da página." }`
+- O id `"mock"` sempre devolve `public/mocks/analise.json`, mesmo com `USAR_MOCK=false`.
 
 ### `POST /api/analises/:id/correcao`
 
@@ -226,6 +247,29 @@ Corpo: `{ "problemaId": "p1", "ocorrenciaId": "p1-o1" }`
   "explicacao": "Frase curta explicando o que mudou."
 }
 ```
+
+- `codigoAntes` é o trecho do HTML da ocorrência (o mesmo de `ocorrencias[].html`).
+- Leva de 1 a 15 segundos (a IA responde na hora). Pedir de novo a mesma ocorrência devolve a
+  resposta guardada, na hora e sem gastar a cota da IA.
+- **Mostre `codigoAntes` e `codigoDepois` como texto** (`textContent`), nunca como HTML
+  (`innerHTML`): o código vem do site analisado e da IA, e pode ter scripts.
+- `400` → faltou `problemaId` ou `ocorrenciaId`.
+- `404` → análise ou problema não encontrado.
+- `409` → a análise ainda não terminou.
+- `503` → as duas IAs (Gemini e Groq) estão indisponíveis; a mensagem pede para tentar depois.
+
+### `GET /api/analises/:id/pdf`
+
+Baixa o relatório em PDF. O servidor abre `public/relatorio.html?id=...` (página da Clara) no
+Chromium e imprime: **o visual do PDF é o da página**, com o CSS de impressão (`@media print`,
+`@page`). Use `enderecoDoPdf(id)` de `public/js/api.js` num link com `download`.
+
+- `200` → o arquivo PDF (`relatorio-acessibilidade-<site>-<data>.pdf`). Leva alguns segundos.
+- `404` → análise não encontrada. `409` → a análise ainda não terminou.
+
+**Combinado com a página do relatório:** quando terminar de montar (dados carregados, imagens
+na tela), a página marca `<body data-pronto="true">`; se der erro, `data-pronto="erro"`. O
+PDF espera esse sinal por até 10 segundos. Sem o sinal, imprime do jeito que estiver.
 
 ### `GET /api/observatorio`
 
@@ -246,11 +290,47 @@ Exemplo: [`public/mocks/observatorio.json`](../public/mocks/observatorio.json) (
       "nota": 88,
       "notaAnterior": 85, // null se for a primeira análise
       "ultimaAnalise": "2026-12-01T09:00:00.000Z",
+      "ultimaAnaliseId": "cmx...", // id para abrir /analise.html?id=... (null no mock)
       "resumo": { "critico": 0, "serio": 0, "moderado": 2, "leve": 3 },
     },
   ],
 }
 ```
+
+- A lista de sites fica em [`conteudo/observatorio.json`](../conteudo/observatorio.json). As
+  notas vêm da última análise concluída de cada site (`npm run atualizar-observatorio`).
+- Ordem: maior nota primeiro. Sites que ainda não têm análise concluída (ex.: estavam fora do
+  ar) vêm **no fim**, com `posicao`, `nota`, `ultimaAnalise`, `ultimaAnaliseId` e `resumo`
+  iguais a `null`.
+- `tipos` traz só os tipos que têm sites na lista.
+
+### `GET /api/observatorio/:id`
+
+Um site do observatório com o histórico de notas, para o gráfico da página do site. `:id` é o
+`id` do ranking (ex.: `"prefeitura-teresina"`).
+
+```json
+{
+  "id": "prefeitura-teresina",
+  "nome": "Prefeitura de Teresina",
+  "tipo": "prefeitura",
+  "tipoNome": "Prefeitura",
+  "url": "https://www.teresina.pi.gov.br/",
+  "historico": [{ "analiseId": "cmx...", "data": "2026-12-08T21:24:31.498Z", "nota": 73 }]
+}
+```
+
+- `historico` vem da análise mais antiga para a mais nova (só as concluídas).
+- `404` → o site não faz parte do observatório (ou `USAR_MOCK=true`).
+
+### `POST /api/observatorio/atualizar`
+
+Reanalisa todos os sites da lista em segundo plano (alguns minutos). Protegida: precisa do
+cabeçalho `Authorization: Bearer <OBSERVATORIO_TOKEN>`. Feita para um agendador do deploy
+chamar (ex.: uma vez por semana). No computador, use `npm run atualizar-observatorio`.
+
+- `202` → `{ "mensagem": "Atualização iniciada: 21 sites na fila." }`
+- `401` → token errado. `409` → já está atualizando. `503` → `OBSERVATORIO_TOKEN` não configurado.
 
 ### Erros
 
@@ -260,7 +340,7 @@ mostrar ao usuário.
 | Status | Quando                                                           |
 | ------ | ---------------------------------------------------------------- |
 | `400`  | Dados inválidos (falta url/html, URL malformada, JSON inválido). |
-| `404`  | Rota da API não existe.                                          |
+| `404`  | Rota da API não existe, ou análise não encontrada.               |
 | `413`  | Corpo maior que 2 MB.                                            |
 | `501`  | Rota ainda não implementada.                                     |
 | `500`  | Erro inesperado no servidor.                                     |

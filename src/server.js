@@ -7,6 +7,8 @@ import analisesRouter from './routes/analises.js';
 import observatorioRouter from './routes/observatorio.js';
 import sitesRouter from './routes/sites.js';
 import authRouter from './routes/auth.js';
+import { sessao } from './sessao.js';
+import { marcarInterrompidas } from './analise/processar.js';
 
 dotenv.config({ quiet: true });
 
@@ -18,7 +20,8 @@ app.disable('x-powered-by');
 
 // Limite de 2 MB para caber o HTML colado pelo usuário.
 app.use(express.json({ limit: '2mb' }));
-
+// Sessão de login (Igor): precisa vir antes das rotas.
+app.use(sessao);
 // Frontend estático. "extensions" permite abrir /analise em vez de /analise.html.
 app.use(express.static(PASTA_PUBLIC, { extensions: ['html'] }));
 
@@ -67,5 +70,15 @@ app.listen(PORTA, () => {
   console.log(`Acessa+ rodando em http://localhost:${PORTA}`);
   if (process.env.USAR_MOCK === 'true') {
     console.log('USAR_MOCK=true: as rotas de análise e do observatório usam public/mocks/.');
+  } else if (process.env.DATABASE_URL) {
+    // Ao subir e a cada 5 minutos, marca como erro as análises que ficaram presas.
+    const conferir = () =>
+      marcarInterrompidas()
+        .then((total) => {
+          if (total) console.log(`${total} análise(s) interrompida(s) marcada(s) como erro.`);
+        })
+        .catch((erro) => console.error('Não foi possível conferir as análises presas:', erro));
+    conferir();
+    setInterval(conferir, 5 * 60 * 1000).unref();
   }
 });
