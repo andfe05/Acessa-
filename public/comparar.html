@@ -18,7 +18,9 @@
     />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
+    <link rel="stylesheet" href="/css/conta.css" />
     <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="/js/painel/comparar.js"></script>
   </head>
   <body>
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
@@ -26,20 +28,32 @@
     <main id="conteudo" tabindex="-1">
       <h1>Comparar análises</h1>
       <p>Veja o que mudou entre duas análises do mesmo site.</p>
-      <div class="grade">
+      <p id="aviso-comparar" class="campo__erro" role="alert"></p>
+      <p id="resumo-comparacao" class="faixa" hidden></p>
+
+      <div id="resultado" class="grade" hidden>
         <section class="cartao" aria-labelledby="titulo-resolvidos">
-          <h2 id="titulo-resolvidos" class="cartao__titulo">Erros resolvidos</h2>
-          <p class="em-construcao">Problemas que estavam na análise antiga e não aparecem mais.</p>
+          <h2 id="titulo-resolvidos" class="cartao__titulo">
+            Erros resolvidos <span id="qtd-resolvidos"></span>
+          </h2>
+          <p id="vazio-resolvidos" hidden>Nenhum erro foi resolvido.</p>
+          <ul id="lista-resolvidos" class="diferencas" role="list"></ul>
         </section>
         <section class="cartao" aria-labelledby="titulo-novos">
-          <h2 id="titulo-novos" class="cartao__titulo">Erros novos</h2>
-          <p class="em-construcao">Problemas que surgiram na análise mais recente.</p>
+          <h2 id="titulo-novos" class="cartao__titulo">Erros novos <span id="qtd-novos"></span></h2>
+          <p id="vazio-novos" hidden>Nenhum erro novo apareceu.</p>
+          <ul id="lista-novos" class="diferencas" role="list"></ul>
         </section>
         <section class="cartao" aria-labelledby="titulo-continuam">
-          <h2 id="titulo-continuam" class="cartao__titulo">Erros que continuam</h2>
-          <p class="em-construcao">Problemas presentes nas duas análises.</p>
+          <h2 id="titulo-continuam" class="cartao__titulo">
+            Erros que continuam <span id="qtd-continuam"></span>
+          </h2>
+          <p id="vazio-continuam" hidden>Nenhum erro continua.</p>
+          <ul id="lista-continuam" class="diferencas" role="list"></ul>
         </section>
       </div>
+
+      <p><a href="/painel.html">Voltar para Minha conta</a></p>
     </main>
   </body>
 </html>

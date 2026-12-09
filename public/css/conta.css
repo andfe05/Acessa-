@@ -1,0 +1,131 @@
+/* Responsável: Isaac
+   Estilos das telas de conta: painel, evolução do site e comparação. */
+
+.painel-largo {
+  grid-column: 1 / -1;
+}
+
+.lista-itens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  max-width: none;
+  margin-top: var(--espaco-2);
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1) var(--espaco-2);
+  padding: 0.75rem var(--espaco-2);
+  background: var(--cor-apoio);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.item__texto {
+  flex: 1 1 14rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item__nota {
+  font-weight: 700;
+  color: var(--cor-principal);
+  white-space: nowrap;
+}
+
+.item__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1);
+}
+
+.item input[type='checkbox'] {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  accent-color: var(--cor-principal);
+}
+
+.item label {
+  cursor: pointer;
+}
+
+.dados {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px var(--espaco-2);
+  margin-top: var(--espaco-2);
+}
+
+.dados dt {
+  font-weight: 700;
+}
+
+.dados dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.grafico {
+  position: relative;
+  height: 18rem;
+  margin-top: var(--espaco-2);
+}
+
+.detalhes-tabela {
+  margin-top: var(--espaco-2);
+}
+
+.detalhes-tabela summary {
+  font-weight: 700;
+  color: var(--cor-link);
+  cursor: pointer;
+}
+
+.conta-tabela {
+  width: 100%;
+  margin-top: var(--espaco-1);
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.conta-tabela th,
+.conta-tabela td {
+  padding: 0.5rem var(--espaco-1);
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.conta-tabela thead th {
+  background: var(--cor-apoio);
+  color: var(--cor-principal);
+}
+
+.diferencas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  max-width: none;
+  margin-top: var(--espaco-2);
+  padding: 0;
+  list-style: none;
+}
+
+.diferencas li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--espaco-1);
+}
+
+.diferencas code {
+  color: var(--cor-texto-2);
+  overflow-wrap: anywhere;
+}
