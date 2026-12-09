@@ -60,3 +60,78 @@
   margin: 0;
   accent-color: var(--cor-principal);
 }
+
+.teclado__imagem {
+  position: relative;
+  min-inline-size: 38rem;
+}
+
+.teclado__caixa {
+  position: absolute;
+  outline: 2px dashed var(--cor-principal);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 1px var(--cor-fundo);
+  pointer-events: none;
+}
+
+.teclado__caixa:focus-within {
+  z-index: 1;
+  outline-style: solid;
+}
+
+.teclado__numero {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+  padding-inline: 0.25rem;
+  border: 1px solid var(--cor-principal);
+  border-radius: 999px;
+  color: var(--cor-sobre-principal);
+  background: var(--cor-principal);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.teclado__marca {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-color: var(--cor-sobre-principal);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.teclado__marca:focus-visible {
+  box-shadow: 0 0 0 2px var(--cor-fundo);
+}
+
+.teclado__grupo {
+  margin-block-start: var(--espaco-3);
+}
+
+.teclado__lista {
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.teclado__lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1);
+  padding: var(--espaco-1) var(--espaco-2);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.teclado__lista code {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.teclado__ir-ao-print {
+  margin-inline-start: auto;
+}
