@@ -8,7 +8,7 @@ import observatorioRouter from './routes/observatorio.js';
 import sitesRouter from './routes/sites.js';
 import authRouter from './routes/auth.js';
 import { sessao } from './sessao.js';
-import { marcarInterrompidas } from './analise/processar.js';
+import { marcarInterrompidas, retomarInterrompidas } from './analise/processar.js';
 
 dotenv.config({ quiet: true });
 
@@ -72,14 +72,22 @@ app.listen(PORTA, () => {
   if (process.env.USAR_MOCK === 'true') {
     console.log('USAR_MOCK=true: as rotas de análise e do observatório usam public/mocks/.');
   } else if (process.env.DATABASE_URL) {
-    // Ao subir e a cada 5 minutos, marca como erro as análises que ficaram presas.
+    // Ao subir: retoma as análises que o reinício interrompeu (ver retomarInterrompidas).
+    retomarInterrompidas()
+      .then(({ retomadas, comErro }) => {
+        if (retomadas)
+          console.log(`${retomadas} análise(s) interrompida(s) pelo reinício retomada(s).`);
+        if (comErro) console.log(`${comErro} análise(s) interrompida(s) marcada(s) como erro.`);
+      })
+      .catch((erro) => console.error('Não foi possível retomar as análises interrompidas:', erro));
+
+    // A cada 5 minutos: marca como erro as que travaram sem o servidor reiniciar (raro).
     const conferir = () =>
       marcarInterrompidas()
         .then((total) => {
-          if (total) console.log(`${total} análise(s) interrompida(s) marcada(s) como erro.`);
+          if (total) console.log(`${total} análise(s) presa(s) marcada(s) como erro.`);
         })
         .catch((erro) => console.error('Não foi possível conferir as análises presas:', erro));
-    conferir();
     setInterval(conferir, 5 * 60 * 1000).unref();
   }
 });
