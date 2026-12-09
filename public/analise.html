@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
     <link rel="stylesheet" href="/css/resultado.css" />
+    <link rel="stylesheet" href="/css/mapa.css" />
     <script type="module" src="/js/layout.js"></script>
     <script type="module" src="/js/componentes/abas.js"></script>
   </head>
@@ -100,9 +101,7 @@
           tabindex="0"
           hidden
         >
-          <p class="em-construcao">
-            Aqui vai o print com as caixas numeradas sobre cada erro. Responsável: Brenda.
-          </p>
+          <p>Carregando o mapa visual...</p>
         </div>
         <div
           class="abas__painel"
@@ -126,10 +125,12 @@
     </main>
     <script type="module">
       import { aguardarAnalise } from '/js/api.js';
+      import { mostrarMapa } from '/js/mapa/mapa.js';
       import { classificar, mostrarEspera, mostrarResumo } from '/js/resultado/resumo.js';
 
       const status = document.getElementById('status-analise');
       const painelResumo = document.getElementById('painel-resumo');
+      const painelMapa = document.getElementById('painel-mapa');
       const id = new URLSearchParams(location.search).get('id') ?? 'mock';
 
       document.getElementById('link-simuladores').href =
@@ -154,6 +155,7 @@
             aba.focus();
           },
         });
+        mostrarMapa(painelMapa, analise);
         status.textContent =
           `Análise concluída. Nota geral ${analise.nota.geral} de 100, ` +
           `${classificar(analise.nota.geral).nome.toLowerCase()}.`;
@@ -175,6 +177,9 @@
         acoes.append(voltar);
         erro.append(titulo, texto, acoes);
         painelResumo.replaceChildren(erro);
+        const avisoMapa = document.createElement('p');
+        avisoMapa.textContent = 'Não foi possível carregar o mapa visual desta análise.';
+        painelMapa.replaceChildren(avisoMapa);
         status.textContent = 'Não foi possível analisar. ' + e.message;
       }
     </script>
