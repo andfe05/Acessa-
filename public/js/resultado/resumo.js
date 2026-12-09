@@ -2,70 +2,22 @@
 // Aba "Resumo" da tela de resultado: site analisado, nota geral, notas dos 4 princípios,
 // problemas por gravidade e os problemas mais graves.
 // Formato dos dados: docs/contrato-analise.md · Estilos: css/resultado.css
+import {
+  GRAVIDADES,
+  classificar,
+  criar,
+  criarNota,
+  criarPrincipios,
+  criarSelo,
+  dataPorExtenso,
+  enderecoCurto,
+  plural,
+} from './comum.js';
 
-const PRINCIPIOS = [
-  { chave: 'perceptivel', nome: 'Perceptível', pergunta: 'Dá para ver e ouvir o conteúdo?' },
-  { chave: 'operavel', nome: 'Operável', pergunta: 'Dá para usar com o teclado e sem pressa?' },
-  {
-    chave: 'compreensivel',
-    nome: 'Compreensível',
-    pergunta: 'Dá para entender os textos e os formulários?',
-  },
-  {
-    chave: 'robusto',
-    nome: 'Robusto',
-    pergunta: 'Funciona com leitores de tela e outras tecnologias?',
-  },
-];
-
-const GRAVIDADES = [
-  { chave: 'critico', singular: 'Crítico', plural: 'Críticos' },
-  { chave: 'serio', singular: 'Sério', plural: 'Sérios' },
-  { chave: 'moderado', singular: 'Moderado', plural: 'Moderados' },
-  { chave: 'leve', singular: 'Leve', plural: 'Leves' },
-];
-
-/** Faixas da nota geral. A primeira em que a nota couber é a usada. */
-const CLASSIFICACOES = [
-  {
-    minimo: 90,
-    nome: 'Excelente',
-    texto:
-      'O site atende a quase todos os critérios testados. Vale corrigir os detalhes que faltam.',
-  },
-  {
-    minimo: 75,
-    nome: 'Bom',
-    texto:
-      'O site atende à maior parte dos critérios, mas ainda tem barreiras para algumas pessoas.',
-  },
-  {
-    minimo: 50,
-    nome: 'Precisa melhorar',
-    texto: 'Há problemas que dificultam o uso por pessoas com deficiência. Comece pelos críticos.',
-  },
-  {
-    minimo: 0,
-    nome: 'Ruim',
-    texto: 'Muitas pessoas com deficiência terão dificuldade ou não conseguirão usar o site.',
-  },
-];
+export { classificar };
 
 /** Quantos problemas mostrar em "Problemas mais graves". */
 const QUANTOS_DESTAQUES = 3;
-
-// ---------------------------------------------------------------------------
-// Ajudantes
-// ---------------------------------------------------------------------------
-
-/** Cria um elemento com classe e texto. Todo texto vai por textContent (nunca innerHTML). */
-function criar(tag, { classe, texto, atributos } = {}) {
-  const el = document.createElement(tag);
-  if (classe) el.className = classe;
-  if (texto !== undefined) el.textContent = texto;
-  for (const [nome, valor] of Object.entries(atributos ?? {})) el.setAttribute(nome, valor);
-  return el;
-}
 
 /** Seção com título h2 (id próprio para o aria-labelledby). */
 function secao(id, titulo, classe = 'cartao') {
@@ -74,16 +26,10 @@ function secao(id, titulo, classe = 'cartao') {
   return el;
 }
 
-const plural = (n, singular, varios) =>
-  `${n.toLocaleString('pt-BR')} ${n === 1 ? singular : varios}`;
-
-export function classificar(nota) {
-  return CLASSIFICACOES.find((c) => nota >= c.minimo);
+/** Faixa com o site analisado, a data e quanto tempo levou (usada também no relatório). */
+export function criarFaixaDoSite(analise) {
+  return blocoSite(analise);
 }
-
-// ---------------------------------------------------------------------------
-// Blocos
-// ---------------------------------------------------------------------------
 
 /** Faixa "Site analisado: ... · data · tempo". */
 function blocoSite(analise) {
@@ -96,7 +42,7 @@ function blocoSite(analise) {
   if (analise.origem === 'url' && analise.url) {
     onde.append(
       criar('a', {
-        texto: analise.url.replace(/^https?:\/\//, '').replace(/\/$/, ''),
+        texto: enderecoCurto(analise.url),
         atributos: { href: analise.url, target: '_blank', rel: 'noopener noreferrer' },
       }),
       criar('span', { classe: 'visualmente-oculto', texto: ' (abre em nova aba)' }),
@@ -105,11 +51,7 @@ function blocoSite(analise) {
     onde.append('código HTML enviado');
   }
 
-  const data = new Date(analise.criadaEm).toLocaleString('pt-BR', {
-    dateStyle: 'long',
-    timeStyle: 'short',
-  });
-  const detalhes = [data];
+  const detalhes = [dataPorExtenso(analise.criadaEm)];
   if (analise.duracaoMs) {
     const segundos = (analise.duracaoMs / 1000).toLocaleString('pt-BR', {
       maximumFractionDigits: 1,
@@ -121,65 +63,21 @@ function blocoSite(analise) {
   return faixa;
 }
 
-/** Nota geral no anel, com a classificação e a explicação. */
+/** Nota geral no anel, com a classificação e a explicação, e as notas dos 4 princípios. */
 function blocoNota(analise) {
-  const nota = analise.nota.geral;
-  const classificacao = classificar(nota);
   const el = secao('resumo-titulo-nota', 'Nota geral');
 
-  const area = criar('div', { classe: 'nota' });
-  const anel = criar('div', { classe: 'nota__anel', atributos: { style: `--nota: ${nota}` } });
-  const valor = criar('p', { classe: 'nota__valor' });
-  valor.append(
-    criar('span', { classe: 'nota__numero', texto: String(nota) }),
-    criar('span', { classe: 'nota__total', texto: 'de 100' }),
-  );
-  anel.append(valor);
-
-  const descricao = criar('div', { classe: 'nota__descricao' });
-  descricao.append(
-    criar('p', { classe: 'nota__classificacao', texto: classificacao.nome }),
-    criar('p', { texto: classificacao.texto }),
-  );
-
-  area.append(anel, descricao);
-  el.append(area, listaPrincipios(analise));
-  return el;
-}
-
-/** As notas dos 4 princípios da WCAG, em barras (vai dentro do cartão da nota). */
-function listaPrincipios(analise) {
-  const el = criar('div', { classe: 'resumo__principios' });
-  el.append(
+  const principios = criar('div', { classe: 'resumo__principios' });
+  principios.append(
     criar('h3', { classe: 'resumo__subtitulo', texto: 'Nota por princípio' }),
     criar('p', {
       classe: 'resumo__ajuda',
       texto: 'A WCAG organiza a acessibilidade em 4 princípios. Cada um tem a sua nota.',
     }),
+    criarPrincipios(analise.nota),
   );
 
-  const lista = criar('ul', { classe: 'principios', atributos: { role: 'list' } });
-  for (const p of PRINCIPIOS) {
-    const valor = analise.nota[p.chave];
-    const item = criar('li', { classe: 'principio' });
-
-    const cabecalho = criar('div', { classe: 'principio__cabecalho' });
-    cabecalho.append(
-      criar('span', { classe: 'principio__nome', texto: p.nome }),
-      criar('span', { classe: 'principio__valor', texto: `${valor} de 100` }),
-    );
-
-    // A barra é só visual: o número já está escrito ao lado.
-    const barra = criar('div', {
-      classe: 'principio__barra',
-      atributos: { 'aria-hidden': 'true' },
-    });
-    barra.append(criar('span', { atributos: { style: `--valor: ${valor}%` } }));
-
-    item.append(cabecalho, barra, criar('p', { classe: 'principio__pergunta', texto: p.pergunta }));
-    lista.append(item);
-  }
-  el.append(lista);
+  el.append(criarNota(analise.nota.geral), principios);
   return el;
 }
 
@@ -208,10 +106,7 @@ function blocoGravidades(analise) {
     });
     item.append(
       criar('span', { classe: 'gravidade__numero', texto: quantidade.toLocaleString('pt-BR') }),
-      criar('span', {
-        classe: `selo selo--${g.chave}`,
-        texto: quantidade === 1 ? g.singular : g.plural,
-      }),
+      criarSelo(g.chave, quantidade === 1 ? g.singular : g.plural),
       criar('span', {
         classe: 'gravidade__regras',
         texto: quantidade === 0 ? 'nenhum' : `em ${plural(regrasDaGravidade, 'regra', 'regras')}`,
@@ -232,26 +127,35 @@ function blocoGravidades(analise) {
 }
 
 /** Os problemas mais graves, com o botão para a aba Problemas. */
-function blocoDestaques(analise, aoVerTodos) {
+function blocoDestaques(analise, aoVerTodos, aoAbrirProblema) {
   if (!analise.problemas.length) return null;
   const el = secao('resumo-titulo-destaques', 'Problemas mais graves');
 
   const lista = criar('ol', { classe: 'destaques', atributos: { role: 'list' } });
   for (const p of analise.problemas.slice(0, QUANTOS_DESTAQUES)) {
-    const g = GRAVIDADES.find((x) => x.chave === p.gravidade);
     const item = criar('li', { classe: 'destaque' });
     const texto = criar('div', { classe: 'destaque__texto' });
+    // Com aoAbrirProblema, o título vira um botão que abre o problema na aba Problemas.
+    const titulo = criar('p', { classe: 'destaque__titulo' });
+    if (aoAbrirProblema) {
+      const botao = criar('button', {
+        classe: 'destaque__link',
+        texto: p.titulo,
+        atributos: { type: 'button' },
+      });
+      botao.addEventListener('click', () => aoAbrirProblema(p.id));
+      titulo.append(botao);
+    } else {
+      titulo.textContent = p.titulo;
+    }
     texto.append(
-      criar('p', { classe: 'destaque__titulo', texto: p.titulo }),
+      titulo,
       criar('p', {
         classe: 'destaque__detalhe',
         texto: `${plural(p.ocorrencias.length, 'ocorrência', 'ocorrências')}${p.quemAfeta?.length ? ` · Afeta: ${p.quemAfeta.join(', ').toLowerCase()}` : ''}`,
       }),
     );
-    item.append(
-      criar('span', { classe: `selo selo--${p.gravidade}`, texto: g?.singular ?? p.gravidade }),
-      texto,
-    );
+    item.append(criarSelo(p.gravidade), texto);
     lista.append(item);
   }
   el.append(lista);
@@ -277,15 +181,16 @@ function blocoDestaques(analise, aoVerTodos) {
  * Monta a aba Resumo dentro do painel.
  * @param {HTMLElement} painel  O painel da aba (#painel-resumo)
  * @param {object} analise  Análise com status "concluida" (docs/contrato-analise.md)
- * @param {{ aoVerTodos?: () => void }} [opcoes]  aoVerTodos: abre a aba Problemas
+ * @param {{ aoVerTodos?: () => void, aoAbrirProblema?: (problemaId: string) => void }} [opcoes]
+ *   aoVerTodos: abre a aba Problemas; aoAbrirProblema: abre um problema nela
  */
-export function mostrarResumo(painel, analise, { aoVerTodos } = {}) {
+export function mostrarResumo(painel, analise, { aoVerTodos, aoAbrirProblema } = {}) {
   const conteudo = criar('div', { classe: 'resumo' });
   const grade = criar('div', { classe: 'resumo__grade' });
   grade.append(blocoNota(analise), blocoGravidades(analise));
 
   conteudo.append(blocoSite(analise), grade);
-  const destaques = blocoDestaques(analise, aoVerTodos);
+  const destaques = blocoDestaques(analise, aoVerTodos, aoAbrirProblema);
   if (destaques) conteudo.append(destaques);
 
   painel.replaceChildren(conteudo);
