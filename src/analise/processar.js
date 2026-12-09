@@ -79,32 +79,53 @@ export async function processarAnalise(id, entrada) {
     };
     const problemas = juntarTextos(motor.problemas, await carregarRegras());
 
-    await prisma.analise.update({
-      where: { id },
-      data: {
-        status: 'concluida',
-        mensagem: null,
-        duracaoMs: motor.duracaoMs,
-        notaGeral: motor.nota.geral,
-        resultado: {
-          nota: motor.nota,
-          resumo: motor.resumo,
-          screenshot,
-          problemas,
-          leitorDeTela: motor.leitorDeTela,
-          ordemTeclado: motor.ordemTeclado,
+    await comNovasTentativas(() =>
+      prisma.analise.update({
+        where: { id },
+        data: {
+          status: 'concluida',
+          mensagem: null,
+          duracaoMs: motor.duracaoMs,
+          notaGeral: motor.nota.geral,
+          resultado: {
+            nota: motor.nota,
+            resumo: motor.resumo,
+            screenshot,
+            problemas,
+            leitorDeTela: motor.leitorDeTela,
+            ordemTeclado: motor.ordemTeclado,
+          },
         },
-      },
-    });
+      }),
+    );
   } catch (erro) {
-    await prisma.analise
-      .update({
+    await comNovasTentativas(() =>
+      prisma.analise.update({
         where: { id },
         data: { status: 'erro', mensagem: mensagemDeErro(erro), duracaoMs: Date.now() - inicio },
-      })
-      .catch((erroBanco) =>
-        console.error(`Não foi possível gravar o erro da análise ${id}:`, erroBanco),
-      );
+      }),
+    ).catch((erroBanco) =>
+      console.error(`Não foi possível gravar o erro da análise ${id}:`, erroBanco),
+    );
+  }
+}
+
+/**
+ * Tenta de novo (até 3 vezes, esperando 1, 2 e 4 s) quando o banco falha por um momento,
+ * por exemplo sem vaga de conexão. Assim uma análise que já terminou não se perde na hora
+ * de salvar.
+ * @template T
+ * @param {() => Promise<T>} acao
+ * @returns {Promise<T>}
+ */
+async function comNovasTentativas(acao) {
+  for (let tentativa = 0; ; tentativa++) {
+    try {
+      return await acao();
+    } catch (erro) {
+      if (tentativa >= 3) throw erro;
+      await new Promise((resolver) => setTimeout(resolver, 1000 * 2 ** tentativa));
+    }
   }
 }
 
@@ -160,12 +181,17 @@ export function paraContrato(analise) {
 }
 
 /** Uma análise "processando" há mais tempo que isso com certeza foi interrompida. */
-const IDADE_INTERROMPIDA_MS = 10 * 60 * 1000;
+const IDADE_INTERROMPIDA_MS = 30 * 60 * 1000;
+
+/** Até quanto tempo depois de criada uma análise de URL ainda é retomada ao reiniciar. */
+const IDADE_MAXIMA_RETOMAR_MS = 20 * 60 * 1000;
 
 /**
  * A fila fica na memória: se o servidor reiniciar no meio de uma análise, ela ficaria
  * "processando" para sempre. Esta função marca como "erro" as que estão "processando" há
- * mais de 10 minutos (uma análise leva no máximo 2).
+ * mais de 30 minutos (uma análise leva no máximo 2). Roda a cada 5 minutos, para o caso raro
+ * de uma análise travar sem o servidor reiniciar; o reinício é tratado por
+ * retomarInterrompidas().
  *
  * Só as antigas, e não todas: no deploy, o servidor novo sobe enquanto o antigo ainda
  * termina as análises dele, e elas não podem ser marcadas como erro.
@@ -184,4 +210,52 @@ export async function marcarInterrompidas() {
     },
   });
   return count;
+}
+
+/**
+ * Ao subir o servidor: cuida das análises que ficaram "processando" porque o servidor
+ * reiniciou no meio delas (a fila fica na memória e se perde; acontece a cada deploy e, no
+ * computador, a cada arquivo salvo com o npm run dev).
+ *
+ * - Análise de URL recente: volta para a fila e roda de novo. A pessoa só espera mais um
+ *   pouco; a tela continua consultando e o resultado aparece normalmente.
+ * - Análise de HTML colado: vira erro, porque o HTML não fica guardado no banco.
+ * - Análise muito antiga: vira erro.
+ *
+ * No deploy, o servidor novo pode subir enquanto o antigo ainda termina uma análise; aí ela
+ * roda duas vezes, sem problema (as duas gravam um resultado completo).
+ *
+ * @returns {Promise<{ retomadas: number, comErro: number }>}
+ */
+export async function retomarInterrompidas() {
+  const presas = await prisma.analise.findMany({
+    where: { status: 'processando' },
+    select: { id: true, origem: true, url: true, criadaEm: true },
+    orderBy: { criadaEm: 'asc' },
+  });
+
+  let retomadas = 0;
+  let comErro = 0;
+  for (const analise of presas) {
+    const recente = Date.now() - analise.criadaEm.getTime() < IDADE_MAXIMA_RETOMAR_MS;
+    if (analise.origem === 'url' && analise.url && recente) {
+      enfileirar(() => processarAnalise(analise.id, { url: analise.url })).catch((erro) =>
+        console.error(`Falha ao retomar a análise ${analise.id}:`, erro),
+      );
+      retomadas++;
+    } else {
+      await prisma.analise.update({
+        where: { id: analise.id },
+        data: {
+          status: 'erro',
+          mensagem:
+            analise.origem === 'html'
+              ? 'A análise foi interrompida porque o servidor reiniciou. Cole o código HTML de novo.'
+              : 'A análise foi interrompida porque o servidor reiniciou. Tente de novo.',
+        },
+      });
+      comErro++;
+    }
+  }
+  return { retomadas, comErro };
 }
