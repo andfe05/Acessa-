@@ -269,7 +269,7 @@ Chromium e imprime: **o visual do PDF é o da página**, com o CSS de impressão
 
 **Combinado com a página do relatório:** quando terminar de montar (dados carregados, imagens
 na tela), a página marca `<body data-pronto="true">`; se der erro, `data-pronto="erro"`. O
-PDF espera esse sinal por até 20 segundos. Sem o sinal, imprime do jeito que estiver.
+PDF espera esse sinal por até 10 segundos. Sem o sinal, imprime do jeito que estiver.
 
 ### `GET /api/observatorio`
 

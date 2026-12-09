@@ -21,9 +21,7 @@
     />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
-    <link rel="stylesheet" href="/css/simuladores.css" />
     <script type="module" src="/js/layout.js"></script>
-    <script type="module" src="/js/simuladores/pagina.js"></script>
   </head>
   <body>
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
@@ -48,10 +46,7 @@
             <p>
               Simule os principais tipos de daltonismo e verifique a percepção das cores do site.
             </p>
-            <a
-              class="botao"
-              data-simulador="daltonismo"
-              href="/simuladores.html?simulador=daltonismo#simulador"
+            <a class="botao" href="/simuladores.html?simulador=daltonismo#simulador"
               >Simular<span class="visualmente-oculto"> daltonismo</span>
               <svg
                 viewBox="0 0 24 24"
@@ -91,10 +86,7 @@
               Aplique ajustes que simulam diferentes níveis de baixa visão, como redução de
               contraste e desfoque.
             </p>
-            <a
-              class="botao"
-              data-simulador="baixa-visao"
-              href="/simuladores.html?simulador=baixa-visao#simulador"
+            <a class="botao" href="/simuladores.html?simulador=baixa-visao#simulador"
               >Simular<span class="visualmente-oculto"> baixa visão</span>
               <svg
                 viewBox="0 0 24 24"
@@ -134,10 +126,7 @@
               Veja a ordem em que o foco passa pelos elementos com a tecla Tab e o que o teclado não
               alcança.
             </p>
-            <a
-              class="botao"
-              data-simulador="teclado"
-              href="/simuladores.html?simulador=teclado#simulador"
+            <a class="botao" href="/simuladores.html?simulador=teclado#simulador"
               >Simular<span class="visualmente-oculto"> navegação por teclado</span>
               <svg
                 viewBox="0 0 24 24"
@@ -175,10 +164,7 @@
               Ouça a leitura dos principais elementos da página e avalie a ordem e a clareza das
               informações.
             </p>
-            <a
-              class="botao"
-              data-simulador="leitor"
-              href="/simuladores.html?simulador=leitor#simulador"
+            <a class="botao" href="/simuladores.html?simulador=leitor#simulador"
               >Simular<span class="visualmente-oculto"> leitor de tela</span>
               <svg
                 viewBox="0 0 24 24"
@@ -196,6 +182,9 @@
         </li>
       </ul>
 
+      <!-- Área onde o simulador escolhido aparece.
+           TODO (Brenda e Maria Vitória): carregar a análise (?id=, com aguardarAnalise de /js/api.js,
+           ou o mock) e chamar iniciarDaltonismo, iniciarBaixaVisao, iniciarTeclado ou iniciarLeitor. -->
       <section
         id="simulador"
         class="cartao"
@@ -204,10 +193,72 @@
         hidden
       >
         <h2 id="titulo-simulador" class="cartao__titulo">Simulador</h2>
-        <p id="simulador-aviso" class="texto-secundario" role="status"></p>
-        <div id="simulador-conteudo"></div>
-        <p class="acoes"><a id="simulador-voltar" href="/analise.html">Voltar à análise</a></p>
+        <p id="simulador-aviso" class="em-construcao"></p>
       </section>
     </main>
+    <script type="module">
+      import { aguardarAnalise } from '/js/api.js';
+
+      // Só o leitor de tela está ligado por enquanto (Maria Vitória). Os outros três
+      // simuladores (Brenda) ainda mostram o aviso de "em construção".
+      const SIMULADORES = {
+        daltonismo: {
+          titulo: 'Daltonismo',
+          responsavel: 'Brenda (public/js/simuladores/daltonismo.js)',
+        },
+        'baixa-visao': {
+          titulo: 'Baixa visão',
+          responsavel: 'Brenda (public/js/simuladores/baixa-visao.js)',
+        },
+        teclado: {
+          titulo: 'Navegação por teclado',
+          responsavel: 'Brenda (public/js/simuladores/teclado.js)',
+        },
+        leitor: {
+          titulo: 'Leitor de tela',
+          responsavel: 'Maria Vitória (public/js/simuladores/leitor.js)',
+          iniciar: async (container, analise) => {
+            const { iniciarLeitor } = await import('/js/simuladores/leitor.js');
+            iniciarLeitor(container, analise);
+          },
+        },
+      };
+
+      /** Análise de ?id=..., ou o mock de exemplo quando a página abre sem id. */
+      async function carregarAnalise() {
+        const id = new URLSearchParams(location.search).get('id');
+        if (id) return aguardarAnalise(id);
+        const resposta = await fetch('/mocks/analise.json');
+        if (!resposta.ok) throw new Error('Não foi possível carregar a análise de exemplo.');
+        return resposta.json();
+      }
+
+      const escolhido = SIMULADORES[new URLSearchParams(location.search).get('simulador')];
+      if (escolhido) {
+        const area = document.getElementById('simulador');
+        const aviso = document.getElementById('simulador-aviso');
+        document.getElementById('titulo-simulador').textContent = 'Simulador: ' + escolhido.titulo;
+        area.hidden = false;
+        area.focus();
+
+        if (escolhido.iniciar) {
+          aviso.textContent = 'Carregando a análise...';
+          try {
+            const analise = await carregarAnalise();
+            aviso.remove();
+            // Caixa própria: o simulador troca o conteúdo dela, e o título da seção fica.
+            const palco = document.createElement('div');
+            area.append(palco);
+            await escolhido.iniciar(palco, analise);
+          } catch (erro) {
+            aviso.textContent = erro.message;
+            aviso.setAttribute('role', 'alert');
+          }
+        } else {
+          aviso.textContent =
+            'Este simulador ainda está em construção. Responsável: ' + escolhido.responsavel + '.';
+        }
+      }
+    </script>
   </body>
 </html>
