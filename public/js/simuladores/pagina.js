@@ -1,10 +1,11 @@
 // Responsável: Brenda
 import { aguardarAnalise } from '../api.js';
+import { iniciarBaixaVisao } from './baixa-visao.js';
 import { iniciarDaltonismo } from './daltonismo.js';
 
 const SIMULADORES = new Map([
   ['daltonismo', { titulo: 'Daltonismo', iniciar: iniciarDaltonismo }],
-  ['baixa-visao', { titulo: 'Baixa visão' }],
+  ['baixa-visao', { titulo: 'Baixa visão', iniciar: iniciarBaixaVisao }],
   ['teclado', { titulo: 'Navegação por teclado' }],
   ['leitor', { titulo: 'Leitor de tela' }],
 ]);

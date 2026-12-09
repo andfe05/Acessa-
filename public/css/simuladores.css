@@ -5,7 +5,7 @@
 }
 
 #simulador-aviso:empty,
-.daltonismo__aviso:empty {
+.simulador__aviso:empty {
   margin: 0;
 }
 
@@ -13,7 +13,7 @@
   max-inline-size: 24rem;
 }
 
-.daltonismo__print {
+.simulador__print {
   max-block-size: 32rem;
   margin-block-start: var(--espaco-2);
   overflow: auto;
@@ -22,7 +22,41 @@
   background: var(--cor-apoio);
 }
 
-.daltonismo__print img {
+.simulador__print img {
   width: 100%;
   height: auto;
+}
+
+.baixa-visao__niveis {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.baixa-visao__niveis legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.baixa-visao__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1);
+  margin-block-start: var(--espaco-1);
+}
+
+.baixa-visao__opcoes label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  min-block-size: 2.75rem;
+  padding: var(--espaco-1);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.baixa-visao__opcoes input {
+  margin: 0;
+  accent-color: var(--cor-principal);
 }
