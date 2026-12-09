@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
-  <!-- Responsável: Clara (tela, abas Resumo, Problemas e Relatório). Aba Mapa visual: Brenda -->
+  <!-- Responsável: Clara (tela, abas Resumo, Problemas e Relatório; feitas pelo André, combinado
+       com ela). Aba Mapa visual: Brenda -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -88,10 +89,7 @@
           tabindex="0"
           hidden
         >
-          <p class="em-construcao">
-            Aqui vai a lista de problemas com filtros por gravidade e por princípio. Responsável:
-            Clara.
-          </p>
+          <p>Carregando os problemas...</p>
         </div>
         <div
           class="abas__painel"
@@ -111,9 +109,7 @@
           tabindex="0"
           hidden
         >
-          <p class="em-construcao">
-            Aqui vão o resumo para imprimir e o botão de baixar o PDF. Responsável: Clara.
-          </p>
+          <p>Carregando o relatório...</p>
         </div>
       </div>
 
@@ -125,16 +121,42 @@
     </main>
     <script type="module">
       import { aguardarAnalise } from '/js/api.js';
+      import { anunciar } from '/js/acessibilidade.js';
       import { mostrarMapa } from '/js/mapa/mapa.js';
+      import { mostrarProblemas } from '/js/resultado/problemas.js';
+      import { mostrarAbaRelatorio } from '/js/resultado/relatorio.js';
       import { classificar, mostrarEspera, mostrarResumo } from '/js/resultado/resumo.js';
 
       const status = document.getElementById('status-analise');
-      const painelResumo = document.getElementById('painel-resumo');
-      const painelMapa = document.getElementById('painel-mapa');
+      const paineis = {
+        resumo: document.getElementById('painel-resumo'),
+        problemas: document.getElementById('painel-problemas'),
+        mapa: document.getElementById('painel-mapa'),
+        relatorio: document.getElementById('painel-relatorio'),
+      };
       const id = new URLSearchParams(location.search).get('id') ?? 'mock';
 
       document.getElementById('link-simuladores').href =
         '/simuladores.html?id=' + encodeURIComponent(id);
+
+      /** Abre uma aba (como se a pessoa clicasse nela). */
+      const abrirAba = (nome, focar = false) => {
+        const aba = document.getElementById('aba-' + nome);
+        aba.click();
+        if (focar) aba.focus();
+      };
+
+      /** "Ver no mapa": abre a aba Mapa visual e leva o foco para a marca da ocorrência. */
+      const verNoMapa = (ocorrenciaId) => {
+        abrirAba('mapa');
+        const marca = paineis.mapa.querySelector(
+          `.mapa__marca[data-ocorrencia-id="${CSS.escape(ocorrenciaId)}"]`,
+        );
+        if (!marca) return;
+        marca.scrollIntoView({ block: 'center', inline: 'nearest' });
+        marca.focus({ preventScroll: true });
+        anunciar('Mapa visual aberto na marca do problema.');
+      };
 
       let pararEspera = null;
       try {
@@ -142,20 +164,22 @@
           aoAtualizar: (a) => {
             if (a.status === 'processando' && !pararEspera) {
               status.textContent = 'Analisando o site. Isso costuma levar de 10 a 30 segundos.';
-              pararEspera = mostrarEspera(painelResumo);
+              pararEspera = mostrarEspera(paineis.resumo);
             }
           },
         });
         pararEspera?.();
 
-        mostrarResumo(painelResumo, analise, {
-          aoVerTodos: () => {
-            const aba = document.getElementById('aba-problemas');
-            aba.click();
-            aba.focus();
+        const problemas = mostrarProblemas(paineis.problemas, analise, { aoVerNoMapa: verNoMapa });
+        mostrarResumo(paineis.resumo, analise, {
+          aoVerTodos: () => abrirAba('problemas', true),
+          aoAbrirProblema: (problemaId) => {
+            abrirAba('problemas');
+            problemas.abrirProblema(problemaId);
           },
         });
-        mostrarMapa(painelMapa, analise);
+        mostrarMapa(paineis.mapa, analise);
+        mostrarAbaRelatorio(paineis.relatorio, analise);
         status.textContent =
           `Análise concluída. Nota geral ${analise.nota.geral} de 100, ` +
           `${classificar(analise.nota.geral).nome.toLowerCase()}.`;
@@ -176,10 +200,12 @@
         voltar.textContent = 'Fazer outra análise';
         acoes.append(voltar);
         erro.append(titulo, texto, acoes);
-        painelResumo.replaceChildren(erro);
-        const avisoMapa = document.createElement('p');
-        avisoMapa.textContent = 'Não foi possível carregar o mapa visual desta análise.';
-        painelMapa.replaceChildren(avisoMapa);
+        paineis.resumo.replaceChildren(erro);
+        for (const nome of ['problemas', 'mapa', 'relatorio']) {
+          const aviso = document.createElement('p');
+          aviso.textContent = 'A análise não terminou. Veja o motivo na aba Resumo.';
+          paineis[nome].replaceChildren(aviso);
+        }
         status.textContent = 'Não foi possível analisar. ' + e.message;
       }
     </script>
