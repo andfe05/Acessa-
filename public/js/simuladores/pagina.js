@@ -7,7 +7,16 @@ const SIMULADORES = new Map([
   ['daltonismo', { titulo: 'Daltonismo', iniciar: iniciarDaltonismo }],
   ['baixa-visao', { titulo: 'Baixa visão', iniciar: iniciarBaixaVisao }],
   ['teclado', { titulo: 'Navegação por teclado' }],
-  ['leitor', { titulo: 'Leitor de tela' }],
+  [
+    'leitor',
+    {
+      titulo: 'Leitor de tela',
+      iniciar: async (container, analise) => {
+        const { iniciarLeitor } = await import('./leitor.js');
+        iniciarLeitor(container, analise);
+      },
+    },
+  ],
 ]);
 
 const parametros = new URLSearchParams(location.search);
@@ -47,22 +56,19 @@ async function abrirSimulador() {
 
   aviso.textContent = 'Carregando a análise...';
   const aguardando = 'A análise ainda está em andamento. Aguarde para abrir o simulador.';
-  let analise;
   try {
-    analise = await aguardarAnalise(id, {
+    const analise = await aguardarAnalise(id, {
       aoAtualizar: ({ status }) => {
         if (status === 'processando' && aviso.textContent !== aguardando) {
           aviso.textContent = aguardando;
         }
       },
     });
+    aviso.textContent = '';
+    await escolhido.iniciar(conteudo, analise);
   } catch (erro) {
     aviso.textContent = `Não foi possível abrir o simulador. ${erro.message}`;
-    return;
   }
-
-  aviso.textContent = '';
-  escolhido.iniciar(conteudo, analise);
 }
 
 abrirSimulador();

@@ -1,0 +1,206 @@
+/* Responsável: Maria Vitória
+   Estilos do simulador de leitor de tela (public/js/simuladores/leitor.js).
+   Só usa as variáveis de base.css e os componentes de componentes.css (.botao, .faixa).
+   Verde-água (--cor-destaque) fica só como fundo, com texto escuro por cima. */
+
+.leitor__resumo {
+  margin-top: var(--espaco-2);
+}
+
+.leitor__aviso {
+  margin-top: var(--espaco-2);
+}
+
+/* ---------- Controles ---------- */
+
+.leitor__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-3);
+}
+
+.leitor__controles .botao[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.leitor__velocidade {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.leitor__velocidade label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.leitor__velocidade select {
+  min-height: 2.75rem;
+  padding: 0.5rem var(--espaco-2);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  border: 1.5px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+}
+
+.leitor__posicao {
+  margin-top: var(--espaco-2);
+  font-weight: 700;
+  color: var(--cor-principal);
+}
+
+.leitor__posicao:empty {
+  display: none;
+}
+
+.leitor__estado {
+  margin-top: 4px;
+  color: var(--cor-texto-2);
+}
+
+/* ---------- Lista na ordem de leitura ---------- */
+
+.leitor__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  max-width: none;
+  max-height: 30rem;
+  margin-top: var(--espaco-2);
+  padding: var(--espaco-1);
+  overflow-y: auto;
+  background: var(--cor-apoio);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.leitor__lista > li {
+  margin: 0;
+}
+
+.leitor__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+  width: 100%;
+  padding: 0.75rem var(--espaco-2);
+  text-align: left;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-left: 6px solid var(--cor-borda);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.leitor__item:hover:not([aria-current='true']) {
+  background: var(--cor-destaque-claro);
+}
+
+/* Item com problema: borda sólida mais forte e o texto "Problema:" dentro. */
+.leitor__item--problema {
+  border-left-color: var(--critico);
+}
+
+/* Item que está sendo lido: fundo de destaque, borda grossa e o selo "Agora". */
+.leitor__item[aria-current='true'] {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+  border-color: var(--cor-principal);
+  border-left-color: var(--cor-principal);
+  border-width: 2px 2px 2px 8px;
+}
+
+.leitor__numero {
+  flex: none;
+  min-width: 1.75rem;
+  font-weight: 700;
+  color: var(--cor-texto-2);
+  text-align: right;
+}
+
+.leitor__item[aria-current='true'] .leitor__numero {
+  color: var(--cor-sobre-destaque);
+}
+
+.leitor__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.leitor__papel {
+  font-weight: 700;
+}
+
+.leitor__nome--vazio {
+  font-style: italic;
+}
+
+.leitor__problema {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+}
+
+.leitor__problema svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15rem;
+  color: var(--critico);
+}
+
+.leitor__problema strong {
+  color: var(--critico);
+}
+
+.leitor__item[aria-current='true'] .leitor__problema strong,
+.leitor__item[aria-current='true'] .leitor__problema svg {
+  color: var(--cor-sobre-destaque);
+}
+
+.leitor__agora {
+  flex: none;
+  padding: 2px 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+  border-radius: 999px;
+}
+
+/* Alto contraste: bordas brancas; o item atual fica amarelo com texto preto. */
+html.alto-contraste .leitor__lista,
+html.alto-contraste .leitor__item {
+  border-color: #ffffff;
+}
+
+html.alto-contraste .leitor__item--problema {
+  border-left-color: var(--critico);
+}
+
+html.alto-contraste .leitor__item[aria-current='true'] {
+  border-color: #ffe600;
+}
+
+html.alto-contraste .leitor__item:hover:not([aria-current='true']) {
+  background: #1a1a1a;
+}
+
+@media (max-width: 30rem) {
+  .leitor__controles .botao {
+    flex: 1 1 100%;
+  }
+
+  .leitor__item {
+    gap: var(--espaco-1);
+  }
+}
