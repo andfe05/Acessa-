@@ -92,6 +92,7 @@ async function iniciar() {
 
   mostrarLista('sites', sites.map(itemSite), sites);
   mostrarLista('analises', analises.map(itemAnalise), analises);
+  document.getElementById('situacao-painel').textContent = 'Análises e sites carregados.';
 }
 
 botaoSair.addEventListener('click', async () => {

@@ -4,6 +4,7 @@ import { criar, formatarData, nomeDoSite, textoOculto } from './util.js';
 const parametros = new URLSearchParams(location.search);
 const nomeSite = document.getElementById('nome-site');
 const aviso = document.getElementById('aviso-site');
+const situacao = document.getElementById('situacao-site');
 const vazioGrafico = document.getElementById('vazio-grafico');
 const areaGrafico = document.getElementById('area-grafico');
 const canvas = document.getElementById('grafico');
@@ -141,6 +142,7 @@ async function iniciar() {
   if (analises.length === 0) {
     vazioGrafico.hidden = false;
     vazioHistorico.hidden = false;
+    situacao.textContent = 'Este site ainda não tem análises concluídas.';
     return;
   }
 
@@ -150,6 +152,7 @@ async function iniciar() {
   descreverGrafico();
   desenhar();
   lista.replaceChildren(...[...analises].reverse().map(itemHistorico));
+  situacao.textContent = 'Gráfico e lista de análises carregados.';
 }
 
 lista.addEventListener('change', atualizarSelecao);

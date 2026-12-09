@@ -31,11 +31,25 @@
       <form id="form-conta" class="cartao cartao--estreito" method="post" data-acao="entrar" novalidate>
         <div class="campo">
           <label for="email">E-mail</label>
-          <input id="email" name="email" type="email" autocomplete="email" required />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            aria-describedby="aviso-conta"
+            required
+          />
         </div>
         <div class="campo">
           <label for="senha">Senha</label>
-          <input id="senha" name="senha" type="password" autocomplete="current-password" required />
+          <input
+            id="senha"
+            name="senha"
+            type="password"
+            autocomplete="current-password"
+            aria-describedby="aviso-conta"
+            required
+          />
         </div>
         <p id="aviso-conta" class="campo__erro" role="alert"></p>
         <div class="acoes">

@@ -129,3 +129,7 @@
   color: var(--cor-texto-2);
   overflow-wrap: anywhere;
 }
+
+#resumo-comparacao:empty {
+  display: none;
+}

@@ -78,7 +78,6 @@ async function iniciar() {
   const depois = mapear(recente);
 
   resumo.textContent = textoResumo(antiga, recente);
-  resumo.hidden = false;
   preencher('resolvidos', diferenca(antes, depois, false));
   preencher('novos', diferenca(depois, antes, false));
   preencher('continuam', diferenca(depois, antes, true));

@@ -1,4 +1,4 @@
-const URL_DADOS = '/mocks/observatorio.json';
+import { buscarObservatorio } from '../js/api.js';
 
 const NIVEIS = [
   ['critico', 'Crítico', 'Críticos'],
@@ -69,6 +69,10 @@ function celulaNome(site) {
 
 function celulaNota(site) {
   const celula = criar('td');
+  if (site.nota == null) {
+    celula.textContent = 'Sem análise';
+    return celula;
+  }
   const bloco = criar('div', 'obs-nota');
   const valor = criar('span', 'obs-nota__valor', String(site.nota));
   valor.append(textoOculto(' de 100'));
@@ -86,7 +90,14 @@ function celulaVariacao(site) {
   const celula = criar('td');
   const marca = criar('span', 'obs-variacao');
 
-  if (site.notaAnterior === null) {
+  if (site.nota == null) {
+    marca.classList.add('obs-variacao--igual');
+    marca.textContent = '—';
+    celula.append(marca);
+    return celula;
+  }
+
+  if (site.notaAnterior == null) {
     marca.classList.add('obs-variacao--novo');
     marca.textContent = 'Primeira análise';
     celula.append(marca);
@@ -115,6 +126,10 @@ function celulaVariacao(site) {
 
 function celulaProblemas(site) {
   const celula = criar('td');
+  if (!site.resumo) {
+    celula.textContent = '—';
+    return celula;
+  }
   const selos = criar('div', 'obs-selos');
 
   for (const [chave, singular, pluralForma] of NIVEIS) {
@@ -139,6 +154,10 @@ function celulaProblemas(site) {
 
 function celulaData(site) {
   const celula = criar('td', 'obs-data');
+  if (!site.ultimaAnalise) {
+    celula.textContent = '—';
+    return celula;
+  }
   const data = criar('time', '', formatoData.format(new Date(site.ultimaAnalise)));
   data.dateTime = site.ultimaAnalise;
   celula.append(data);
@@ -182,14 +201,17 @@ function mostrar() {
     return;
   }
 
-  const soma = lista.reduce((total, site) => total + site.nota, 0);
-  const media = Math.round(soma / lista.length);
+  const notas = lista.map((site) => site.nota).filter((nota) => nota != null);
+  const media = notas.length
+    ? Math.round(notas.reduce((total, nota) => total + nota, 0) / notas.length)
+    : null;
   const quantidade =
     lista.length === dados.sites.length
       ? plural(lista.length, 'órgão', 'órgãos')
       : `${lista.length} de ${dados.sites.length} órgãos`;
 
-  situacao.textContent = `Mostrando ${quantidade}. Nota média: ${media} de 100.`;
+  const textoMedia = media === null ? '' : ` Nota média: ${media} de 100.`;
+  situacao.textContent = `Mostrando ${quantidade}.${textoMedia}`;
 }
 
 async function carregar() {
@@ -197,9 +219,7 @@ async function carregar() {
   situacao.textContent = 'Carregando o ranking...';
 
   try {
-    const resposta = await fetch(URL_DADOS);
-    if (!resposta.ok) throw new Error(String(resposta.status));
-    dados = await resposta.json();
+    dados = await buscarObservatorio();
   } catch {
     situacao.textContent = '';
     areaTabela.hidden = true;
