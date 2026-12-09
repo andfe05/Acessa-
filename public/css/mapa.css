@@ -1,38 +1,219 @@
-/* Responsável: Brenda */
+/* Responsável: Brenda (versão 2 feita pelo André, combinado com ela)
+   Aba "Mapa visual". Só variáveis de base.css: nada de cor solta.
+   No computador: print à esquerda e lista à direita, os dois na altura da tela.
+   No celular: um embaixo do outro. */
 
-.mapa__captura > p,
-.mapa__aviso {
+.mapa {
+  padding: var(--espaco-3);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
+}
+
+.mapa__cabecalho h2 {
+  font-size: 1.25rem;
+}
+
+.mapa__ajuda {
+  margin-top: 0.25rem;
   color: var(--cor-texto-2);
 }
 
-.mapa__zoom {
+.mapa__corpo {
+  display: grid;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-2);
+}
+
+@media (min-width: 64rem) {
+  .mapa__corpo {
+    grid-template-columns: minmax(0, 1.75fr) minmax(19rem, 1fr);
+    height: min(78vh, 48rem);
+  }
+
+  .mapa__corpo--sem-print {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .mapa__palco,
+  .mapa__lateral {
+    min-height: 0; /* deixa cada lado rolar sozinho dentro da altura da tela */
+  }
+
+  .mapa__lateral {
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+}
+
+/* ---------- Print ---------- */
+
+.mapa__palco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.mapa__ferramentas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--espaco-1);
-  margin-block: var(--espaco-2) var(--espaco-1);
+  justify-content: space-between;
+  gap: var(--espaco-1) var(--espaco-2);
 }
 
-.mapa__zoom p {
-  margin: 0;
-  min-inline-size: 4ch;
+/* Filtros de gravidade = legenda das cores */
+.mapa__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.mapa__filtro {
+  --marca: var(--cor-principal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: 999px;
+  color: var(--cor-texto);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mapa__filtro:hover {
+  background: var(--cor-fundo-secao);
+}
+
+.mapa__filtro--critico {
+  --marca: var(--critico);
+}
+
+.mapa__filtro--serio {
+  --marca: var(--serio);
+}
+
+.mapa__filtro--moderado {
+  --marca: var(--moderado);
+}
+
+.mapa__filtro--leve {
+  --marca: var(--leve);
+}
+
+.mapa__amostra {
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--marca);
+  border: 2px solid var(--marca);
+  border-radius: 4px;
+}
+
+.mapa__filtro-numero {
+  min-width: 1.5rem;
+  padding: 0 0.375rem;
+  background: var(--cor-apoio);
+  border-radius: 999px;
+  text-align: center;
+}
+
+/* Desligado: amostra vazada e texto riscado (não depende só da cor). */
+.mapa__filtro[aria-pressed='false'] {
+  color: var(--cor-texto-2);
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+.mapa__filtro[aria-pressed='false'] .mapa__amostra {
+  background: transparent;
+}
+
+/* Zoom */
+.mapa__zoom {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+.mapa__botao-zoom {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  background: var(--cor-fundo);
+  border: 0;
+  color: var(--cor-principal);
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mapa__botao-zoom--texto {
+  font-size: 0.875rem;
+  border-left: 1px solid var(--cor-borda);
+}
+
+.mapa__botao-zoom:hover:not(:disabled) {
+  background: var(--cor-fundo-secao);
+}
+
+.mapa__botao-zoom:disabled {
+  color: var(--cor-texto-2);
+  background: var(--cor-apoio);
+  cursor: default;
+}
+
+.mapa__nivel {
+  min-width: 3.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-.mapa__zoom button[aria-disabled='true'] {
-  color: var(--cor-texto-2);
-  background: var(--cor-apoio);
-  border-color: var(--cor-borda-campo);
-  cursor: default;
-}
-
+/* Área do print (rola como um mapa) */
 .mapa__viewport {
-  max-block-size: 30rem;
+  position: relative;
+  flex: 1;
+  min-height: 22rem;
   overflow: auto;
+  background: var(--cor-apoio);
   border: 1px solid var(--cor-borda-campo);
   border-radius: var(--raio);
-  background: var(--cor-apoio);
+  overscroll-behavior: contain;
+  /* Folga em volta do print, para os números das caixas na borda não ficarem cortados. */
+  padding: 0.875rem;
+}
+
+@media (max-width: 63.99rem) {
+  .mapa__viewport {
+    flex: none;
+    height: 60vh;
+  }
+}
+
+.mapa__carregando {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--espaco-1) var(--espaco-2);
+  background: var(--cor-fundo);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  font-weight: 700;
+  color: var(--cor-principal);
+}
+
+.mapa__carregando--erro {
+  color: var(--critico);
 }
 
 .mapa__imagem {
@@ -45,22 +226,20 @@
 .mapa__imagem img {
   width: 100%;
   height: auto;
+  transition: filter 0.2s;
 }
+
+/* Com uma marca escolhida, o print fica um pouco apagado e as outras caixas somem um pouco. */
+.mapa__imagem--com-selecao img {
+  filter: grayscale(0.5) brightness(0.9);
+}
+
+/* ---------- Caixas e números ---------- */
 
 .mapa__caixa {
-  position: absolute;
-  container-type: inline-size;
   --marca: var(--cor-principal);
-}
-
-.mapa__caixa::before {
-  content: '';
   position: absolute;
-  inset: 0;
-  outline: 2px dashed var(--marca);
-  outline-offset: -1px;
-  box-shadow: 0 0 0 1px var(--cor-fundo);
-  pointer-events: none;
+  transition: opacity 0.2s;
 }
 
 .mapa__caixa--critico {
@@ -79,96 +258,278 @@
   --marca: var(--leve);
 }
 
-.mapa__caixa:focus-within,
-.mapa__caixa:hover {
-  z-index: 1;
+.mapa__caixa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--marca) 10%, transparent);
+  box-shadow:
+    inset 0 0 0 2px var(--marca),
+    0 0 0 1px var(--cor-fundo);
+  border-radius: 3px;
+  pointer-events: none;
 }
 
+.mapa__caixa:hover,
+.mapa__caixa:focus-within {
+  z-index: 2;
+}
+
+.mapa__caixa:hover::before {
+  background: color-mix(in srgb, var(--marca) 20%, transparent);
+}
+
+.mapa__imagem--com-selecao .mapa__caixa:not(.mapa__caixa--ativa) {
+  opacity: 0.3;
+}
+
+.mapa__caixa--ativa {
+  z-index: 3;
+}
+
+.mapa__caixa--ativa::before {
+  background: color-mix(in srgb, var(--marca) 14%, transparent);
+  box-shadow:
+    inset 0 0 0 3px var(--marca),
+    0 0 0 3px var(--cor-fundo),
+    0 0 0 6px var(--marca);
+  animation: mapa-destaque 0.6s ease-out;
+}
+
+@keyframes mapa-destaque {
+  from {
+    box-shadow:
+      inset 0 0 0 3px var(--marca),
+      0 0 0 3px var(--cor-fundo),
+      0 0 0 18px transparent;
+  }
+}
+
+/* O botão cobre a caixa inteira (área de clique grande) */
 .mapa__marca {
-  display: flex;
-  align-items: flex-start;
   position: absolute;
   inset: 0;
   min-width: 24px;
   min-height: 24px;
   padding: 0;
-  border: 0;
   background: transparent;
+  border: 0;
+  border-radius: 3px;
   cursor: pointer;
 }
 
 .mapa__marca:focus-visible {
-  box-shadow: 0 0 0 2px var(--cor-fundo);
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
 }
 
+/* Número na cor da gravidade, encostado no canto de cima da caixa */
 .mapa__numero {
   display: inline-grid;
-  flex: none;
   place-items: center;
-  min-inline-size: 1.5rem;
-  min-block-size: 1.5rem;
-  padding-inline: 0.25rem;
-  border: 2px solid var(--marca, var(--cor-principal));
+  min-width: 1.625rem;
+  height: 1.625rem;
+  padding: 0 0.375rem;
+  background: var(--marca, var(--cor-principal));
+  border: 2px solid var(--cor-fundo);
   border-radius: 999px;
-  color: var(--cor-texto);
-  background: var(--cor-fundo);
-  font-size: 0.875rem;
-  font-weight: 700;
+  box-shadow: var(--sombra);
+  color: var(--cor-sobre-principal);
+  font-size: 0.8125rem;
+  font-weight: 800;
   line-height: 1;
 }
 
-/* Em telas estreitas, separa os números de caixas largas e estreitas empilhadas. */
-@media (max-width: 48rem) {
-  @container (min-width: 4rem) {
-    .mapa__marca .mapa__numero {
-      margin-inline-start: 2rem;
-    }
-  }
+.mapa__marca .mapa__numero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-35%, -45%);
 }
 
-.mapa__listas,
-.mapa__detalhes {
-  margin-top: var(--espaco-3);
+.mapa__caixa--ativa .mapa__numero {
+  transform: translate(-35%, -45%) scale(1.2);
 }
 
-.mapa__detalhes {
-  padding: var(--espaco-2);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
-  background: var(--cor-fundo-secao);
+html.alto-contraste .mapa__numero {
+  color: #000000;
 }
 
-.mapa__detalhes button {
-  margin-top: var(--espaco-2);
+/* ---------- Lista lateral ---------- */
+
+.mapa__subtitulo {
+  margin: var(--espaco-2) 0 var(--espaco-1);
+  font-size: 1rem;
+  color: var(--cor-principal);
 }
 
-.mapa__listas ul {
+.mapa__subtitulo:first-child {
+  margin-top: 0;
+}
+
+.mapa__nota {
+  margin-bottom: var(--espaco-1);
+  font-size: 0.875rem;
+  color: var(--cor-texto-2);
+}
+
+.mapa__grupos {
   display: grid;
   gap: var(--espaco-1);
   max-width: none;
 }
 
-.mapa__item {
+.mapa__grupo {
+  --marca: var(--cor-principal);
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-left: 5px solid var(--marca);
+  border-radius: var(--raio);
+  transition: box-shadow 0.15s;
+}
+
+.mapa__grupo--critico {
+  --marca: var(--critico);
+}
+
+.mapa__grupo--serio {
+  --marca: var(--serio);
+}
+
+.mapa__grupo--moderado {
+  --marca: var(--moderado);
+}
+
+.mapa__grupo--leve {
+  --marca: var(--leve);
+}
+
+.mapa__grupo--aberto {
+  border-color: var(--cor-principal);
+  border-left-color: var(--marca);
+  box-shadow: var(--sombra);
+}
+
+.mapa__grupo-topo {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--espaco-1);
+  gap: 0.75rem;
   width: 100%;
-  padding: var(--espaco-1) var(--espaco-2);
-  border: 1px solid var(--cor-borda-campo);
+  padding: 0.75rem;
+  background: none;
+  border: 0;
   border-radius: var(--raio);
   color: var(--cor-texto);
-  background: var(--cor-fundo);
   text-align: left;
   cursor: pointer;
 }
 
-.mapa__item:hover {
-  background: var(--cor-apoio);
-  text-decoration: underline;
+.mapa__grupo-topo:hover {
+  background: var(--cor-fundo-secao);
 }
 
-.mapa__item-titulo {
-  flex: 1 1 12rem;
+.mapa__grupo-topo .selo {
+  flex: none;
+  min-width: 5.5rem;
+  justify-content: center;
+}
+
+.mapa__grupo-textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mapa__grupo-titulo {
+  font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+.mapa__grupo-meta {
+  font-size: 0.8125rem;
+  color: var(--cor-texto-2);
+}
+
+.mapa__detalhes {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 0.75rem 0.75rem;
+}
+
+.mapa__detalhes > * {
+  margin: 0;
+}
+
+.mapa__navegacao {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.mapa__contador {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.mapa__numero--grande {
+  min-width: 2rem;
+  height: 2rem;
+  font-size: 0.9375rem;
+}
+
+.mapa__seta {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: 999px;
+  color: var(--cor-principal);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mapa__seta:hover:not(:disabled) {
+  background: var(--cor-fundo-secao);
+}
+
+.mapa__seta:disabled {
+  color: var(--cor-texto-2);
+  background: var(--cor-apoio);
+  cursor: default;
+}
+
+.mapa__explicacao {
+  font-size: 0.9375rem;
+}
+
+.mapa__detalhes .codigo {
+  max-height: 8rem;
+  overflow: auto;
+  font-size: 0.8125rem;
+}
+
+.mapa__corrigir,
+.mapa__ver-print {
+  justify-self: start;
+}
+
+/* No computador o print fica ao lado da lista: o botão "Mostrar no print" não é preciso. */
+@media (min-width: 64rem) {
+  .mapa__ver-print {
+    display: none;
+  }
+}
+
+html.alto-contraste .mapa,
+html.alto-contraste .mapa__grupo {
+  border-color: #ffffff;
 }
