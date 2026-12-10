@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
     <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="/js/painel/formulario-conta.js"></script>
   </head>
   <body>
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
@@ -27,15 +28,34 @@
       <h1>Criar conta</h1>
       <p>Com uma conta, você salva as análises e acompanha a evolução de cada site.</p>
 
-      <!-- TODO (Isaac): enviar para POST /api/auth/cadastro quando o Igor terminar o login. -->
-      <form id="form-conta" class="cartao cartao--estreito" method="post" novalidate>
+      <form
+        id="form-conta"
+        class="cartao cartao--estreito"
+        method="post"
+        data-acao="cadastro"
+        novalidate
+      >
         <div class="campo">
           <label for="nome">Nome</label>
-          <input id="nome" name="nome" type="text" autocomplete="name" required />
+          <input
+            id="nome"
+            name="nome"
+            type="text"
+            autocomplete="name"
+            aria-describedby="aviso-conta"
+            required
+          />
         </div>
         <div class="campo">
           <label for="email">E-mail</label>
-          <input id="email" name="email" type="email" autocomplete="email" required />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            aria-describedby="aviso-conta"
+            required
+          />
         </div>
         <div class="campo">
           <label for="senha">Senha</label>
@@ -46,7 +66,7 @@
             type="password"
             autocomplete="new-password"
             minlength="8"
-            aria-describedby="dica-senha"
+            aria-describedby="dica-senha aviso-conta"
             required
           />
         </div>
@@ -60,18 +80,5 @@
       </form>
       <p>Já tem conta? <a href="/entrar.html">Entrar</a>.</p>
     </main>
-    <script type="module">
-      // Esqueleto: o login ainda não existe no servidor. Avisa em vez de enviar a senha.
-      const form = document.getElementById('form-conta');
-      const aviso = document.getElementById('aviso-conta');
-      const avisar = () => {
-        aviso.textContent = 'O login ainda não está pronto. Em breve você poderá usar a sua conta.';
-      };
-      form.addEventListener('submit', (evento) => {
-        evento.preventDefault();
-        avisar();
-      });
-      form.querySelector('[data-google]').addEventListener('click', avisar);
-    </script>
   </body>
 </html>

@@ -16,19 +16,67 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     />
-    <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/componentes.css" />
-    <script type="module" src="/js/layout.js"></script>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/componentes.css" />
+    <link rel="stylesheet" href="css/observatorio.css" />
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/observatorio.js"></script>
   </head>
   <body>
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
 
     <main id="conteudo" tabindex="-1">
       <h1>Observatório do Piauí</h1>
-      <p>Ranking com a nota de acessibilidade dos sites de órgãos públicos do Piauí.</p>
-      <p class="em-construcao">
-        Esta página ainda está em construção. Aqui vão o ranking e o filtro por tipo de órgão.
+      <p>
+        Ranking com a nota de acessibilidade, de 0 a 100, dos sites de órgãos públicos do Piauí. A
+        variação mostra quanto a nota mudou desde a análise anterior.
       </p>
+
+      <p class="faixa obs-aviso" id="aviso-dados" hidden></p>
+
+      <div class="obs-ferramentas">
+        <div class="campo">
+          <label for="filtro-tipo">Tipo de órgão</label>
+          <select id="filtro-tipo" disabled>
+            <option value="todos">Todos os tipos</option>
+          </select>
+        </div>
+        <p class="obs-situacao" id="situacao" role="status">Carregando o ranking...</p>
+      </div>
+
+      <div class="obs-erro" id="erro" role="alert" hidden>
+        <p>Não foi possível carregar o ranking. Confira sua conexão e tente de novo.</p>
+        <div class="acoes">
+          <button class="botao" type="button" id="tentar-de-novo">Tentar de novo</button>
+        </div>
+      </div>
+
+      <h2 id="titulo-ranking">Ranking</h2>
+      <div
+        class="obs-tabela-area"
+        id="area-tabela"
+        role="region"
+        aria-labelledby="titulo-ranking"
+        tabindex="0"
+        hidden
+      >
+        <table class="obs-tabela">
+          <thead>
+            <tr>
+              <th scope="col">Posição</th>
+              <th scope="col">Órgão</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Nota</th>
+              <th scope="col">Variação</th>
+              <th scope="col">Problemas</th>
+              <th scope="col">Última análise</th>
+            </tr>
+          </thead>
+          <tbody id="ranking-corpo"></tbody>
+        </table>
+      </div>
+
+      <p class="texto-secundario" id="atualizado-em" hidden></p>
     </main>
   </body>
 </html>
