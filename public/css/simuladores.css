@@ -13,6 +13,57 @@
   max-inline-size: 24rem;
 }
 
+.simulador__explicacao,
+.teclado__alerta {
+  font-weight: 700;
+}
+
+.simulador__comparacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1);
+  align-items: center;
+  margin-block-start: var(--espaco-1);
+}
+
+.simulador__modo-visual {
+  margin: 0;
+}
+
+.simulador__comparar[aria-pressed='true'] {
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+}
+
+.simulador__zoom {
+  margin-block-start: var(--espaco-2);
+}
+
+.simulador__zoom-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1);
+  align-items: center;
+}
+
+.simulador__zoom-acoes p {
+  min-inline-size: 4ch;
+  margin: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulador__zoom-acoes button[aria-disabled='true'] {
+  background: var(--cor-apoio);
+  border-color: var(--cor-borda-campo);
+  color: var(--cor-texto-2);
+  cursor: default;
+}
+
+.simulador__rolagem {
+  margin-block-start: var(--espaco-1);
+}
+
 .simulador__print {
   max-block-size: 32rem;
   margin-block-start: var(--espaco-2);
@@ -22,9 +73,14 @@
   background: var(--cor-apoio);
 }
 
+.simulador__superficie {
+  inline-size: var(--zoom-print, 100%);
+}
+
 .simulador__print img {
   width: 100%;
   height: auto;
+  transition-property: none;
 }
 
 .baixa-visao__niveis {
@@ -63,7 +119,6 @@
 
 .teclado__imagem {
   position: relative;
-  min-inline-size: 38rem;
 }
 
 .teclado__caixa {
@@ -74,7 +129,11 @@
   pointer-events: none;
 }
 
-.teclado__caixa:focus-within {
+.teclado__caixa--fora {
+  outline: 3px double var(--critico);
+}
+
+.teclado__caixa:is(:focus-within, :has(> [aria-current])) {
   z-index: 1;
   outline-style: solid;
 }
@@ -99,13 +158,25 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
+  inline-size: max-content;
   border-color: var(--cor-sobre-principal);
   cursor: pointer;
   pointer-events: auto;
 }
 
+.teclado__caixa--fora .teclado__marca {
+  background: var(--critico);
+  color: var(--cor-fundo);
+}
+
 .teclado__marca:focus-visible {
   box-shadow: 0 0 0 2px var(--cor-fundo);
+}
+
+.teclado__marca[aria-current] {
+  border-color: var(--cor-principal);
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
 }
 
 .teclado__grupo {
@@ -127,9 +198,26 @@
   border-radius: var(--raio);
 }
 
-.teclado__lista code {
+.teclado__lista li[aria-current] {
+  background: var(--cor-destaque-claro);
+  border-color: var(--cor-principal);
+  box-shadow: inset 0.1875rem 0 0 var(--cor-principal);
+}
+
+.teclado__rotulo {
+  display: grid;
+  gap: 0.25em;
   min-inline-size: 0;
   overflow-wrap: anywhere;
+}
+
+.teclado__lista code {
+  color: var(--cor-texto-2);
+}
+
+.teclado__rotulo summary {
+  cursor: pointer;
+  text-decoration: underline;
 }
 
 .teclado__ir-ao-print {

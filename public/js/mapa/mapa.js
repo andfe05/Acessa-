@@ -18,6 +18,7 @@ import {
   nomeDaGravidade,
   plural,
 } from '/js/resultado/comum.js';
+import { posicionarNumeros } from './posicionar.js';
 
 const ZOOM_MINIMO = 50;
 const ZOOM_MAXIMO = 200;
@@ -49,7 +50,7 @@ function calcularPosicao(caixa, print) {
 
 /** Texto curto das marcas de um grupo: "marca 4" ou "marcas 1 a 6" ou "marcas 2, 5 e 9". */
 function textoDasMarcas(numeros) {
-  if (!numeros.length) return 'sem marca no print';
+  if (!numeros.length) return 'sem marca na imagem';
   if (numeros.length === 1) return `marca ${numeros[0]}`;
   const seguidos = numeros.every((n, i) => i === 0 || n === numeros[i - 1] + 1);
   if (seguidos) return `marcas ${numeros[0]} a ${numeros.at(-1)}`;
@@ -80,8 +81,8 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
     criar('p', {
       classe: 'mapa__ajuda',
       texto: print
-        ? 'Cada caixa numerada no print é um problema. Clique numa caixa ou num problema da lista para ver o que está errado.'
-        : 'O print desta página não está disponível. Os problemas estão na lista abaixo.',
+        ? 'Os números localizam os problemas na imagem. As letras indicam a gravidade. Abra uma marca ou um cartão para ver os detalhes.'
+        : 'A imagem da página não está disponível. Os problemas estão na lista abaixo.',
     }),
   );
   raiz.append(cabecalho);
@@ -125,7 +126,11 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
       atributos: { type: 'button', 'aria-pressed': 'true', 'data-gravidade': g.chave },
     });
     botao.append(
-      criar('span', { classe: 'mapa__amostra', atributos: { 'aria-hidden': 'true' } }),
+      criar('span', {
+        classe: 'mapa__amostra',
+        texto: g.singular[0],
+        atributos: { 'aria-hidden': 'true' },
+      }),
       criar('span', { texto: g.plural }),
       criar('span', { classe: 'mapa__filtro-numero', texto: String(quantos) }),
     );
@@ -147,16 +152,38 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
   const imagem = criar('div', { classe: 'mapa__imagem' });
   const viewport = criar('div', {
     classe: 'mapa__viewport',
-    atributos: { role: 'region', 'aria-label': 'Print da página analisada', tabindex: '0' },
+    atributos: {
+      role: 'region',
+      'aria-label': 'Imagem da página analisada',
+      'aria-describedby': 'mapa-rolagem',
+      tabindex: '0',
+    },
   });
-  const carregando = criar('p', { classe: 'mapa__carregando', texto: 'Carregando o print...' });
+  const dicaRolagem = criar('p', {
+    classe: 'mapa__dica-rolagem',
+    atributos: { id: 'mapa-rolagem' },
+    texto: 'Para rolar a imagem pelo teclado, coloque o foco nela e use as setas.',
+  });
+  const carregando = criar('p', { classe: 'mapa__carregando', texto: 'Carregando a imagem...' });
   const caixas = new Map(); // ocorrenciaId → elemento da caixa
+  const marcas = [];
+  let reposicaoAgendada = false;
+
+  function agendarPosicoes() {
+    if (reposicaoAgendada) return;
+    reposicaoAgendada = true;
+    requestAnimationFrame(() => {
+      reposicaoAgendada = false;
+      if (!imagem.isConnected || !imagem.classList.contains('mapa__imagem--pronta')) return;
+      posicionarNumeros(imagem, marcas);
+    });
+  }
 
   let zoom = zoomInicial();
   const ferramentas = criar('div', { classe: 'mapa__ferramentas' });
   const zoomGrupo = criar('div', {
     classe: 'mapa__zoom',
-    atributos: { role: 'group', 'aria-label': 'Zoom do print' },
+    atributos: { role: 'group', 'aria-label': 'Zoom da imagem' },
   });
   const botaoMenos = criar('button', {
     classe: 'mapa__botao-zoom',
@@ -173,7 +200,7 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
   const botaoAjustar = criar('button', {
     classe: 'mapa__botao-zoom mapa__botao-zoom--texto',
     texto: 'Ajustar',
-    atributos: { type: 'button', 'aria-label': 'Ajustar o print à largura (100%)' },
+    atributos: { type: 'button', 'aria-label': 'Ajustar a imagem à largura (100%)' },
   });
   const mudarZoom = (novo) => {
     zoom = Math.min(ZOOM_MAXIMO, Math.max(ZOOM_MINIMO, novo));
@@ -193,18 +220,29 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
   if (print) {
     const foto = criar('img', {
       atributos: {
-        alt: 'Print da página analisada. As caixas numeradas por cima marcam os problemas.',
+        alt: 'Imagem da página analisada com marcas que localizam os problemas.',
         width: String(print.largura),
         height: String(print.altura),
         decoding: 'async',
       },
     });
-    foto.addEventListener('load', () => {
-      carregando.remove();
-      imagem.classList.add('mapa__imagem--pronta');
-    });
+    foto.addEventListener(
+      'load',
+      () => {
+        carregando.remove();
+        imagem.classList.add('mapa__imagem--pronta');
+        const observarTamanho = new ResizeObserver(() => {
+          if (imagem.isConnected) agendarPosicoes();
+          else observarTamanho.disconnect();
+        });
+        observarTamanho.observe(imagem);
+        for (const { numero } of marcas) observarTamanho.observe(numero);
+        agendarPosicoes();
+      },
+      { once: true },
+    );
     foto.addEventListener('error', () => {
-      carregando.textContent = 'O print não carregou. Use a lista de problemas ao lado.';
+      carregando.textContent = 'A imagem não carregou. Use a lista de problemas.';
       carregando.classList.add('mapa__carregando--erro');
     });
     foto.src = print.url;
@@ -212,6 +250,8 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
 
     for (const g of comMarca) {
       for (const o of g.marcadas) {
+        const gravidade = nomeDaGravidade(g.problema.gravidade);
+        const rotulo = `${gravidade[0]} ${o.numero}`;
         const caixa = criar('div', {
           classe: `mapa__caixa mapa__caixa--${g.problema.gravidade}`,
           atributos: { 'data-gravidade': g.problema.gravidade },
@@ -222,14 +262,22 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
           atributos: {
             type: 'button',
             'data-ocorrencia-id': o.ocorrencia.id,
-            'aria-label': `Marca ${o.numero}: ${g.problema.titulo}, ${nomeDaGravidade(g.problema.gravidade).toLowerCase()}`,
+            'aria-label': `${rotulo}, ${g.problema.titulo}, gravidade ${gravidade.toLowerCase()}`,
           },
         });
-        marca.append(criar('span', { classe: 'mapa__numero', texto: String(o.numero) }));
-        marca.addEventListener('click', () => selecionar(o.ocorrencia.id, { origem: 'print' }));
+        const selo = criar('span', {
+          classe: 'mapa__numero',
+          texto: rotulo,
+          atributos: { 'aria-hidden': 'true' },
+        });
+        marca.append(selo);
+        marca.addEventListener('click', (evento) =>
+          selecionar(o.ocorrencia.id, { origem: 'print', peloTeclado: evento.detail === 0 }),
+        );
         caixa.append(marca);
         imagem.append(caixa);
         caixas.set(o.ocorrencia.id, caixa);
+        marcas.push({ caixa, numero: selo });
       }
     }
     viewport.append(imagem, carregando);
@@ -240,7 +288,7 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
         avisar('Seleção limpa.');
       }
     });
-    palco.append(ferramentas, viewport);
+    palco.append(ferramentas, dicaRolagem, viewport);
   } else {
     palco.append(ferramentas);
   }
@@ -253,13 +301,14 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
 
   const montarCartao = (grupo) => {
     const { problema, marcadas } = grupo;
+    const idDetalhes = `mapa-detalhes-${cartoes.size + 1}`;
     const cartao = criar('li', {
       classe: `mapa__grupo mapa__grupo--${problema.gravidade}`,
       atributos: { 'data-gravidade': problema.gravidade },
     });
     const topo = criar('button', {
       classe: 'mapa__grupo-topo',
-      atributos: { type: 'button', 'aria-expanded': 'false' },
+      atributos: { type: 'button', 'aria-expanded': 'false', 'aria-controls': idDetalhes },
     });
     const textos = criar('span', { classe: 'mapa__grupo-textos' });
     textos.append(
@@ -269,24 +318,42 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
         texto:
           textoDasMarcas(marcadas.map((o) => o.numero)) +
           (marcadas.length && problema.ocorrencias.length > marcadas.length
-            ? ` · +${problema.ocorrencias.length - marcadas.length} sem marca no print`
+            ? ` · +${problema.ocorrencias.length - marcadas.length} sem marca na imagem`
             : ''),
       }),
     );
-    topo.append(criarSelo(problema.gravidade), textos);
+    topo.append(
+      criarSelo(problema.gravidade),
+      textos,
+      criar('span', { classe: 'mapa__grupo-seta', atributos: { 'aria-hidden': 'true' } }),
+    );
     topo.addEventListener('click', () => {
       const aberto = topo.getAttribute('aria-expanded') === 'true';
       if (aberto) {
-        limparSelecao();
+        fecharGrupo();
       } else if (marcadas.length) {
-        selecionar(marcadas[0].ocorrencia.id, { origem: 'lista' });
+        const id = grupoSelecionado === problema.id ? selecionada : marcadas[0].ocorrencia.id;
+        selecionar(id, { origem: 'lista' });
       } else {
         abrirSemMarca(grupo);
       }
     });
 
-    const detalhes = criar('div', { classe: 'mapa__detalhes' });
+    const detalhes = criar('div', {
+      classe: 'mapa__detalhes',
+      atributos: {
+        id: idDetalhes,
+        role: 'region',
+        'aria-label': `Detalhes de ${problema.titulo}`,
+        tabindex: '-1',
+      },
+    });
     detalhes.hidden = true;
+    detalhes.addEventListener('keydown', (evento) => {
+      if (evento.key !== 'Escape') return;
+      evento.stopPropagation();
+      minimizarDetalhes();
+    });
     cartao.append(topo, detalhes);
     cartoes.set(problema.id, { cartao, topo, detalhes, grupo });
     return cartao;
@@ -296,7 +363,7 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
     const lista = criar('ul', { classe: 'mapa__grupos', atributos: { role: 'list' } });
     lista.append(...comMarca.map(montarCartao));
     lateral.append(
-      criar('h3', { classe: 'mapa__subtitulo', texto: `Marcados no print (${numero})` }),
+      criar('h3', { classe: 'mapa__subtitulo', texto: `Marcados na imagem (${numero})` }),
       lista,
     );
   }
@@ -304,11 +371,10 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
     const lista = criar('ul', { classe: 'mapa__grupos', atributos: { role: 'list' } });
     lista.append(...semMarca.map(montarCartao));
     lateral.append(
-      criar('h3', { classe: 'mapa__subtitulo', texto: 'Sem marca no print' }),
+      criar('h3', { classe: 'mapa__subtitulo', texto: 'Sem marca na imagem' }),
       criar('p', {
         classe: 'mapa__nota',
-        texto:
-          'Elementos escondidos, fora da parte capturada ou problemas da página toda. Não dá para marcar no print.',
+        texto: 'Problemas da página inteira ou em elementos que não aparecem na imagem.',
       }),
       lista,
     );
@@ -326,7 +392,9 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
   // Seleção
   // ---------------------------------------------------------------------------
   let selecionada = null; // ocorrenciaId
+  let grupoSelecionado = null; // problemaId
   let grupoAberto = null; // problemaId
+  let acionadorDetalhes = null;
 
   function fecharGrupo() {
     if (!grupoAberto) return;
@@ -336,12 +404,34 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
     atual.detalhes.hidden = true;
     atual.detalhes.replaceChildren();
     grupoAberto = null;
+    acionadorDetalhes = null;
+  }
+
+  function minimizarDetalhes() {
+    const acionador = acionadorDetalhes;
+    fecharGrupo();
+    acionador?.focus();
+  }
+
+  function destacar(grupoId, ocorrenciaId = null) {
+    if (grupoId === grupoSelecionado && ocorrenciaId === selecionada) return;
+
+    const caixaAnterior = caixas.get(selecionada);
+    caixaAnterior?.classList.remove('mapa__caixa--ativa');
+    caixaAnterior?.querySelector('.mapa__marca').removeAttribute('aria-current');
+    cartoes.get(grupoSelecionado)?.topo.removeAttribute('aria-current');
+
+    grupoSelecionado = grupoId;
+    selecionada = ocorrenciaId;
+    const caixa = caixas.get(selecionada);
+    caixa?.classList.add('mapa__caixa--ativa');
+    caixa?.querySelector('.mapa__marca').setAttribute('aria-current', 'true');
+    cartoes.get(grupoSelecionado)?.topo.setAttribute('aria-current', 'true');
+    imagem.classList.toggle('mapa__imagem--com-selecao', Boolean(caixa));
   }
 
   function limparSelecao() {
-    if (selecionada) caixas.get(selecionada)?.classList.remove('mapa__caixa--ativa');
-    imagem.classList.remove('mapa__imagem--com-selecao');
-    selecionada = null;
+    destacar(null);
     fecharGrupo();
   }
 
@@ -386,8 +476,12 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
       );
       const contador = criar('p', { classe: 'mapa__contador' });
       contador.append(
-        criar('span', { classe: 'mapa__numero mapa__numero--grande', texto: String(item.numero) }),
-        ` Marca ${indice + 1} de ${marcadas.length} no print`,
+        criar('span', {
+          classe: 'mapa__numero mapa__numero--grande',
+          texto: `${nomeDaGravidade(problema.gravidade)[0]} ${item.numero}`,
+          atributos: { 'aria-hidden': 'true' },
+        }),
+        `Marca ${item.numero} na imagem${marcadas.length > 1 ? ` · ${indice + 1} de ${marcadas.length} deste problema` : ''}`,
       );
       navegacao.append(contador);
       if (marcadas.length > 1) navegacao.append(anterior, proxima);
@@ -397,7 +491,7 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
         partes.push(
           criar('p', {
             classe: 'mapa__nota',
-            texto: `Mais ${plural(escondidas, 'ocorrência', 'ocorrências')} sem marca no print (elementos escondidos ou fora da parte capturada). Veja todas na aba Problemas.`,
+            texto: `Mais ${plural(escondidas, 'ocorrência', 'ocorrências')} sem marca na imagem. Veja todas na aba Problemas.`,
           }),
         );
       }
@@ -405,7 +499,7 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
       partes.push(
         criar('p', {
           classe: 'mapa__nota',
-          texto: `${plural(problema.ocorrencias.length, 'ocorrência', 'ocorrências')}, nenhuma visível no print.`,
+          texto: `${plural(problema.ocorrencias.length, 'ocorrência', 'ocorrências')}, nenhuma visível na imagem.`,
         }),
       );
     }
@@ -430,23 +524,7 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
       partes.push(criarCodigo(ocorrencia.html, 'Trecho do código com o problema'));
     }
 
-    if (item) {
-      // Só aparece no celular, onde o print fica acima da lista (fora da tela).
-      const verPrint = criar('button', {
-        classe: 'botao botao--secundario botao--pequeno mapa__ver-print',
-        texto: 'Mostrar no print',
-        atributos: { type: 'button' },
-      });
-      verPrint.addEventListener('click', () => {
-        palco.scrollIntoView({ block: 'start', behavior: movimentoReduzido() ? 'auto' : 'smooth' });
-        caixas
-          .get(item.ocorrencia.id)
-          ?.querySelector('.mapa__marca')
-          .focus({ preventScroll: true });
-      });
-      partes.push(verPrint);
-    }
-
+    const acoes = criar('div', { classe: 'mapa__detalhes-acoes' });
     if (aoVerComoCorrigir) {
       const corrigir = criar('button', {
         classe: 'botao botao--pequeno mapa__corrigir',
@@ -454,8 +532,36 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
         atributos: { type: 'button' },
       });
       corrigir.addEventListener('click', () => aoVerComoCorrigir(problema.id));
-      partes.push(corrigir);
+      acoes.append(corrigir);
     }
+    if (item) {
+      const verImagem = criar('button', {
+        classe: 'botao botao--secundario botao--pequeno mapa__ver-imagem',
+        atributos: { type: 'button' },
+      });
+      verImagem.append(
+        criar('span', { texto: '↑', atributos: { 'aria-hidden': 'true' } }),
+        `Ver marca ${item.numero} na imagem`,
+      );
+      verImagem.addEventListener('click', () => {
+        const marca = caixas.get(item.ocorrencia.id).querySelector('.mapa__marca');
+        marca.focus({ preventScroll: true });
+        marca.querySelector('.mapa__numero').scrollIntoView({
+          block: 'center',
+          inline: 'nearest',
+          behavior: movimentoReduzido() ? 'instant' : 'smooth',
+        });
+      });
+      acoes.append(verImagem);
+    }
+    const minimizar = criar('button', {
+      classe: 'botao botao--pequeno mapa__minimizar',
+      texto: 'Minimizar detalhes',
+      atributos: { type: 'button' },
+    });
+    minimizar.addEventListener('click', minimizarDetalhes);
+    acoes.append(minimizar);
+    partes.push(acoes);
 
     detalhes.replaceChildren(...partes);
   }
@@ -471,10 +577,9 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
   }
 
   function abrirSemMarca(grupo) {
-    if (selecionada) caixas.get(selecionada)?.classList.remove('mapa__caixa--ativa');
-    imagem.classList.remove('mapa__imagem--com-selecao');
-    selecionada = null;
+    destacar(grupo.problema.id);
     abrirGrupo(grupo);
+    acionadorDetalhes = cartoes.get(grupo.problema.id).topo;
     preencherDetalhes(grupo, null);
   }
 
@@ -482,7 +587,7 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
    * Seleciona uma ocorrência: destaca a caixa, apaga as outras, rola o print até ela e abre
    * os detalhes no grupo da lista.
    */
-  function selecionar(ocorrenciaId, { origem = 'externo', foco } = {}) {
+  function selecionar(ocorrenciaId, { origem = 'externo', foco, peloTeclado = false } = {}) {
     const achado = porOcorrencia.get(ocorrenciaId);
     if (!achado?.item.numero) return false;
     const { grupo, item } = achado;
@@ -496,22 +601,26 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
       aplicarFiltros();
     }
 
-    if (selecionada) caixas.get(selecionada)?.classList.remove('mapa__caixa--ativa');
-    selecionada = ocorrenciaId;
-    caixas.get(ocorrenciaId).classList.add('mapa__caixa--ativa');
-    imagem.classList.add('mapa__imagem--com-selecao');
+    const marca = caixas.get(ocorrenciaId).querySelector('.mapa__marca');
+    destacar(grupo.problema.id, ocorrenciaId);
 
     abrirGrupo(grupo);
     preencherDetalhes(grupo, item);
     centralizar(ocorrenciaId);
 
-    const { cartao, detalhes } = cartoes.get(grupo.problema.id);
+    const { cartao, detalhes, topo } = cartoes.get(grupo.problema.id);
+    if (origem !== 'seta') acionadorDetalhes = origem === 'lista' ? topo : marca;
     if (origem === 'print') {
-      // Quem clicou no print continua no print; a lista acompanha.
-      cartao.scrollIntoView({
-        block: 'nearest',
-        behavior: movimentoReduzido() ? 'auto' : 'smooth',
-      });
+      if (peloTeclado && !matchMedia('(min-width: 64rem)').matches) {
+        // No layout empilhado, os detalhes ficam fora da área do print.
+        detalhes.focus({ preventScroll: true });
+        detalhes.scrollIntoView({ block: 'start', behavior: 'instant' });
+      } else {
+        cartao.scrollIntoView({
+          block: 'nearest',
+          behavior: movimentoReduzido() ? 'auto' : 'smooth',
+        });
+      }
     }
     if (origem === 'seta') {
       // Mantém o foco na seta usada (ou na outra, se esta ficou desativada).
@@ -520,7 +629,7 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
       (alvo && !alvo.disabled ? alvo : [...setas].find((s) => !s.disabled))?.focus();
     }
     if (origem === 'externo') {
-      caixas.get(ocorrenciaId).querySelector('.mapa__marca').focus({ preventScroll: true });
+      marca.focus({ preventScroll: true });
     }
     avisar(`Marca ${item.numero}: ${grupo.problema.titulo}.`);
     return true;
@@ -530,8 +639,9 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
     for (const caixa of caixas.values()) caixa.hidden = !ativas.has(caixa.dataset.gravidade);
     for (const { cartao, grupo } of cartoes.values()) {
       cartao.hidden = !ativas.has(grupo.problema.gravidade);
-      if (cartao.hidden && grupoAberto === grupo.problema.id) limparSelecao();
     }
+    if (cartoes.get(grupoSelecionado)?.cartao.hidden) limparSelecao();
+    agendarPosicoes();
   }
 
   return { selecionar: (id) => selecionar(id, { origem: 'externo' }) };

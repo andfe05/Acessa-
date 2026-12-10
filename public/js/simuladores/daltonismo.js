@@ -1,5 +1,5 @@
 // Responsável: Brenda
-import { montarPrint } from './print.js';
+import { criarComparacao, montarPrint } from './print.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const PREFIXO_FILTRO = 'simulador-daltonismo';
@@ -26,6 +26,14 @@ const MATRIZES = {
 
 /** Tipos do seletor, na ordem em que aparecem. */
 export const TIPOS_DALTONISMO = ['protanopia', 'deuteranopia', 'tritanopia', 'acromatopsia'];
+
+const EXPLICACOES = {
+  normal: 'Escolha um tipo para ver como as cores da captura mudam.',
+  protanopia: 'Na protanopia, tons de vermelho e verde podem se confundir.',
+  deuteranopia: 'Na deuteranopia, certos tons de verde e vermelho ficam mais parecidos.',
+  tritanopia: 'Na tritanopia, as diferenças entre tons de azul e amarelo podem diminuir.',
+  acromatopsia: 'A simulação de acromatopsia mostra a captura em tons de cinza.',
+};
 
 function criarFiltros() {
   const svg = document.createElementNS(SVG, 'svg');
@@ -72,7 +80,8 @@ export function iniciarDaltonismo(container, analise) {
     <select id="daltonismo-tipo" aria-describedby="daltonismo-ajuda">
       <option value="normal">Visão padrão</option>
     </select>
-    <p id="daltonismo-ajuda" class="campo__dica">Veja uma aproximação de como as cores da captura são percebidas.</p>
+    <p id="daltonismo-ajuda" class="campo__dica">Observe se textos, botões e avisos continuam fáceis de distinguir nesta aproximação.</p>
+    <p class="simulador__explicacao" role="status"></p>
   `;
 
   const print = montarPrint(container, analise.screenshot, controles);
@@ -83,7 +92,18 @@ export function iniciarDaltonismo(container, analise) {
     tipo.add(new Option(valor[0].toUpperCase() + valor.slice(1), valor));
   }
   container.append(criarFiltros());
-  tipo.addEventListener('change', () => {
-    print.style.filter = tipo.value === 'normal' ? '' : `url(#${PREFIXO_FILTRO}-${tipo.value})`;
+  const explicacao = controles.querySelector('.simulador__explicacao');
+  const comparacao = criarComparacao((original) => {
+    print.style.filter =
+      original || tipo.value === 'normal' ? '' : `url(#${PREFIXO_FILTRO}-${tipo.value})`;
   });
+  controles.append(comparacao.elemento);
+
+  function atualizar() {
+    explicacao.textContent = EXPLICACOES[tipo.value];
+    comparacao.atualizar(tipo.value !== 'normal');
+  }
+
+  tipo.addEventListener('change', atualizar);
+  atualizar();
 }
