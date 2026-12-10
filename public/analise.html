@@ -121,7 +121,6 @@
     </main>
     <script type="module">
       import { aguardarAnalise } from '/js/api.js';
-      import { anunciar } from '/js/acessibilidade.js';
       import { mostrarMapa } from '/js/mapa/mapa.js';
       import { mostrarProblemas } from '/js/resultado/problemas.js';
       import { mostrarAbaRelatorio } from '/js/resultado/relatorio.js';
@@ -146,16 +145,11 @@
         if (focar) aba.focus();
       };
 
-      /** "Ver no mapa": abre a aba Mapa visual e leva o foco para a marca da ocorrência. */
+      /** "Ver no mapa": abre a aba Mapa visual já com a marca da ocorrência selecionada. */
+      let mapa = null;
       const verNoMapa = (ocorrenciaId) => {
         abrirAba('mapa');
-        const marca = paineis.mapa.querySelector(
-          `.mapa__marca[data-ocorrencia-id="${CSS.escape(ocorrenciaId)}"]`,
-        );
-        if (!marca) return;
-        marca.scrollIntoView({ block: 'center', inline: 'nearest' });
-        marca.focus({ preventScroll: true });
-        anunciar('Mapa visual aberto na marca do problema.');
+        mapa?.selecionar(ocorrenciaId);
       };
 
       let pararEspera = null;
@@ -171,14 +165,15 @@
         pararEspera?.();
 
         const problemas = mostrarProblemas(paineis.problemas, analise, { aoVerNoMapa: verNoMapa });
+        const abrirProblema = (problemaId) => {
+          abrirAba('problemas');
+          problemas.abrirProblema(problemaId);
+        };
         mostrarResumo(paineis.resumo, analise, {
           aoVerTodos: () => abrirAba('problemas', true),
-          aoAbrirProblema: (problemaId) => {
-            abrirAba('problemas');
-            problemas.abrirProblema(problemaId);
-          },
+          aoAbrirProblema: abrirProblema,
         });
-        mostrarMapa(paineis.mapa, analise);
+        mapa = mostrarMapa(paineis.mapa, analise, { aoVerComoCorrigir: abrirProblema });
         mostrarAbaRelatorio(paineis.relatorio, analise);
         status.textContent =
           `Análise concluída. Nota geral ${analise.nota.geral} de 100, ` +
