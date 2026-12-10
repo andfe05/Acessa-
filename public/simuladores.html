@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
     <link rel="stylesheet" href="/css/simuladores.css" />
+    <link rel="stylesheet" href="/css/navegacao-simuladores.css" />
     <script type="module" src="/js/layout.js"></script>
     <script type="module" src="/js/simuladores/pagina.js"></script>
   </head>
@@ -29,184 +30,243 @@
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
 
     <main id="conteudo" tabindex="-1">
-      <h1>Simuladores</h1>
-      <p>Experimente diferentes condições de acesso e veja como o site analisado é percebido.</p>
+      <div id="catalogo-simuladores">
+        <a
+          id="simulador-voltar"
+          class="botao botao--secundario simulador__voltar"
+          href="/analise.html"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+          Voltar à análise
+        </a>
+        <h1>Simuladores de acessibilidade</h1>
+        <p>
+          Experimente diferentes formas de perceber e navegar pelo site analisado. Cada simulação
+          ajuda a identificar barreiras que outras pessoas podem encontrar.
+        </p>
+        <p id="catalogo-simuladores-aviso" class="texto-secundario" role="status"></p>
 
-      <ul class="grade grade--larga" role="list">
-        <li class="cartao cartao-icone">
-          <div class="cartao-icone__icone">
-            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <g fill-opacity="0.85">
-                <circle cx="32" cy="22" r="15" fill="#E5484D" />
-                <circle cx="23" cy="38" r="15" fill="#30A46C" />
-                <circle cx="41" cy="38" r="15" fill="#3E8EDE" />
-              </g>
-            </svg>
-          </div>
-          <div class="cartao-icone__conteudo">
-            <h2 class="cartao__titulo">Daltonismo</h2>
-            <p>
-              Simule os principais tipos de daltonismo e verifique a percepção das cores do site.
-            </p>
-            <a
-              class="botao"
-              data-simulador="daltonismo"
-              href="/simuladores.html?simulador=daltonismo#simulador"
-              >Simular<span class="visualmente-oculto"> daltonismo</span>
+        <ul class="grade grade--larga" role="list">
+          <li class="cartao cartao-icone">
+            <div class="cartao-icone__icone">
+              <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <g fill-opacity="0.85">
+                  <circle cx="32" cy="22" r="15" fill="#E5484D" />
+                  <circle cx="23" cy="38" r="15" fill="#30A46C" />
+                  <circle cx="41" cy="38" r="15" fill="#3E8EDE" />
+                </g>
+              </svg>
+            </div>
+            <div class="cartao-icone__conteudo">
+              <h2 class="cartao__titulo">Daltonismo</h2>
+              <p>
+                Veja como pessoas com diferentes tipos de daltonismo podem perceber as cores do
+                site. Confira se avisos e botões continuam fáceis de distinguir.
+              </p>
+              <a
+                class="botao"
+                id="opcao-daltonismo"
+                data-simulador="daltonismo"
+                href="/simuladores.html?simulador=daltonismo#simulador"
+                >Simular daltonismo
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </div>
+          </li>
+          <li class="cartao cartao-icone">
+            <div class="cartao-icone__icone">
               <svg
-                viewBox="0 0 24 24"
+                viewBox="0 0 64 64"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2.5"
+                stroke-width="3.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
                 focusable="false"
               >
-                <path d="M5 12h14M13 6l6 6-6 6" /></svg
-            ></a>
-          </div>
-        </li>
-        <li class="cartao cartao-icone">
-          <div class="cartao-icone__icone">
-            <svg
-              viewBox="0 0 64 64"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M4 32s10-16 28-16 28 16 28 16-10 16-28 16S4 32 4 32z" />
-              <circle cx="32" cy="32" r="8" />
-              <circle cx="50" cy="48" r="9" fill="currentColor" stroke="none" />
-              <path d="M50 43v10M45 48h10" stroke="#fff" stroke-width="3" />
-            </svg>
-          </div>
-          <div class="cartao-icone__conteudo">
-            <h2 class="cartao__titulo">Baixa visão</h2>
-            <p>
-              Aplique ajustes que simulam diferentes níveis de baixa visão, como redução de
-              contraste e desfoque.
-            </p>
-            <a
-              class="botao"
-              data-simulador="baixa-visao"
-              href="/simuladores.html?simulador=baixa-visao#simulador"
-              >Simular<span class="visualmente-oculto"> baixa visão</span>
+                <path d="M4 32s10-16 28-16 28 16 28 16-10 16-28 16S4 32 4 32z" />
+                <circle cx="32" cy="32" r="8" />
+                <circle cx="50" cy="48" r="9" fill="currentColor" stroke="none" />
+                <path d="M50 43v10M45 48h10" stroke="#fff" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="cartao-icone__conteudo">
+              <h2 class="cartao__titulo">Baixa visão</h2>
+              <p>
+                Pessoas com baixa visão podem ter dificuldade para ler textos pequenos ou com pouco
+                contraste. Aplique desfoque e reduza o contraste para observar essas barreiras.
+              </p>
+              <a
+                class="botao"
+                id="opcao-baixa-visao"
+                data-simulador="baixa-visao"
+                href="/simuladores.html?simulador=baixa-visao#simulador"
+                >Simular baixa visão
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </div>
+          </li>
+          <li class="cartao cartao-icone">
+            <div class="cartao-icone__icone">
               <svg
-                viewBox="0 0 24 24"
+                viewBox="0 0 64 64"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2.5"
+                stroke-width="3.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
                 focusable="false"
               >
-                <path d="M5 12h14M13 6l6 6-6 6" /></svg
-            ></a>
-          </div>
-        </li>
-        <li class="cartao cartao-icone">
-          <div class="cartao-icone__icone">
-            <svg
-              viewBox="0 0 64 64"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <rect x="6" y="16" width="52" height="32" rx="5" />
-              <path
-                d="M14 25h2M22 25h2M30 25h2M38 25h2M46 25h2M14 32h2M22 32h2M30 32h2M38 32h2M46 32h2M20 40h24"
-              />
-            </svg>
-          </div>
-          <div class="cartao-icone__conteudo">
-            <h2 class="cartao__titulo">Navegação por teclado</h2>
-            <p>
-              Veja a ordem em que o foco passa pelos elementos com a tecla Tab e o que o teclado não
-              alcança.
-            </p>
-            <a
-              class="botao"
-              data-simulador="teclado"
-              href="/simuladores.html?simulador=teclado#simulador"
-              >Simular<span class="visualmente-oculto"> navegação por teclado</span>
+                <rect x="6" y="16" width="52" height="32" rx="5" />
+                <path
+                  d="M14 25h2M22 25h2M30 25h2M38 25h2M46 25h2M14 32h2M22 32h2M30 32h2M38 32h2M46 32h2M20 40h24"
+                />
+              </svg>
+            </div>
+            <div class="cartao-icone__conteudo">
+              <h2 class="cartao__titulo">Navegação por teclado</h2>
+              <p>
+                Algumas pessoas com deficiência motora ou visual usam o teclado para navegar.
+                Confira a ordem da tecla Tab e descubra quais elementos ela não alcança.
+              </p>
+              <a
+                class="botao"
+                id="opcao-teclado"
+                data-simulador="teclado"
+                href="/simuladores.html?simulador=teclado#simulador"
+                >Ver a ordem do Tab
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </div>
+          </li>
+          <li class="cartao cartao-icone">
+            <div class="cartao-icone__icone">
               <svg
-                viewBox="0 0 24 24"
+                viewBox="0 0 64 64"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2.5"
+                stroke-width="3.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
                 focusable="false"
               >
-                <path d="M5 12h14M13 6l6 6-6 6" /></svg
-            ></a>
-          </div>
-        </li>
-        <li class="cartao cartao-icone">
-          <div class="cartao-icone__icone">
-            <svg
-              viewBox="0 0 64 64"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M8 25h10l14-11v36L18 39H8z" />
-              <path d="M42 24a11 11 0 0 1 0 16M48 18a19 19 0 0 1 0 28" />
-            </svg>
-          </div>
-          <div class="cartao-icone__conteudo">
-            <h2 class="cartao__titulo">Leitor de tela</h2>
-            <p>
-              Ouça a leitura dos principais elementos da página e avalie a ordem e a clareza das
-              informações.
-            </p>
-            <a
-              class="botao"
-              data-simulador="leitor"
-              href="/simuladores.html?simulador=leitor#simulador"
-              >Simular<span class="visualmente-oculto"> leitor de tela</span>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M5 12h14M13 6l6 6-6 6" /></svg
-            ></a>
-          </div>
-        </li>
-      </ul>
+                <path d="M8 25h10l14-11v36L18 39H8z" />
+                <path d="M42 24a11 11 0 0 1 0 16M48 18a19 19 0 0 1 0 28" />
+              </svg>
+            </div>
+            <div class="cartao-icone__conteudo">
+              <h2 class="cartao__titulo">Leitor de tela</h2>
+              <p>
+                Pessoas cegas ou com baixa visão podem usar leitores de tela para acessar a página.
+                Ouça como o conteúdo é anunciado e confira se a ordem e os nomes fazem sentido.
+              </p>
+              <a
+                class="botao"
+                id="opcao-leitor"
+                data-simulador="leitor"
+                href="/simuladores.html?simulador=leitor#simulador"
+                >Abrir leitor de tela
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </div>
+          </li>
+        </ul>
+      </div>
 
-      <section
-        id="simulador"
-        class="cartao"
-        aria-labelledby="titulo-simulador"
-        tabindex="-1"
-        hidden
-      >
-        <h2 id="titulo-simulador" class="cartao__titulo">Simulador</h2>
+      <section id="simulador" aria-labelledby="titulo-simulador" tabindex="-1" hidden>
+        <a
+          id="simulador-fechar"
+          class="botao botao--secundario simulador__voltar"
+          href="/simuladores.html"
+          aria-label="Voltar à lista de simuladores"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+          Voltar à lista
+        </a>
+        <header class="simulador__cabecalho">
+          <h1 id="titulo-simulador" tabindex="-1">
+            <span
+              id="simulador-icone"
+              class="cartao-icone__icone simulador__icone"
+              aria-hidden="true"
+              hidden
+            ></span>
+            <span id="simulador-nome">Simulador</span>
+          </h1>
+          <details id="simulador-troca" class="simulador__troca">
+            <summary class="botao">Trocar simulador</summary>
+            <nav aria-label="Escolher outro simulador">
+              <ul id="simulador-opcoes" role="list"></ul>
+            </nav>
+          </details>
+        </header>
         <p id="simulador-aviso" class="texto-secundario" role="status"></p>
-        <div id="simulador-conteudo"></div>
-        <p class="acoes"><a id="simulador-voltar" href="/analise.html">Voltar à análise</a></p>
+        <div id="simulador-conteudo" class="cartao"></div>
       </section>
     </main>
   </body>
