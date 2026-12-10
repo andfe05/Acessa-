@@ -18,29 +18,68 @@
     />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
+    <link rel="stylesheet" href="/css/conta.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="/js/painel/site.js"></script>
   </head>
   <body>
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
 
     <main id="conteudo" tabindex="-1">
       <h1>Evolução do site</h1>
-      <p class="faixa"><strong>Site:</strong> <span id="nome-site">exemplo.com.br</span></p>
+      <p class="faixa"><strong>Site:</strong> <span id="nome-site">Carregando...</span></p>
+      <p id="aviso-site" class="campo__erro" role="alert"></p>
+      <p id="situacao-site" class="visualmente-oculto" role="status"></p>
+
       <div class="grade grade--larga">
         <section class="cartao" aria-labelledby="titulo-grafico">
           <h2 id="titulo-grafico" class="cartao__titulo">Nota ao longo do tempo</h2>
-          <p class="em-construcao">
-            Gráfico da nota com Chart.js, com uma tabela equivalente para leitor de tela.
-          </p>
+          <p id="vazio-grafico" hidden>Este site ainda não tem análises concluídas.</p>
+          <div id="area-grafico" hidden>
+            <div class="grafico">
+              <canvas
+                id="grafico"
+                role="img"
+                aria-label="Gráfico da nota geral ao longo do tempo"
+              ></canvas>
+            </div>
+            <details id="detalhes-tabela" class="detalhes-tabela">
+              <summary>Ver os dados em tabela</summary>
+              <table class="conta-tabela">
+                <caption class="visualmente-oculto">
+                  Nota geral de cada análise
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Data</th>
+                    <th scope="col">Nota geral</th>
+                  </tr>
+                </thead>
+                <tbody id="tabela-notas"></tbody>
+              </table>
+            </details>
+          </div>
         </section>
+
         <section class="cartao" aria-labelledby="titulo-historico">
           <h2 id="titulo-historico" class="cartao__titulo">Análises deste site</h2>
-          <p class="em-construcao">Lista das análises, com a opção de comparar duas delas.</p>
+          <p id="vazio-historico" hidden>Nenhuma análise concluída até agora.</p>
+          <ul id="lista-historico" class="lista-itens" role="list" hidden></ul>
+          <div class="acoes">
+            <button
+              type="button"
+              class="botao botao--secundario"
+              id="comparar"
+              aria-describedby="dica-comparar"
+              disabled
+            >
+              Comparar análises
+            </button>
+            <span id="dica-comparar" class="campo__dica">Marque duas análises para comparar.</span>
+          </div>
         </section>
       </div>
-      <p class="acoes">
-        <a class="botao botao--secundario" href="/comparar.html">Comparar análises</a>
-      </p>
     </main>
   </body>
 </html>

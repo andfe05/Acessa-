@@ -5,7 +5,7 @@
 //
 // COMBINADO COM A CLARA: quando o relatório terminar de montar (dados carregados e tudo na
 // tela), a página marca <body data-pronto="true">. Se der erro ao carregar, marca
-// data-pronto="erro". O PDF espera esse sinal por até 10 s; sem o sinal, imprime mesmo assim.
+// data-pronto="erro". O PDF espera esse sinal por até 20 s; sem o sinal, imprime mesmo assim.
 /* global document -- as funções passadas para page.evaluate() rodam dentro da página */
 import { abrirNavegador } from './motor/index.js';
 import { ErroAnalise } from './analise/erros.js';
@@ -13,7 +13,7 @@ import { enfileirar } from './analise/fila.js';
 import { bloquearRedeInterna, criarVerificadorDeHost } from './analise/seguranca.js';
 
 /** Quanto esperar o sinal data-pronto da página do relatório. */
-const ESPERA_PRONTO_MS = 10_000;
+const ESPERA_PRONTO_MS = 20_000;
 
 /** Endereço do próprio servidor, visto de dentro dele. */
 function enderecoInterno() {
@@ -44,7 +44,8 @@ async function imprimir(idAnalise, pagina, porta) {
     await protegerPagina(page, base);
 
     const endereco = new URL(`${pagina}?id=${encodeURIComponent(idAnalise)}`, base);
-    await page.goto(endereco.href, { waitUntil: 'networkidle0', timeout: 30_000 });
+    // Não espera a rede parar: o sinal data-pronto (abaixo) diz quando a página terminou.
+    await page.goto(endereco.href, { waitUntil: 'domcontentloaded', timeout: 30_000 });
 
     const pronto = await page
       .waitForFunction(() => document.body?.dataset.pronto, { timeout: ESPERA_PRONTO_MS })
@@ -76,13 +77,18 @@ async function imprimir(idAnalise, pagina, porta) {
   }
 }
 
+/** Sites que a página carrega mas que não servem para o PDF (o VLibras e os arquivos dele). */
+const SITES_DISPENSAVEIS = ['vlibras.gov.br', 'cdn.jsdelivr.net'];
+
 /**
+ * Bloqueia o que não serve para o PDF (VLibras) e, em produção, a rede interna.
+ *
  * O relatório mostra trechos de HTML de sites de terceiros. Se algum deles virasse código de
  * verdade na página, ele poderia tentar acessar a rede interna pelo Chromium do servidor.
  * Por isso, em produção, só o próprio servidor e endereços públicos são liberados.
  */
 async function protegerPagina(page, base) {
-  if (!bloquearRedeInterna()) return;
+  const bloquear = bloquearRedeInterna();
   const permitido = criarVerificadorDeHost();
   await page.setRequestInterception(true);
   page.on('request', async (requisicao) => {
@@ -94,7 +100,13 @@ async function protegerPagina(page, base) {
       return requisicao.abort('blockedbyclient');
     }
     let liberado;
-    if (endereco.origin === base.origin || ['data:', 'blob:'].includes(endereco.protocol)) {
+    if (SITES_DISPENSAVEIS.some((site) => endereco.hostname.endsWith(site))) {
+      liberado = false; // não aparece no PDF e atrasa a página
+    } else if (
+      !bloquear ||
+      endereco.origin === base.origin ||
+      ['data:', 'blob:'].includes(endereco.protocol)
+    ) {
       liberado = true;
     } else {
       liberado =

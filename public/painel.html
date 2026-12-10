@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Minha conta · Acessa+</title>
-    <meta name="description" content="Suas análises, seus sites e suas preferências." />
+    <meta name="description" content="Suas análises, seus sites e seus dados." />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23164E52'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z' fill='%23fff'/%3E%3C/svg%3E"
@@ -18,28 +18,52 @@
     />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/componentes.css" />
+    <link rel="stylesheet" href="/css/conta.css" />
     <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="/js/painel/painel.js"></script>
   </head>
   <body>
     <a class="pular" href="#conteudo" accesskey="1">Ir para o conteúdo</a>
 
-    <!-- TODO (Isaac): se a pessoa não estiver logada (GET /api/auth/eu responde 401), mandar para
-         /entrar.html. O login no servidor é do Igor. -->
     <main id="conteudo" tabindex="-1">
       <h1>Minha conta</h1>
-      <p>Gerencie suas análises, seus sites e suas preferências de acessibilidade.</p>
+      <p>
+        Gerencie suas análises e seus sites. As preferências de acessibilidade ficam no menu
+        Acessibilidade, no topo da página.
+      </p>
+      <p id="aviso-painel" class="campo__erro" role="alert"></p>
+      <p id="situacao-painel" class="visualmente-oculto" role="status"></p>
+
       <div class="grade">
-        <section class="cartao" aria-labelledby="titulo-analises">
+        <section class="cartao painel-largo" aria-labelledby="titulo-analises">
           <h2 id="titulo-analises" class="cartao__titulo">Histórico de análises</h2>
-          <p class="em-construcao">Lista de análises com o botão "Reanalisar".</p>
+          <p id="estado-analises">Carregando suas análises...</p>
+          <p id="vazio-analises" hidden>
+            Você ainda não tem análises. Analise um site na <a href="/">página inicial</a>.
+          </p>
+          <ul id="lista-analises" class="lista-itens" role="list" hidden></ul>
         </section>
+
         <section class="cartao" aria-labelledby="titulo-sites">
           <h2 id="titulo-sites" class="cartao__titulo">Meus sites</h2>
-          <p class="em-construcao">Sites acompanhados, com link para a evolução de cada um.</p>
+          <p id="estado-sites">Carregando seus sites...</p>
+          <p id="vazio-sites" hidden>Você ainda não acompanha nenhum site.</p>
+          <ul id="lista-sites" class="lista-itens" role="list" hidden></ul>
         </section>
+
         <section class="cartao" aria-labelledby="titulo-dados">
           <h2 id="titulo-dados" class="cartao__titulo">Dados da conta</h2>
-          <p class="em-construcao">Nome, e-mail e preferências de acessibilidade.</p>
+          <dl class="dados">
+            <dt>Nome</dt>
+            <dd id="conta-nome"></dd>
+            <dt>E-mail</dt>
+            <dd id="conta-email"></dd>
+          </dl>
+          <div class="acoes">
+            <button type="button" class="botao botao--secundario" id="botao-sair">
+              Sair da conta
+            </button>
+          </div>
         </section>
       </div>
     </main>

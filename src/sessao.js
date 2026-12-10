@@ -3,6 +3,7 @@
 import 'dotenv/config';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
+import pg from 'pg';
 
 const PgStore = connectPgSimple(session);
 
@@ -10,9 +11,11 @@ const SETE_DIAS = 1000 * 60 * 60 * 24 * 7;
 
 // Sem banco configurado (quem usa só o mock), a sessão fica na memória.
 const store = process.env.DATABASE_URL
-  ? new PgStore({ conString: process.env.DATABASE_URL, tableName: 'sessoes' })
+  ? new PgStore({
+      pool: new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 2 }),
+      tableName: 'sessoes',
+    })
   : undefined;
-
 export const sessao = session({
   store, //diz onde as sessões ficam guardadas
   secret: process.env.SESSION_SECRET, //assina o cookie para caso de outra pessoa se tentar passar por outra
