@@ -184,6 +184,18 @@
       "emag": ["1.1 Respeitar os Padrões Web"]
     }
   },
+  "aria-roles": {
+    "titulo": "Papel ARIA que não existe",
+    "explicacao": "O elemento usa um role com um valor que não existe, como role=\"header\". O leitor de tela ignora esse papel e não consegue dizer à pessoa que parte da página é aquela.",
+    "quemAfeta": ["Pessoas cegas"],
+    "comoCorrigir": "Use um papel válido (por exemplo banner em vez de header) ou, melhor ainda, tire o role e deixe a própria tag HTML dizer o que o elemento é.",
+    "exemploErrado": "<header role=\"header\">Logo e menu</header>",
+    "exemploCerto": "<header>Logo e menu</header>",
+    "referencias": {
+      "wcag": ["4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["1.1 Respeitar os Padrões Web"]
+    }
+  },
   "frame-title": {
     "titulo": "Quadro incorporado sem título",
     "explicacao": "A página tem um quadro incorporado (<iframe>), como um vídeo, um mapa ou um formulário de outro site, sem título. O leitor de tela anuncia só \"quadro\", e a pessoa não sabe o que tem dentro antes de entrar.",
