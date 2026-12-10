@@ -419,8 +419,16 @@ export function mostrarMapa(painel, analise, { aoVerComoCorrigir } = {}) {
       }),
     );
     const ocorrencia = item?.ocorrencia ?? problema.ocorrencias[0];
-    if (ocorrencia?.html)
+    if (ocorrencia?.seletor === 'html') {
+      partes.push(
+        criar('p', {
+          classe: 'mapa__nota',
+          texto: 'Problema da página inteira: não está num elemento específico.',
+        }),
+      );
+    } else if (ocorrencia?.html) {
       partes.push(criarCodigo(ocorrencia.html, 'Trecho do código com o problema'));
+    }
 
     if (item) {
       // Só aparece no celular, onde o print fica acima da lista (fora da tela).
