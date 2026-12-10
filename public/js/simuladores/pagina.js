@@ -2,11 +2,12 @@
 import { aguardarAnalise } from '../api.js';
 import { iniciarBaixaVisao } from './baixa-visao.js';
 import { iniciarDaltonismo } from './daltonismo.js';
+import { iniciarTeclado } from './teclado.js';
 
 const SIMULADORES = new Map([
   ['daltonismo', { titulo: 'Daltonismo', iniciar: iniciarDaltonismo }],
   ['baixa-visao', { titulo: 'Baixa visão', iniciar: iniciarBaixaVisao }],
-  ['teclado', { titulo: 'Navegação por teclado' }],
+  ['teclado', { titulo: 'Navegação por teclado', iniciar: iniciarTeclado }],
   [
     'leitor',
     {

@@ -1,6 +1,6 @@
 // Responsável: Brenda
 
-/** Exibe os controles de simulação quando a captura está disponível. */
+/** Exibe a captura e, quando fornecidos, os controles que dependem dela. */
 export function montarPrint(container, captura, controles) {
   const aviso = document.createElement('p');
   aviso.className = 'simulador__aviso texto-secundario';
@@ -16,8 +16,11 @@ export function montarPrint(container, captura, controles) {
   const print = document.createElement('img');
   print.alt = 'Captura de tela da página analisada';
   quadro.append(print);
-  controles.hidden = true;
-  container.replaceChildren(aviso, controles, quadro);
+  container.replaceChildren(aviso, quadro);
+  if (controles) {
+    controles.hidden = true;
+    quadro.before(controles);
+  }
 
   if (!captura?.url) {
     aviso.textContent = 'Esta análise não tem um print para simular.';
@@ -29,7 +32,7 @@ export function montarPrint(container, captura, controles) {
     'load',
     () => {
       aviso.textContent = '';
-      controles.hidden = false;
+      if (controles) controles.hidden = false;
       quadro.hidden = false;
     },
     { once: true },
