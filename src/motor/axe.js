@@ -40,6 +40,17 @@ export function seletorDoTarget(target) {
 }
 
 /**
+ * Trecho da tag <html> só com o lang (ex.: '<html lang="pt-BR">'). Usado nos problemas da
+ * página inteira: alguns sites enchem essa tag de classes, e o trecho ficava enorme e inútil.
+ * @param {string} html
+ */
+export function simplificarTagHtml(html) {
+  // \s antes de "lang": vale só o atributo lang, não data-lang nem xml:lang.
+  const lang = html.match(/\slang\s*=\s*["']([^"']*)["']/i);
+  return lang ? `<html lang="${lang[1]}">` : '<html>';
+}
+
+/**
  * Roda a axe-core com algumas proteções para sites pesados.
  *
  * A @axe-core/puppeteer só espera 1 segundo para a página (e cada iframe) ficar com
@@ -103,11 +114,14 @@ export async function rodarAxe(page) {
     nivel: nivelDasTags(v.tags),
     gravidade: GRAVIDADES[v.impact] ?? 'moderado',
     tituloOriginal: v.help,
-    ocorrencias: v.nodes.map((n) => ({
-      seletor: seletorDoTarget(n.target),
-      html: n.html.slice(0, 300),
-      caixa: null,
-    })),
+    ocorrencias: v.nodes.map((n) => {
+      const seletor = seletorDoTarget(n.target);
+      return {
+        seletor,
+        html: seletor === 'html' ? simplificarTagHtml(n.html) : n.html.slice(0, 300),
+        caixa: null,
+      };
+    }),
   }));
 
   const aprovadas = resultado.passes.map((p) => ({

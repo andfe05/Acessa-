@@ -38,10 +38,11 @@ function bloco(titulo, ...conteudo) {
 /** Uma ocorrência: trecho do código, onde fica e as ações. */
 function criarOcorrencia(analise, problema, ocorrencia, numero, aoVerNoMapa) {
   const item = criar('li', { classe: 'ocorrencia' });
-  item.append(
-    criar('p', { classe: 'ocorrencia__titulo', texto: `Ocorrência ${numero}` }),
-    criarCodigo(ocorrencia.html, `Trecho do código da ocorrência ${numero}`),
-  );
+  item.append(criar('p', { classe: 'ocorrencia__titulo', texto: `Ocorrência ${numero}` }));
+  // Na página inteira, o trecho seria só a tag <html> (às vezes enorme): não ajuda a corrigir.
+  if (ocorrencia.seletor !== 'html') {
+    item.append(criarCodigo(ocorrencia.html, `Trecho do código da ocorrência ${numero}`));
+  }
   if (ocorrencia.seletor && ocorrencia.seletor !== 'html') {
     const onde = criar('p', { classe: 'ocorrencia__seletor' });
     onde.append('Seletor: ', criar('code', { texto: ocorrencia.seletor }));

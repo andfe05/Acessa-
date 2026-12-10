@@ -143,7 +143,11 @@ function problema(p, numero) {
   const lista = criar('ol', { classe: 'relatorio__ocorrencias' });
   for (const o of p.ocorrencias.slice(0, OCORRENCIAS_NO_RELATORIO)) {
     const item = criar('li');
-    item.append(criarCodigo(o.html));
+    item.append(
+      o.seletor === 'html'
+        ? criar('p', { texto: 'Problema da página inteira (não está num elemento específico).' })
+        : criarCodigo(o.html),
+    );
     lista.append(item);
   }
   const restantes = p.ocorrencias.length - OCORRENCIAS_NO_RELATORIO;

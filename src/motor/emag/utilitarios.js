@@ -35,9 +35,12 @@ export function instalarUtilitarios() {
   }
 
   /** Ocorrência que representa a página inteira (a caixa fica null no print). */
+  // Só o atributo lang interessa aqui: alguns sites enchem a tag <html> de classes, e o
+  // trecho ficava enorme e sem utilidade na tela.
   function paginaInteira() {
-    const abertura = document.documentElement.outerHTML.match(/^<html[^>]*>/i);
-    return { seletor: 'html', html: abertura ? abertura[0] : '<html>' };
+    const lang = document.documentElement.getAttribute('lang');
+    const html = lang === null ? '<html>' : `<html lang="${lang.replace(/"/g, '&quot;')}">`;
+    return { seletor: 'html', html };
   }
 
   /** Ocorrência de um elemento. */
