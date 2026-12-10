@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { prisma } from '../db.js';
 import { criarAnalise, paraContrato } from '../analise/processar.js';
 import { bloquearRedeInterna, hostPermitido } from '../analise/seguranca.js';
+import { atualizarTextos, carregarRegras } from '../analise/textos.js';
 import { ErroIA, gerarCorrecao } from '../ia/index.js';
 import { ErroAnalise } from '../analise/erros.js';
 import { gerarPdf } from '../pdf.js';
@@ -103,7 +104,10 @@ router.get('/:id', async (req, res) => {
   if (!analise) {
     return res.status(404).json({ erro: 'Análise não encontrada. Confira o endereço da página.' });
   }
-  return res.json(paraContrato(analise));
+  const resposta = paraContrato(analise);
+  // Textos sempre atualizados com o regras.json de agora (vale também para análises antigas).
+  resposta.problemas = atualizarTextos(resposta.problemas, await carregarRegras());
+  return res.json(resposta);
 });
 
 // POST /api/analises/:id/correcao  { problemaId, ocorrenciaId }
@@ -130,7 +134,9 @@ router.post('/:id/correcao', async (req, res) => {
     return res.status(409).json({ erro: 'A análise ainda não terminou. Espere o resultado.' });
   }
 
-  const problema = analise.resultado.problemas.find((p) => p.id === problemaId);
+  const salvo = analise.resultado.problemas.find((p) => p.id === problemaId);
+  // A IA recebe a explicação atual em português (análises antigas podem ter o texto em inglês).
+  const [problema] = salvo ? atualizarTextos([salvo], await carregarRegras()) : [];
   const ocorrencia = problema?.ocorrencias.find((o) => o.id === ocorrenciaId);
   if (!ocorrencia) {
     return res.status(404).json({ erro: 'Esse problema não existe nesta análise.' });

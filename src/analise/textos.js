@@ -74,3 +74,31 @@ export function juntarTextos(problemas, regras) {
   }
   return resultado;
 }
+
+/**
+ * Atualiza os textos em português dos problemas de uma análise já salva, com o que está agora
+ * em conteudo/regras.json. Assim um texto novo da Maria Vitória aparece também nas análises
+ * antigas (que foram salvas com o título em inglês da axe-core), sem precisar refazê-las.
+ * Só troca os textos; ids, ocorrências e caixas continuam iguais.
+ *
+ * @param {import('../motor/index.js').Problema[] | null} problemas
+ * @param {Record<string, object>} regras
+ */
+export function atualizarTextos(problemas, regras) {
+  if (!problemas) return problemas;
+  return problemas.map((p) => {
+    const texto = regras[p.regra];
+    if (!texto) return p;
+    return {
+      ...p,
+      titulo: texto.titulo ?? p.titulo,
+      explicacao: texto.explicacao ?? p.explicacao,
+      quemAfeta: texto.quemAfeta ?? p.quemAfeta,
+      comoCorrigir: texto.comoCorrigir ?? p.comoCorrigir,
+      referencias: {
+        wcag: texto.referencias?.wcag ?? p.referencias?.wcag ?? [],
+        emag: texto.referencias?.emag ?? p.referencias?.emag ?? [],
+      },
+    };
+  });
+}

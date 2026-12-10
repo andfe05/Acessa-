@@ -106,5 +106,250 @@
       "wcag": [],
       "emag": ["Elementos padronizados de acessibilidade digital: alto contraste"]
     }
+  },
+  "link-name": {
+    "titulo": "Link sem nome",
+    "explicacao": "O link não tem texto que diga para onde ele leva. Acontece muito com links feitos só com um ícone ou uma imagem sem descrição. O leitor de tela anuncia apenas \"link\" ou lê o endereço inteiro, e a pessoa não sabe se vale a pena abrir.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas que usam comandos de voz"],
+    "comoCorrigir": "Escreva dentro do link um texto que diga o destino. Se o link for só um ícone ou uma imagem, coloque o alt na imagem ou um aria-label no link, por exemplo aria-label=\"Página do Instagram da prefeitura\".",
+    "exemploErrado": "<a href=\"https://instagram.com/prefeitura\">\n  <img src=\"instagram.svg\">\n</a>",
+    "exemploCerto": "<a href=\"https://instagram.com/prefeitura\">\n  <img src=\"instagram.svg\" alt=\"Instagram da prefeitura\">\n</a>",
+    "referencias": {
+      "wcag": ["2.4.4 Finalidade do Link (Em Contexto) (A)", "4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["3.5 Descrever links clara e sucintamente"]
+    }
+  },
+  "link-in-text-block": {
+    "titulo": "Link que só se diferencia pela cor",
+    "explicacao": "No meio do texto, o link tem só uma cor diferente, sem sublinhado nem outro destaque. Quem tem daltonismo ou baixa visão não percebe que ali existe um link.",
+    "quemAfeta": ["Pessoas com daltonismo", "Pessoas com baixa visão", "Pessoas idosas"],
+    "comoCorrigir": "Deixe os links do meio do texto sublinhados (o padrão do navegador) ou use outro destaque além da cor, como negrito. Se tirar o sublinhado, a cor do link precisa ter contraste de pelo menos 3:1 com o texto ao redor e algo que apareça ao passar o mouse ou receber o foco.",
+    "exemploErrado": "<p>Veja o <a href=\"/edital\" style=\"color: #1a5fb4; text-decoration: none\">edital completo</a>.</p>",
+    "exemploCerto": "<p>Veja o <a href=\"/edital\" style=\"color: #1a5fb4; text-decoration: underline\">edital completo</a>.</p>",
+    "referencias": {
+      "wcag": ["1.4.1 Uso de Cor (A)"],
+      "emag": [
+        "4.2 Não utilizar apenas cor ou outras características sensoriais para diferenciar elementos"
+      ]
+    }
+  },
+  "button-name": {
+    "titulo": "Botão sem nome",
+    "explicacao": "O botão não tem texto que diga o que ele faz. É comum em botões só com ícone, como a lupa da busca ou o \"X\" de fechar. O leitor de tela anuncia apenas \"botão\", e a pessoa não sabe o que vai acontecer se apertar.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas que usam comandos de voz"],
+    "comoCorrigir": "Escreva o texto dentro do botão. Se o botão for só um ícone, coloque um aria-label com a ação, por exemplo aria-label=\"Buscar\", e marque o ícone com aria-hidden=\"true\".",
+    "exemploErrado": "<button type=\"submit\">\n  <svg>...</svg>\n</button>",
+    "exemploCerto": "<button type=\"submit\" aria-label=\"Buscar\">\n  <svg aria-hidden=\"true\">...</svg>\n</button>",
+    "referencias": {
+      "wcag": ["4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["6.1 Fornecer alternativa em texto para os botões de imagem de formulários"]
+    }
+  },
+  "label-content-name-mismatch": {
+    "titulo": "Nome para o leitor diferente do texto na tela",
+    "explicacao": "O texto que aparece no botão ou no link é diferente do nome que o leitor de tela anuncia (que vem do aria-label). Quem usa comando de voz fala o que está vendo, por exemplo \"clicar em Enviar\", e o comando não funciona porque o nome escondido é outro.",
+    "quemAfeta": [
+      "Pessoas que usam comandos de voz",
+      "Pessoas com baixa visão que usam leitor de tela"
+    ],
+    "comoCorrigir": "Faça o aria-label começar com o mesmo texto que está visível, ou tire o aria-label e deixe o próprio texto do elemento como nome.",
+    "exemploErrado": "<button aria-label=\"Confirmar inscrição\">Enviar</button>",
+    "exemploCerto": "<button aria-label=\"Enviar inscrição\">Enviar</button>",
+    "referencias": {
+      "wcag": ["2.5.3 Rótulo no Nome (A)"],
+      "emag": []
+    }
+  },
+  "aria-prohibited-attr": {
+    "titulo": "Atributo ARIA proibido neste elemento",
+    "explicacao": "O elemento usa um atributo ARIA que não pode ser usado nele, como um aria-label num <div> ou <span> comum. O leitor de tela ignora esse atributo, e a informação que deveria ser anunciada se perde.",
+    "quemAfeta": ["Pessoas cegas"],
+    "comoCorrigir": "Tire o atributo ou use um elemento que aceite esse nome, como <button>, <a href> ou uma imagem com alt. Se for um texto, escreva o texto de verdade na página em vez de escondê-lo no aria-label.",
+    "exemploErrado": "<span aria-label=\"Aviso importante\">⚠</span>",
+    "exemploCerto": "<span role=\"img\" aria-label=\"Aviso importante\">⚠</span>",
+    "referencias": {
+      "wcag": ["4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["1.1 Respeitar os Padrões Web"]
+    }
+  },
+  "aria-allowed-attr": {
+    "titulo": "Atributo ARIA que não combina com o elemento",
+    "explicacao": "O elemento tem um atributo ARIA que não faz sentido para o papel dele, por exemplo aria-checked num link. O leitor de tela pode anunciar uma informação errada ou confusa, como dizer que um link está \"marcado\".",
+    "quemAfeta": ["Pessoas cegas"],
+    "comoCorrigir": "Tire os atributos ARIA que não pertencem a esse tipo de elemento. Se o elemento precisa daquele comportamento (como marcar e desmarcar), use o elemento certo, como uma caixa de seleção <input type=\"checkbox\">.",
+    "exemploErrado": "<a href=\"/noticias\" aria-checked=\"true\">Notícias</a>",
+    "exemploCerto": "<a href=\"/noticias\" aria-current=\"page\">Notícias</a>",
+    "referencias": {
+      "wcag": ["4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["1.1 Respeitar os Padrões Web"]
+    }
+  },
+  "frame-title": {
+    "titulo": "Quadro incorporado sem título",
+    "explicacao": "A página tem um quadro incorporado (<iframe>), como um vídeo, um mapa ou um formulário de outro site, sem título. O leitor de tela anuncia só \"quadro\", e a pessoa não sabe o que tem dentro antes de entrar.",
+    "quemAfeta": ["Pessoas cegas"],
+    "comoCorrigir": "Coloque o atributo title no <iframe> dizendo o que ele mostra, por exemplo title=\"Vídeo: como emitir a segunda via do IPTU\".",
+    "exemploErrado": "<iframe src=\"https://www.youtube.com/embed/abc123\"></iframe>",
+    "exemploCerto": "<iframe src=\"https://www.youtube.com/embed/abc123\" title=\"Vídeo: como emitir a segunda via do IPTU\"></iframe>",
+    "referencias": {
+      "wcag": ["4.1.2 Nome, Função, Valor (A)"],
+      "emag": []
+    }
+  },
+  "list": {
+    "titulo": "Lista com conteúdo fora dos itens",
+    "explicacao": "Uma lista (<ul> ou <ol>) tem dentro dela elementos que não são itens (<li>), como um <div> ou um link solto. O leitor de tela anuncia a quantidade de itens errada e pode pular parte do conteúdo.",
+    "quemAfeta": ["Pessoas cegas"],
+    "comoCorrigir": "Coloque cada coisa da lista dentro de um <li>. O <ul> e o <ol> só podem ter <li> como filhos diretos.",
+    "exemploErrado": "<ul>\n  <a href=\"/servicos\">Serviços</a>\n  <a href=\"/contato\">Contato</a>\n</ul>",
+    "exemploCerto": "<ul>\n  <li><a href=\"/servicos\">Serviços</a></li>\n  <li><a href=\"/contato\">Contato</a></li>\n</ul>",
+    "referencias": {
+      "wcag": ["1.3.1 Informações e Relações (A)"],
+      "emag": ["1.1 Respeitar os Padrões Web"]
+    }
+  },
+  "listitem": {
+    "titulo": "Item de lista fora de uma lista",
+    "explicacao": "Um item de lista (<li>) está solto, fora de um <ul> ou <ol>. O leitor de tela não anuncia que existe uma lista nem quantos itens ela tem.",
+    "quemAfeta": ["Pessoas cegas"],
+    "comoCorrigir": "Coloque os <li> dentro de um <ul> (lista sem ordem) ou de um <ol> (lista numerada).",
+    "exemploErrado": "<div>\n  <li>Certidões</li>\n  <li>Alvarás</li>\n</div>",
+    "exemploCerto": "<ul>\n  <li>Certidões</li>\n  <li>Alvarás</li>\n</ul>",
+    "referencias": {
+      "wcag": ["1.3.1 Informações e Relações (A)"],
+      "emag": ["1.1 Respeitar os Padrões Web"]
+    }
+  },
+  "aria-required-children": {
+    "titulo": "Componente ARIA sem as partes obrigatórias",
+    "explicacao": "O elemento diz ser um componente (como uma lista, um menu ou um grupo de abas, pelo atributo role), mas não tem dentro dele as partes que esse componente exige, como os itens ou as abas. O leitor de tela anuncia um componente vazio ou quebrado.",
+    "quemAfeta": ["Pessoas cegas"],
+    "comoCorrigir": "Coloque dentro do elemento as partes com os papéis certos (por exemplo, role=\"listitem\" dentro de role=\"list\", ou role=\"tab\" dentro de role=\"tablist\"). Se não for mesmo esse tipo de componente, tire o role. Muitas vezes é mais fácil usar os elementos nativos, como <ul> e <li>.",
+    "exemploErrado": "<div role=\"list\">\n  <div>Notícia 1</div>\n  <div>Notícia 2</div>\n</div>",
+    "exemploCerto": "<div role=\"list\">\n  <div role=\"listitem\">Notícia 1</div>\n  <div role=\"listitem\">Notícia 2</div>\n</div>",
+    "referencias": {
+      "wcag": ["1.3.1 Informações e Relações (A)"],
+      "emag": ["1.1 Respeitar os Padrões Web"]
+    }
+  },
+  "aria-hidden-focus": {
+    "titulo": "Elemento escondido do leitor de tela que recebe foco",
+    "explicacao": "Uma parte da página está marcada como escondida para o leitor de tela (aria-hidden=\"true\"), mas tem links ou botões que ainda recebem o foco pela tecla Tab. Quem usa leitor de tela cai num lugar \"vazio\": o foco está lá, mas nada é anunciado.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas que navegam só pelo teclado"],
+    "comoCorrigir": "Se a parte deve ficar escondida (como um menu fechado ou um slide que não está aparecendo), esconda de verdade com hidden ou display: none, ou tire os elementos dela do Tab com tabindex=\"-1\". Se ela deve ser usada, tire o aria-hidden.",
+    "exemploErrado": "<div class=\"slide\" aria-hidden=\"true\">\n  <a href=\"/noticia\">Leia mais</a>\n</div>",
+    "exemploCerto": "<div class=\"slide\" hidden>\n  <a href=\"/noticia\">Leia mais</a>\n</div>",
+    "referencias": {
+      "wcag": ["4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["2.1 Disponibilizar todas as funções da página via teclado"]
+    }
+  },
+  "nested-interactive": {
+    "titulo": "Controle clicável dentro de outro",
+    "explicacao": "Um link ou botão está dentro de outro link ou botão. O leitor de tela anuncia só o de fora, o de dentro pode não receber o foco pela tecla Tab, e cada navegador se comporta de um jeito.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas que navegam só pelo teclado"],
+    "comoCorrigir": "Separe os controles: deixe cada link ou botão lado a lado, nunca um dentro do outro. Se um cartão inteiro precisa ser clicável, use um único link e coloque os outros botões fora dele.",
+    "exemploErrado": "<a href=\"/noticia\">\n  Prefeitura abre inscrições\n  <button type=\"button\">Compartilhar</button>\n</a>",
+    "exemploCerto": "<a href=\"/noticia\">Prefeitura abre inscrições</a>\n<button type=\"button\">Compartilhar</button>",
+    "referencias": {
+      "wcag": ["4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["1.1 Respeitar os Padrões Web"]
+    }
+  },
+  "aria-toggle-field-name": {
+    "titulo": "Opção de ligar e desligar sem nome",
+    "explicacao": "Uma opção de marcar ou de ligar e desligar feita com ARIA (role=\"checkbox\", role=\"switch\" ou parecidos) não tem nome. O leitor de tela anuncia \"caixa de seleção, desmarcada\", mas não diz o que ela liga.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas que usam comandos de voz"],
+    "comoCorrigir": "Dê um nome ao elemento com aria-label ou aria-labelledby apontando para o texto ao lado. O mais simples é usar <input type=\"checkbox\"> com um <label>, que já resolve tudo.",
+    "exemploErrado": "<div role=\"switch\" aria-checked=\"false\" tabindex=\"0\"></div>\n<span>Receber notificações</span>",
+    "exemploCerto": "<div role=\"switch\" aria-checked=\"false\" tabindex=\"0\" aria-labelledby=\"txt-notif\"></div>\n<span id=\"txt-notif\">Receber notificações</span>",
+    "referencias": {
+      "wcag": ["4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["6.2 Associar etiquetas aos seus campos"]
+    }
+  },
+  "aria-input-field-name": {
+    "titulo": "Campo personalizado sem nome",
+    "explicacao": "Um campo feito com ARIA (como uma caixa de busca, uma lista de opções ou um controle deslizante com role) não tem nome. O leitor de tela anuncia o tipo de campo, mas não o que é para preencher ou escolher.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas com deficiência intelectual"],
+    "comoCorrigir": "Ligue o campo a um texto visível com aria-labelledby, ou dê um nome com aria-label. Sempre que der, prefira os campos nativos (<input>, <select>) com um <label>.",
+    "exemploErrado": "<div role=\"combobox\" tabindex=\"0\">Selecione</div>",
+    "exemploCerto": "<span id=\"rot-bairro\">Bairro</span>\n<div role=\"combobox\" tabindex=\"0\" aria-labelledby=\"rot-bairro\">Selecione</div>",
+    "referencias": {
+      "wcag": ["4.1.2 Nome, Função, Valor (A)"],
+      "emag": ["6.2 Associar etiquetas aos seus campos"]
+    }
+  },
+  "scrollable-region-focusable": {
+    "titulo": "Área com rolagem que o teclado não alcança",
+    "explicacao": "Uma parte da página tem a própria barra de rolagem (como uma caixa de notícias ou uma tabela larga), mas não recebe o foco pela tecla Tab. Quem não usa mouse não consegue rolar e não lê o que está escondido.",
+    "quemAfeta": ["Pessoas que navegam só pelo teclado", "Pessoas com deficiência motora"],
+    "comoCorrigir": "Coloque tabindex=\"0\" na área com rolagem e um nome que diga o que ela contém (aria-label ou um título ligado por aria-labelledby). Assim ela recebe o foco e rola com as setas do teclado.",
+    "exemploErrado": "<div style=\"height: 200px; overflow: auto\">\n  ...notícias...\n</div>",
+    "exemploCerto": "<div style=\"height: 200px; overflow: auto\" tabindex=\"0\" role=\"region\" aria-label=\"Últimas notícias\">\n  ...notícias...\n</div>",
+    "referencias": {
+      "wcag": ["2.1.1 Teclado (A)"],
+      "emag": ["2.1 Disponibilizar todas as funções da página via teclado"]
+    }
+  },
+  "document-title": {
+    "titulo": "Página sem título",
+    "explicacao": "A página não tem título (a tag <title>). O título é o primeiro texto que o leitor de tela anuncia e o que aparece na aba do navegador. Sem ele, quem tem várias abas abertas não sabe em qual página está.",
+    "quemAfeta": [
+      "Pessoas cegas",
+      "Pessoas com deficiência intelectual",
+      "Pessoas com baixa visão"
+    ],
+    "comoCorrigir": "Coloque uma tag <title> dentro do <head> dizendo o assunto da página e o nome do site, por exemplo \"Consultar IPTU · Prefeitura de Vila Exemplo\".",
+    "exemploErrado": "<head>\n  <meta charset=\"utf-8\">\n</head>",
+    "exemploCerto": "<head>\n  <meta charset=\"utf-8\">\n  <title>Consultar IPTU · Prefeitura de Vila Exemplo</title>\n</head>",
+    "referencias": {
+      "wcag": ["2.4.2 Página com Título (A)"],
+      "emag": ["3.3 Oferecer um título descritivo e informativo à página"]
+    }
+  },
+  "emag-atalhos-teclado": {
+    "titulo": "Faltam atalhos de teclado para os blocos da página",
+    "explicacao": "A página não tem os atalhos de teclado (accesskey) que o padrão dos sites do governo pede: Alt + 1 para o conteúdo, Alt + 2 para o menu e Alt + 3 para a busca. Com eles, quem usa teclado ou leitor de tela pula direto para a parte que quer, em qualquer site público.",
+    "quemAfeta": [
+      "Pessoas cegas",
+      "Pessoas que navegam só pelo teclado",
+      "Pessoas com deficiência motora"
+    ],
+    "comoCorrigir": "Coloque no topo da página, na barra de acessibilidade, links para os blocos principais com os atalhos accesskey=\"1\" (conteúdo), accesskey=\"2\" (menu) e accesskey=\"3\" (busca), e dê os ids correspondentes a cada bloco. Cada atalho deve ser usado só uma vez na página.",
+    "exemploErrado": "<header>\n  <nav id=\"menu\">...</nav>\n</header>\n<main id=\"conteudo\">...</main>",
+    "exemploCerto": "<ul class=\"barra-acessibilidade\">\n  <li><a href=\"#conteudo\" accesskey=\"1\">Ir para o conteúdo [1]</a></li>\n  <li><a href=\"#menu\" accesskey=\"2\">Ir para o menu [2]</a></li>\n  <li><a href=\"#busca\" accesskey=\"3\">Ir para a busca [3]</a></li>\n</ul>",
+    "referencias": {
+      "wcag": ["2.4.1 Ignorar Blocos (A)"],
+      "emag": ["1.5 Fornecer âncoras para ir direto a um bloco de conteúdo"]
+    }
+  },
+  "emag-pagina-acessibilidade": {
+    "titulo": "Falta o link para a página de acessibilidade",
+    "explicacao": "A página não tem um link para uma página que explique os recursos de acessibilidade do site (atalhos, alto contraste, como navegar). O eMAG pede essa página nos sites do governo, com o link na barra de acessibilidade do topo.",
+    "quemAfeta": [
+      "Pessoas com deficiência",
+      "Pessoas idosas",
+      "Pessoas com pouca experiência na internet"
+    ],
+    "comoCorrigir": "Crie uma página \"Acessibilidade\" contando os recursos do site e os atalhos de teclado, e coloque um link para ela na barra de acessibilidade, no topo de todas as páginas.",
+    "exemploErrado": "<ul class=\"barra-acessibilidade\">\n  <li><a href=\"#conteudo\" accesskey=\"1\">Ir para o conteúdo</a></li>\n</ul>",
+    "exemploCerto": "<ul class=\"barra-acessibilidade\">\n  <li><a href=\"#conteudo\" accesskey=\"1\">Ir para o conteúdo</a></li>\n  <li><a href=\"/acessibilidade\">Acessibilidade</a></li>\n</ul>",
+    "referencias": {
+      "wcag": [],
+      "emag": ["Elementos padronizados de acessibilidade digital: página sobre acessibilidade"]
+    }
+  },
+  "emag-idioma": {
+    "titulo": "Idioma da página informado errado",
+    "explicacao": "A página diz que está em outro idioma (por exemplo, lang=\"en\", inglês), mas o texto é em português. O leitor de tela lê tudo com a pronúncia do outro idioma e fica impossível de entender. É comum em sites feitos a partir de modelos prontos.",
+    "quemAfeta": ["Pessoas cegas", "Pessoas que usam tradutores automáticos"],
+    "comoCorrigir": "Troque o atributo lang da tag <html> para o idioma certo do conteúdo: lang=\"pt-BR\" para português do Brasil.",
+    "exemploErrado": "<html lang=\"en\">",
+    "exemploCerto": "<html lang=\"pt-BR\">",
+    "referencias": {
+      "wcag": ["3.1.1 Idioma da Página (A)"],
+      "emag": ["3.1 Identificar o idioma principal da página"]
+    }
   }
 }
