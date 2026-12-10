@@ -10,7 +10,14 @@ const SETE_DIAS = 1000 * 60 * 60 * 24 * 7;
 
 // Sem banco configurado (quem usa só o mock), a sessão fica na memória.
 const store = process.env.DATABASE_URL
-  ? new PgStore({ conString: process.env.DATABASE_URL, tableName: 'sessoes' })
+  ? new PgStore({
+      conObject: {
+        connectionString: process.env.DATABASE_URL,
+        ssl: { rejectUnauthorized: false },
+      },
+      tableName: 'sessoes',
+      createTableIfMissing: true,
+    })
   : undefined;
 
 export const sessao = session({

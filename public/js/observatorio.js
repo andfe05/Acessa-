@@ -45,6 +45,10 @@ function textoOculto(texto) {
 
 function celulaPosicao(site) {
   const celula = criar('td');
+  if (site.posicao == null) {
+    celula.textContent = '—';
+    return celula;
+  }
   const marca = criar('span', 'obs-pos', `${site.posicao}º`);
   if (site.posicao <= 3) marca.classList.add('obs-pos--topo');
   celula.append(marca);
